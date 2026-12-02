@@ -45,23 +45,23 @@
     }
   </style>
 </head>
-<body class="bg-gradient-to-br from-zinc-950 via-slate-950 to-stone-950 text-slate-100 min-h-screen">
+<body class="bg-slate-50 text-slate-800 min-h-screen">
   <div id="app" class="max-w-6xl mx-auto p-4 md:p-6">
     <!-- Header & Language Switcher -->
-    <header class="bg-slate-900/95 backdrop-blur border-t-4 border-t-teal-500 border border-slate-800 rounded-2xl p-4 md:p-5 shadow-lg flex flex-wrap items-center justify-between gap-4 mb-6">
+    <header class="bg-white border border-slate-200 rounded-2xl p-4 md:p-5 shadow-sm flex flex-wrap items-center justify-between gap-4 mb-6">
       <div>
         <div class="flex items-center gap-3">
-          <span class="inline-flex items-center justify-center w-11 h-11 rounded-2xl bg-gradient-to-tr from-teal-600 via-sky-600 to-indigo-600 text-white font-extrabold text-xl shadow">F</span>
+          <span class="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-blue-600 text-white font-bold text-xl">F</span>
           <div>
-            <h1 id="t-app-name" class="text-xl md:text-2xl font-extrabold text-white">Fixa</h1>
-            <p id="t-subtitle" class="text-sm text-slate-300">Building & Facilities Maintenance Platform</p>
+            <h1 id="t-app-name" class="text-xl md:text-2xl font-bold text-slate-900">Fixa</h1>
+            <p id="t-subtitle" class="text-sm text-slate-500">Building & Facilities Maintenance Platform</p>
           </div>
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center gap-2.5 bg-slate-950/90 px-3.5 py-2 rounded-2xl border border-slate-800">
-        <label id="t-lang-label" for="langSelect" class="text-sm font-semibold text-slate-200">Language:</label>
-        <select id="langSelect" class="border border-slate-700 rounded-xl px-3 py-1.5 text-sm bg-slate-900 text-slate-100 font-medium focus:outline-none focus:ring-2 focus:ring-teal-500">
+      <div class="flex flex-wrap items-center gap-2.5">
+        <label id="t-lang-label" for="langSelect" class="text-sm font-medium text-slate-600">Language:</label>
+        <select id="langSelect" class="border border-slate-300 rounded-xl px-3 py-1.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
           <option value="en">English (EN)</option>
           <option value="he">עברית (HE)</option>
           <option value="ar">العربية (AR)</option>
@@ -71,64 +71,55 @@
           <option value="it">Italiano (IT)</option>
           <option value="de">Deutsch (DE)</option>
         </select>
-        <button onclick="loadAllData()" class="px-4 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-sm font-semibold shadow transition">
+        <button onclick="loadAllData()" class="px-4 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium transition">
           <span id="t-refresh">Refresh</span>
         </button>
       </div>
     </header>
 
     <!-- Status Banner -->
-    <div id="statusBanner" class="mb-6 text-sm font-medium rounded-2xl px-4 py-3 bg-slate-900/95 text-slate-200 border border-slate-800 shadow">
+    <div id="statusBanner" class="mb-6 text-sm rounded-xl px-4 py-3 bg-blue-50 text-blue-800 border border-blue-200">
       Connecting to Supabase...
     </div>
 
     <!-- Summary Cards -->
     <section class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-      <div class="bg-slate-900/90 border border-teal-800/40 rounded-2xl p-4 shadow">
-        <div class="flex items-center justify-between">
-          <div id="t-card-assets" class="text-xs uppercase tracking-wider text-teal-300 font-bold">Assets</div>
-          <span class="w-2.5 h-2.5 rounded-full bg-teal-400"></span>
-        </div>
-        <div id="count-assets" class="text-3xl font-extrabold mt-1.5 text-white">0</div>
+      <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+        <div id="t-card-assets" class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Assets</div>
+        <div id="count-assets" class="text-3xl font-bold mt-1 text-slate-900">0</div>
       </div>
-      <div class="bg-slate-900/90 border border-amber-800/40 rounded-2xl p-4 shadow">
-        <div class="flex items-center justify-between">
-          <div id="t-card-wo" class="text-xs uppercase tracking-wider text-amber-300 font-bold">Work Orders</div>
-          <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-        </div>
-        <div id="count-wo" class="text-3xl font-extrabold mt-1.5 text-white">0</div>
+      <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+        <div id="t-card-wo" class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Work Orders</div>
+        <div id="count-wo" class="text-3xl font-bold mt-1 text-slate-900">0</div>
       </div>
-      <div class="bg-slate-900/90 border border-violet-800/40 rounded-2xl p-4 shadow">
-        <div class="flex items-center justify-between">
-          <div id="t-card-pm" class="text-xs uppercase tracking-wider text-violet-300 font-bold">Preventive Maintenance</div>
-          <span class="w-2.5 h-2.5 rounded-full bg-violet-400"></span>
-        </div>
-        <div id="count-pm" class="text-3xl font-extrabold mt-1.5 text-white">0</div>
+      <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+        <div id="t-card-pm" class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Preventive Maintenance</div>
+        <div id="count-pm" class="text-3xl font-bold mt-1 text-slate-900">0</div>
       </div>
     </section>
 
     <!-- New Work Order Form -->
-    <section class="bg-slate-900/95 border border-slate-800 border-t-4 border-t-amber-500 rounded-2xl p-5 shadow mb-6">
-      <h2 id="t-form-wo-title" class="text-lg font-bold text-white mb-4">New Work Order</h2>
+    <section class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm mb-6">
+      <h2 id="t-form-wo-title" class="text-lg font-bold mb-4 text-slate-900">New Work Order</h2>
       <form id="woForm" onsubmit="createWorkOrder(event)" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-3 items-end">
         <div>
-          <label id="lbl-wo-code" for="woCodeInput" class="block text-xs font-semibold text-slate-300 mb-1">Code</label>
-          <input id="woCodeInput" type="text" required placeholder="WO-2483" class="w-full border border-slate-700 rounded-xl px-3 py-2 text-sm bg-slate-950 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          <label id="lbl-wo-code" for="woCodeInput" class="block text-xs font-medium text-slate-600 mb-1">Code</label>
+          <input id="woCodeInput" type="text" required placeholder="WO-2483" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
         </div>
 
         <div class="lg:col-span-2">
-          <label id="lbl-wo-title" for="woTitleInput" class="block text-xs font-semibold text-slate-300 mb-1">Title</label>
-          <input id="woTitleInput" type="text" required class="w-full border border-slate-700 rounded-xl px-3 py-2 text-sm bg-slate-950 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          <label id="lbl-wo-title" for="woTitleInput" class="block text-xs font-medium text-slate-600 mb-1">Title</label>
+          <input id="woTitleInput" type="text" required class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
         </div>
 
         <div>
-          <label id="lbl-wo-site" for="woSiteInput" class="block text-xs font-semibold text-slate-300 mb-1">Site</label>
-          <input id="woSiteInput" type="text" required class="w-full border border-slate-700 rounded-xl px-3 py-2 text-sm bg-slate-950 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          <label id="lbl-wo-site" for="woSiteInput" class="block text-xs font-medium text-slate-600 mb-1">Site</label>
+          <input id="woSiteInput" type="text" required class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
         </div>
 
         <div>
-          <label id="lbl-wo-prio" for="woPrioritySelect" class="block text-xs font-semibold text-slate-300 mb-1">Priority</label>
-          <select id="woPrioritySelect" class="w-full border border-slate-700 rounded-xl px-3 py-2 text-sm bg-slate-950 text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500">
+          <label id="lbl-wo-prio" for="woPrioritySelect" class="block text-xs font-medium text-slate-600 mb-1">Priority</label>
+          <select id="woPrioritySelect" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
             <option id="opt-prio-low" value="נמוך">Low</option>
             <option id="opt-prio-med" value="בינוני" selected>Medium</option>
             <option id="opt-prio-high" value="גבוה">High</option>
@@ -136,8 +127,8 @@
         </div>
 
         <div>
-          <label id="lbl-wo-status" for="woStatusSelect" class="block text-xs font-semibold text-slate-300 mb-1">Status</label>
-          <select id="woStatusSelect" class="w-full border border-slate-700 rounded-xl px-3 py-2 text-sm bg-slate-950 text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500">
+          <label id="lbl-wo-status" for="woStatusSelect" class="block text-xs font-medium text-slate-600 mb-1">Status</label>
+          <select id="woStatusSelect" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
             <option id="opt-st-prog" value="בטיפול" selected>In Progress</option>
             <option id="opt-st-insp" value="דורש בדיקה">Needs Inspection</option>
             <option id="opt-st-ok" value="תקין">Operational</option>
@@ -145,40 +136,40 @@
         </div>
 
         <!-- Optional Translated Columns (EN / AR) -->
-        <div class="lg:col-span-6 pt-3 border-t border-slate-800">
+        <div class="lg:col-span-6 pt-3 border-t border-slate-100">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <span id="t-optional-trans-hint" class="text-xs font-medium text-slate-400">Optional EN / AR translations (auto-filled for active language if left blank):</span>
+            <span id="t-optional-trans-hint" class="text-xs font-medium text-slate-500">Optional EN / AR translations (auto-filled for active language if left blank):</span>
             <button
               id="btn-copy-to-langs"
               type="button"
               onclick="copyMainFieldsToTranslations()"
-              class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 text-xs font-semibold transition"
+              class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium transition"
             >
               Copy to EN & AR
             </button>
           </div>
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
             <div>
-              <label id="lbl-wo-title-en" for="woTitleEnInput" class="block text-xs text-slate-400 mb-1">Title (EN)</label>
-              <input id="woTitleEnInput" type="text" class="w-full border border-slate-800 rounded-xl px-3 py-1.5 text-sm bg-slate-950 text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500" />
+              <label id="lbl-wo-title-en" for="woTitleEnInput" class="block text-xs text-slate-500 mb-1">Title (EN)</label>
+              <input id="woTitleEnInput" type="text" class="w-full border border-slate-200 rounded-xl px-3 py-1.5 text-sm bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
             </div>
             <div>
-              <label id="lbl-wo-site-en" for="woSiteEnInput" class="block text-xs text-slate-400 mb-1">Site (EN)</label>
-              <input id="woSiteEnInput" type="text" class="w-full border border-slate-800 rounded-xl px-3 py-1.5 text-sm bg-slate-950 text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500" />
+              <label id="lbl-wo-site-en" for="woSiteEnInput" class="block text-xs text-slate-500 mb-1">Site (EN)</label>
+              <input id="woSiteEnInput" type="text" class="w-full border border-slate-200 rounded-xl px-3 py-1.5 text-sm bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
             </div>
             <div>
-              <label id="lbl-wo-title-ar" for="woTitleArInput" class="block text-xs text-slate-400 mb-1">Title (AR)</label>
-              <input id="woTitleArInput" type="text" dir="rtl" class="w-full border border-slate-800 rounded-xl px-3 py-1.5 text-sm bg-slate-950 text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500" />
+              <label id="lbl-wo-title-ar" for="woTitleArInput" class="block text-xs text-slate-500 mb-1">Title (AR)</label>
+              <input id="woTitleArInput" type="text" dir="rtl" class="w-full border border-slate-200 rounded-xl px-3 py-1.5 text-sm bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
             </div>
             <div>
-              <label id="lbl-wo-site-ar" for="woSiteArInput" class="block text-xs text-slate-400 mb-1">Site (AR)</label>
-              <input id="woSiteArInput" type="text" dir="rtl" class="w-full border border-slate-800 rounded-xl px-3 py-1.5 text-sm bg-slate-950 text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500" />
+              <label id="lbl-wo-site-ar" for="woSiteArInput" class="block text-xs text-slate-500 mb-1">Site (AR)</label>
+              <input id="woSiteArInput" type="text" dir="rtl" class="w-full border border-slate-200 rounded-xl px-3 py-1.5 text-sm bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
             </div>
           </div>
         </div>
 
         <div class="lg:col-span-6 flex justify-end mt-1">
-          <button id="btn-wo-submit" type="submit" class="px-5 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-sm font-semibold shadow transition">
+          <button id="btn-wo-submit" type="submit" class="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium transition">
             Add Work Order
           </button>
         </div>
@@ -186,32 +177,32 @@
     </section>
 
     <!-- New Asset Form -->
-    <section class="bg-slate-900/95 border border-slate-800 border-t-4 border-t-teal-500 rounded-2xl p-5 shadow mb-6">
-      <h2 id="t-form-asset-title" class="text-lg font-bold text-white mb-4">New Asset</h2>
+    <section class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm mb-6">
+      <h2 id="t-form-asset-title" class="text-lg font-bold mb-4 text-slate-900">New Asset</h2>
       <form id="assetForm" onsubmit="createAsset(event)" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-3 items-end">
         <div>
-          <label id="lbl-ast-code" for="assetCodeInput" class="block text-xs font-semibold text-slate-300 mb-1">Code</label>
-          <input id="assetCodeInput" type="text" required placeholder="AST-104" class="w-full border border-slate-700 rounded-xl px-3 py-2 text-sm bg-slate-950 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          <label id="lbl-ast-code" for="assetCodeInput" class="block text-xs font-medium text-slate-600 mb-1">Code</label>
+          <input id="assetCodeInput" type="text" required placeholder="AST-104" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
         </div>
 
         <div class="lg:col-span-2">
-          <label id="lbl-ast-name" for="assetNameInput" class="block text-xs font-semibold text-slate-300 mb-1">Name</label>
-          <input id="assetNameInput" type="text" required class="w-full border border-slate-700 rounded-xl px-3 py-2 text-sm bg-slate-950 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          <label id="lbl-ast-name" for="assetNameInput" class="block text-xs font-medium text-slate-600 mb-1">Name</label>
+          <input id="assetNameInput" type="text" required class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
         </div>
 
         <div>
-          <label id="lbl-ast-site" for="assetSiteInput" class="block text-xs font-semibold text-slate-300 mb-1">Site</label>
-          <input id="assetSiteInput" type="text" required class="w-full border border-slate-700 rounded-xl px-3 py-2 text-sm bg-slate-950 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          <label id="lbl-ast-site" for="assetSiteInput" class="block text-xs font-medium text-slate-600 mb-1">Site</label>
+          <input id="assetSiteInput" type="text" required class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
         </div>
 
         <div>
-          <label id="lbl-ast-cat" for="assetCategoryInput" class="block text-xs font-semibold text-slate-300 mb-1">Category</label>
-          <input id="assetCategoryInput" type="text" required class="w-full border border-slate-700 rounded-xl px-3 py-2 text-sm bg-slate-950 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          <label id="lbl-ast-cat" for="assetCategoryInput" class="block text-xs font-medium text-slate-600 mb-1">Category</label>
+          <input id="assetCategoryInput" type="text" required class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
         </div>
 
         <div>
-          <label id="lbl-ast-status" for="assetStatusSelect" class="block text-xs font-semibold text-slate-300 mb-1">Status</label>
-          <select id="assetStatusSelect" class="w-full border border-slate-700 rounded-xl px-3 py-2 text-sm bg-slate-950 text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500">
+          <label id="lbl-ast-status" for="assetStatusSelect" class="block text-xs font-medium text-slate-600 mb-1">Status</label>
+          <select id="assetStatusSelect" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
             <option id="ast-opt-st-ok" value="תקין" selected>Operational</option>
             <option id="ast-opt-st-insp" value="דורש בדיקה">Needs Inspection</option>
             <option id="ast-opt-st-prog" value="בטיפול">In Progress</option>
@@ -219,40 +210,40 @@
         </div>
 
         <!-- Optional Translated Columns for Asset (EN / AR) -->
-        <div class="lg:col-span-6 pt-3 border-t border-slate-800">
+        <div class="lg:col-span-6 pt-3 border-t border-slate-100">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <span id="t-ast-trans-hint" class="text-xs font-medium text-slate-400">Optional EN / AR translations for name & site (auto-filled for active language if left blank):</span>
+            <span id="t-ast-trans-hint" class="text-xs font-medium text-slate-500">Optional EN / AR translations for name & site (auto-filled for active language if left blank):</span>
             <button
               id="btn-ast-copy-to-langs"
               type="button"
               onclick="copyAssetFieldsToTranslations()"
-              class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 text-xs font-semibold transition"
+              class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium transition"
             >
               Copy to EN & AR
             </button>
           </div>
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
             <div>
-              <label id="lbl-ast-name-en" for="assetNameEnInput" class="block text-xs text-slate-400 mb-1">Name (EN)</label>
-              <input id="assetNameEnInput" type="text" class="w-full border border-slate-800 rounded-xl px-3 py-1.5 text-sm bg-slate-950 text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500" />
+              <label id="lbl-ast-name-en" for="assetNameEnInput" class="block text-xs text-slate-500 mb-1">Name (EN)</label>
+              <input id="assetNameEnInput" type="text" class="w-full border border-slate-200 rounded-xl px-3 py-1.5 text-sm bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
             </div>
             <div>
-              <label id="lbl-ast-site-en" for="assetSiteEnInput" class="block text-xs text-slate-400 mb-1">Site (EN)</label>
-              <input id="assetSiteEnInput" type="text" class="w-full border border-slate-800 rounded-xl px-3 py-1.5 text-sm bg-slate-950 text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500" />
+              <label id="lbl-ast-site-en" for="assetSiteEnInput" class="block text-xs text-slate-500 mb-1">Site (EN)</label>
+              <input id="assetSiteEnInput" type="text" class="w-full border border-slate-200 rounded-xl px-3 py-1.5 text-sm bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
             </div>
             <div>
-              <label id="lbl-ast-name-ar" for="assetNameArInput" class="block text-xs text-slate-400 mb-1">Name (AR)</label>
-              <input id="assetNameArInput" type="text" dir="rtl" class="w-full border border-slate-800 rounded-xl px-3 py-1.5 text-sm bg-slate-950 text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500" />
+              <label id="lbl-ast-name-ar" for="assetNameArInput" class="block text-xs text-slate-500 mb-1">Name (AR)</label>
+              <input id="assetNameArInput" type="text" dir="rtl" class="w-full border border-slate-200 rounded-xl px-3 py-1.5 text-sm bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
             </div>
             <div>
-              <label id="lbl-ast-site-ar" for="assetSiteArInput" class="block text-xs text-slate-400 mb-1">Site (AR)</label>
-              <input id="assetSiteArInput" type="text" dir="rtl" class="w-full border border-slate-800 rounded-xl px-3 py-1.5 text-sm bg-slate-950 text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500" />
+              <label id="lbl-ast-site-ar" for="assetSiteArInput" class="block text-xs text-slate-500 mb-1">Site (AR)</label>
+              <input id="assetSiteArInput" type="text" dir="rtl" class="w-full border border-slate-200 rounded-xl px-3 py-1.5 text-sm bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
             </div>
           </div>
         </div>
 
         <div class="lg:col-span-6 flex justify-end mt-1">
-          <button id="btn-ast-submit" type="submit" class="px-5 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-sm font-semibold shadow transition">
+          <button id="btn-ast-submit" type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium transition">
             Add Asset
           </button>
         </div>
@@ -260,74 +251,74 @@
     </section>
 
     <!-- New Preventive Maintenance Form -->
-    <section class="bg-slate-900/95 border border-slate-800 border-t-4 border-t-violet-500 rounded-2xl p-5 shadow mb-6">
-      <h2 id="t-form-pm-title" class="text-lg font-bold text-white mb-4">New Preventive Maintenance</h2>
+    <section class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm mb-6">
+      <h2 id="t-form-pm-title" class="text-lg font-bold mb-4 text-slate-900">New Preventive Maintenance</h2>
       <form id="pmForm" onsubmit="createPm(event)" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-3 items-end">
         <div>
-          <label id="lbl-pm-code" for="pmCodeInput" class="block text-xs font-semibold text-slate-300 mb-1">Code</label>
-          <input id="pmCodeInput" type="text" required placeholder="PM-309" class="w-full border border-slate-700 rounded-xl px-3 py-2 text-sm bg-slate-950 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-violet-500" />
+          <label id="lbl-pm-code" for="pmCodeInput" class="block text-xs font-medium text-slate-600 mb-1">Code</label>
+          <input id="pmCodeInput" type="text" required placeholder="PM-309" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
         </div>
 
         <div class="lg:col-span-2">
-          <label id="lbl-pm-title" for="pmTitleInput" class="block text-xs font-semibold text-slate-300 mb-1">Title</label>
-          <input id="pmTitleInput" type="text" required class="w-full border border-slate-700 rounded-xl px-3 py-2 text-sm bg-slate-950 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-violet-500" />
+          <label id="lbl-pm-title" for="pmTitleInput" class="block text-xs font-medium text-slate-600 mb-1">Title</label>
+          <input id="pmTitleInput" type="text" required class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
         </div>
 
         <div>
-          <label id="lbl-pm-site" for="pmSiteInput" class="block text-xs font-semibold text-slate-300 mb-1">Site</label>
-          <input id="pmSiteInput" type="text" required class="w-full border border-slate-700 rounded-xl px-3 py-2 text-sm bg-slate-950 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-violet-500" />
+          <label id="lbl-pm-site" for="pmSiteInput" class="block text-xs font-medium text-slate-600 mb-1">Site</label>
+          <input id="pmSiteInput" type="text" required class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
         </div>
 
         <div>
-          <label id="lbl-pm-freq" for="pmFrequencyInput" class="block text-xs font-semibold text-slate-300 mb-1">Frequency</label>
-          <input id="pmFrequencyInput" type="text" required class="w-full border border-slate-700 rounded-xl px-3 py-2 text-sm bg-slate-950 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-violet-500" />
+          <label id="lbl-pm-freq" for="pmFrequencyInput" class="block text-xs font-medium text-slate-600 mb-1">Frequency</label>
+          <input id="pmFrequencyInput" type="text" required class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
         </div>
 
         <div>
-          <label id="lbl-pm-tech" for="pmTechInput" class="block text-xs font-semibold text-slate-300 mb-1">Technician</label>
-          <input id="pmTechInput" type="text" required class="w-full border border-slate-700 rounded-xl px-3 py-2 text-sm bg-slate-950 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-violet-500" />
+          <label id="lbl-pm-tech" for="pmTechInput" class="block text-xs font-medium text-slate-600 mb-1">Technician</label>
+          <input id="pmTechInput" type="text" required class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
         </div>
 
         <div class="lg:col-span-2">
-          <label id="lbl-pm-due" for="pmNextDueInput" class="block text-xs font-semibold text-slate-300 mb-1">Next Due Date</label>
-          <input id="pmNextDueInput" type="datetime-local" class="w-full border border-slate-700 rounded-xl px-3 py-2 text-sm bg-slate-950 text-slate-100 focus:outline-none focus:ring-2 focus:ring-violet-500" />
+          <label id="lbl-pm-due" for="pmNextDueInput" class="block text-xs font-medium text-slate-600 mb-1">Next Due Date</label>
+          <input id="pmNextDueInput" type="datetime-local" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
         </div>
 
         <!-- Optional Translated Columns for PM (EN / AR) -->
-        <div class="lg:col-span-6 pt-3 border-t border-slate-800">
+        <div class="lg:col-span-6 pt-3 border-t border-slate-100">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <span id="t-pm-trans-hint" class="text-xs font-medium text-slate-400">Optional EN / AR translations for title & site (auto-filled for active language if left blank):</span>
+            <span id="t-pm-trans-hint" class="text-xs font-medium text-slate-500">Optional EN / AR translations for title & site (auto-filled for active language if left blank):</span>
             <button
               id="btn-pm-copy-to-langs"
               type="button"
               onclick="copyPmFieldsToTranslations()"
-              class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 text-xs font-semibold transition"
+              class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium transition"
             >
               Copy to EN & AR
             </button>
           </div>
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
             <div>
-              <label id="lbl-pm-title-en" for="pmTitleEnInput" class="block text-xs text-slate-400 mb-1">Title (EN)</label>
-              <input id="pmTitleEnInput" type="text" class="w-full border border-slate-800 rounded-xl px-3 py-1.5 text-sm bg-slate-950 text-slate-100 focus:outline-none focus:ring-2 focus:ring-violet-500" />
+              <label id="lbl-pm-title-en" for="pmTitleEnInput" class="block text-xs text-slate-500 mb-1">Title (EN)</label>
+              <input id="pmTitleEnInput" type="text" class="w-full border border-slate-200 rounded-xl px-3 py-1.5 text-sm bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
             </div>
             <div>
-              <label id="lbl-pm-site-en" for="pmSiteEnInput" class="block text-xs text-slate-400 mb-1">Site (EN)</label>
-              <input id="pmSiteEnInput" type="text" class="w-full border border-slate-800 rounded-xl px-3 py-1.5 text-sm bg-slate-950 text-slate-100 focus:outline-none focus:ring-2 focus:ring-violet-500" />
+              <label id="lbl-pm-site-en" for="pmSiteEnInput" class="block text-xs text-slate-500 mb-1">Site (EN)</label>
+              <input id="pmSiteEnInput" type="text" class="w-full border border-slate-200 rounded-xl px-3 py-1.5 text-sm bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
             </div>
             <div>
-              <label id="lbl-pm-title-ar" for="pmTitleArInput" class="block text-xs text-slate-400 mb-1">Title (AR)</label>
-              <input id="pmTitleArInput" type="text" dir="rtl" class="w-full border border-slate-800 rounded-xl px-3 py-1.5 text-sm bg-slate-950 text-slate-100 focus:outline-none focus:ring-2 focus:ring-violet-500" />
+              <label id="lbl-pm-title-ar" for="pmTitleArInput" class="block text-xs text-slate-500 mb-1">Title (AR)</label>
+              <input id="pmTitleArInput" type="text" dir="rtl" class="w-full border border-slate-200 rounded-xl px-3 py-1.5 text-sm bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
             </div>
             <div>
-              <label id="lbl-pm-site-ar" for="pmSiteArInput" class="block text-xs text-slate-400 mb-1">Site (AR)</label>
-              <input id="pmSiteArInput" type="text" dir="rtl" class="w-full border border-slate-800 rounded-xl px-3 py-1.5 text-sm bg-slate-950 text-slate-100 focus:outline-none focus:ring-2 focus:ring-violet-500" />
+              <label id="lbl-pm-site-ar" for="pmSiteArInput" class="block text-xs text-slate-500 mb-1">Site (AR)</label>
+              <input id="pmSiteArInput" type="text" dir="rtl" class="w-full border border-slate-200 rounded-xl px-3 py-1.5 text-sm bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
             </div>
           </div>
         </div>
 
         <div class="lg:col-span-6 flex justify-end mt-1">
-          <button id="btn-pm-submit" type="submit" class="px-5 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-sm font-semibold shadow transition">
+          <button id="btn-pm-submit" type="submit" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium transition">
             Add PM
           </button>
         </div>
@@ -335,30 +326,30 @@
     </section>
 
     <!-- Edit Work Order Panel (Hidden by default) -->
-    <section id="editWoSection" class="hidden bg-slate-900 border border-amber-700/60 rounded-2xl p-5 shadow mb-6">
-      <h2 id="t-edit-wo-title" class="text-lg font-bold mb-4 text-amber-300">Edit Work Order</h2>
+    <section id="editWoSection" class="hidden bg-amber-50 border border-amber-200 rounded-2xl p-5 shadow-sm mb-6">
+      <h2 id="t-edit-wo-title" class="text-lg font-bold mb-4 text-amber-900">Edit Work Order</h2>
       <form id="editWoForm" onsubmit="saveWorkOrderEdit(event)" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-3 items-end">
         <input id="editWoId" type="hidden" />
         <input id="editWoOriginalNum" type="hidden" />
 
         <div>
-          <label id="edit-lbl-code" for="editWoCodeInput" class="block text-xs font-semibold text-slate-300 mb-1">Code</label>
-          <input id="editWoCodeInput" type="text" required class="w-full border border-slate-700 rounded-xl px-3 py-2 text-sm bg-slate-950 text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          <label id="edit-lbl-code" for="editWoCodeInput" class="block text-xs font-medium text-slate-700 mb-1">Code</label>
+          <input id="editWoCodeInput" type="text" required class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-amber-500" />
         </div>
 
         <div class="lg:col-span-2">
-          <label id="edit-lbl-title" for="editWoTitleInput" class="block text-xs font-semibold text-slate-300 mb-1">Title</label>
-          <input id="editWoTitleInput" type="text" required class="w-full border border-slate-700 rounded-xl px-3 py-2 text-sm bg-slate-950 text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          <label id="edit-lbl-title" for="editWoTitleInput" class="block text-xs font-medium text-slate-700 mb-1">Title</label>
+          <input id="editWoTitleInput" type="text" required class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-amber-500" />
         </div>
 
         <div>
-          <label id="edit-lbl-site" for="editWoSiteInput" class="block text-xs font-semibold text-slate-300 mb-1">Site</label>
-          <input id="editWoSiteInput" type="text" required class="w-full border border-slate-700 rounded-xl px-3 py-2 text-sm bg-slate-950 text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          <label id="edit-lbl-site" for="editWoSiteInput" class="block text-xs font-medium text-slate-700 mb-1">Site</label>
+          <input id="editWoSiteInput" type="text" required class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-amber-500" />
         </div>
 
         <div>
-          <label id="edit-lbl-prio" for="editWoPrioritySelect" class="block text-xs font-semibold text-slate-300 mb-1">Priority</label>
-          <select id="editWoPrioritySelect" class="w-full border border-slate-700 rounded-xl px-3 py-2 text-sm bg-slate-950 text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500">
+          <label id="edit-lbl-prio" for="editWoPrioritySelect" class="block text-xs font-medium text-slate-700 mb-1">Priority</label>
+          <select id="editWoPrioritySelect" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
             <option id="edit-opt-prio-low" value="נמוך">Low</option>
             <option id="edit-opt-prio-med" value="בינוני">Medium</option>
             <option id="edit-opt-prio-high" value="גבוה">High</option>
@@ -366,8 +357,8 @@
         </div>
 
         <div>
-          <label id="edit-lbl-status" for="editWoStatusSelect" class="block text-xs font-semibold text-slate-300 mb-1">Status</label>
-          <select id="editWoStatusSelect" class="w-full border border-slate-700 rounded-xl px-3 py-2 text-sm bg-slate-950 text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500">
+          <label id="edit-lbl-status" for="editWoStatusSelect" class="block text-xs font-medium text-slate-700 mb-1">Status</label>
+          <select id="editWoStatusSelect" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
             <option id="edit-opt-st-prog" value="בטיפול">In Progress</option>
             <option id="edit-opt-st-insp" value="דורש בדיקה">Needs Inspection</option>
             <option id="edit-opt-st-ok" value="תקין">Operational</option>
@@ -375,43 +366,43 @@
         </div>
 
         <!-- Direct Translation Fields for Edit Work Order (EN / AR) -->
-        <div class="lg:col-span-6 pt-2 border-t border-slate-800">
+        <div class="lg:col-span-6 pt-2 border-t border-amber-200/70">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <span id="edit-wo-trans-hint" class="text-xs font-medium text-slate-400">Direct EN / AR translations:</span>
+            <span id="edit-wo-trans-hint" class="text-xs font-medium text-amber-900">Direct EN / AR translations:</span>
             <button
               id="edit-wo-copy-btn"
               type="button"
               onclick="copyEditWoFieldsToTranslations()"
-              class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 text-xs font-semibold transition"
+              class="px-2.5 py-1 rounded-lg bg-white hover:bg-amber-100 text-amber-900 border border-amber-300 text-xs font-medium transition"
             >
               Copy to EN & AR
             </button>
           </div>
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
             <div>
-              <label id="edit-wo-lbl-title-en" for="editWoTitleEnInput" class="block text-xs text-slate-400 mb-1">Title (EN)</label>
-              <input id="editWoTitleEnInput" type="text" class="w-full border border-slate-800 rounded-xl px-3 py-1.5 text-sm bg-slate-950 text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500" />
+              <label id="edit-wo-lbl-title-en" for="editWoTitleEnInput" class="block text-xs text-slate-700 mb-1">Title (EN)</label>
+              <input id="editWoTitleEnInput" type="text" class="w-full border border-slate-300 rounded-xl px-3 py-1.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-amber-500" />
             </div>
             <div>
-              <label id="edit-wo-lbl-site-en" for="editWoSiteEnInput" class="block text-xs text-slate-400 mb-1">Site (EN)</label>
-              <input id="editWoSiteEnInput" type="text" class="w-full border border-slate-800 rounded-xl px-3 py-1.5 text-sm bg-slate-950 text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500" />
+              <label id="edit-wo-lbl-site-en" for="editWoSiteEnInput" class="block text-xs text-slate-700 mb-1">Site (EN)</label>
+              <input id="editWoSiteEnInput" type="text" class="w-full border border-slate-300 rounded-xl px-3 py-1.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-amber-500" />
             </div>
             <div>
-              <label id="edit-wo-lbl-title-ar" for="editWoTitleArInput" class="block text-xs text-slate-400 mb-1">Title (AR)</label>
-              <input id="editWoTitleArInput" type="text" dir="rtl" class="w-full border border-slate-800 rounded-xl px-3 py-1.5 text-sm bg-slate-950 text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500" />
+              <label id="edit-wo-lbl-title-ar" for="editWoTitleArInput" class="block text-xs text-slate-700 mb-1">Title (AR)</label>
+              <input id="editWoTitleArInput" type="text" dir="rtl" class="w-full border border-slate-300 rounded-xl px-3 py-1.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-amber-500" />
             </div>
             <div>
-              <label id="edit-wo-lbl-site-ar" for="editWoSiteArInput" class="block text-xs text-slate-400 mb-1">Site (AR)</label>
-              <input id="editWoSiteArInput" type="text" dir="rtl" class="w-full border border-slate-800 rounded-xl px-3 py-1.5 text-sm bg-slate-950 text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500" />
+              <label id="edit-wo-lbl-site-ar" for="editWoSiteArInput" class="block text-xs text-slate-700 mb-1">Site (AR)</label>
+              <input id="editWoSiteArInput" type="text" dir="rtl" class="w-full border border-slate-300 rounded-xl px-3 py-1.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-amber-500" />
             </div>
           </div>
         </div>
 
         <div class="lg:col-span-6 flex justify-end gap-2 mt-1">
-          <button id="btn-wo-cancel" type="button" onclick="closeEditWorkOrder()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-sm font-semibold transition">
+          <button id="btn-wo-cancel" type="button" onclick="closeEditWorkOrder()" class="px-4 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-sm font-medium transition">
             Cancel
           </button>
-          <button id="btn-wo-save" type="submit" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-sm font-semibold shadow transition">
+          <button id="btn-wo-save" type="submit" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-medium transition">
             Save Changes
           </button>
         </div>
@@ -419,35 +410,35 @@
     </section>
 
     <!-- Edit Asset Panel (Hidden by default) -->
-    <section id="editAssetSection" class="hidden bg-slate-900 border border-teal-700/60 rounded-2xl p-5 shadow mb-6">
-      <h2 id="t-edit-asset-title" class="text-lg font-bold mb-4 text-teal-300">Edit Asset</h2>
+    <section id="editAssetSection" class="hidden bg-emerald-50 border border-emerald-200 rounded-2xl p-5 shadow-sm mb-6">
+      <h2 id="t-edit-asset-title" class="text-lg font-bold mb-4 text-emerald-900">Edit Asset</h2>
       <form id="editAssetForm" onsubmit="saveAssetEdit(event)" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-3 items-end">
         <input id="editAssetId" type="hidden" />
         <input id="editAssetOriginalCode" type="hidden" />
 
         <div>
-          <label id="edit-ast-lbl-code" for="editAssetCodeInput" class="block text-xs font-semibold text-slate-300 mb-1">Code</label>
-          <input id="editAssetCodeInput" type="text" required class="w-full border border-slate-700 rounded-xl px-3 py-2 text-sm bg-slate-950 text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          <label id="edit-ast-lbl-code" for="editAssetCodeInput" class="block text-xs font-medium text-slate-700 mb-1">Code</label>
+          <input id="editAssetCodeInput" type="text" required class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
         </div>
 
         <div class="lg:col-span-2">
-          <label id="edit-ast-lbl-name" for="editAssetNameInput" class="block text-xs font-semibold text-slate-300 mb-1">Name</label>
-          <input id="editAssetNameInput" type="text" required class="w-full border border-slate-700 rounded-xl px-3 py-2 text-sm bg-slate-950 text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          <label id="edit-ast-lbl-name" for="editAssetNameInput" class="block text-xs font-medium text-slate-700 mb-1">Name</label>
+          <input id="editAssetNameInput" type="text" required class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
         </div>
 
         <div>
-          <label id="edit-ast-lbl-site" for="editAssetSiteInput" class="block text-xs font-semibold text-slate-300 mb-1">Site</label>
-          <input id="editAssetSiteInput" type="text" required class="w-full border border-slate-700 rounded-xl px-3 py-2 text-sm bg-slate-950 text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          <label id="edit-ast-lbl-site" for="editAssetSiteInput" class="block text-xs font-medium text-slate-700 mb-1">Site</label>
+          <input id="editAssetSiteInput" type="text" required class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
         </div>
 
         <div>
-          <label id="edit-ast-lbl-cat" for="editAssetCategoryInput" class="block text-xs font-semibold text-slate-300 mb-1">Category</label>
-          <input id="editAssetCategoryInput" type="text" required class="w-full border border-slate-700 rounded-xl px-3 py-2 text-sm bg-slate-950 text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          <label id="edit-ast-lbl-cat" for="editAssetCategoryInput" class="block text-xs font-medium text-slate-700 mb-1">Category</label>
+          <input id="editAssetCategoryInput" type="text" required class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
         </div>
 
         <div>
-          <label id="edit-ast-lbl-status" for="editAssetStatusSelect" class="block text-xs font-semibold text-slate-300 mb-1">Status</label>
-          <select id="editAssetStatusSelect" class="w-full border border-slate-700 rounded-xl px-3 py-2 text-sm bg-slate-950 text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500">
+          <label id="edit-ast-lbl-status" for="editAssetStatusSelect" class="block text-xs font-medium text-slate-700 mb-1">Status</label>
+          <select id="editAssetStatusSelect" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
             <option id="edit-ast-opt-ok" value="תקין">Operational</option>
             <option id="edit-ast-opt-insp" value="דורש בדיקה">Needs Inspection</option>
             <option id="edit-ast-opt-prog" value="בטיפול">In Progress</option>
@@ -455,43 +446,43 @@
         </div>
 
         <!-- Direct Translation Fields for Edit Asset (EN / AR) -->
-        <div class="lg:col-span-6 pt-2 border-t border-slate-800">
+        <div class="lg:col-span-6 pt-2 border-t border-emerald-200/70">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <span id="edit-ast-trans-hint" class="text-xs font-medium text-slate-400">Direct EN / AR translations for name & site:</span>
+            <span id="edit-ast-trans-hint" class="text-xs font-medium text-emerald-900">Direct EN / AR translations for name & site:</span>
             <button
               id="edit-ast-copy-btn"
               type="button"
               onclick="copyEditAssetFieldsToTranslations()"
-              class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 text-xs font-semibold transition"
+              class="px-2.5 py-1 rounded-lg bg-white hover:bg-emerald-100 text-emerald-900 border border-emerald-300 text-xs font-medium transition"
             >
               Copy to EN & AR
             </button>
           </div>
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
             <div>
-              <label id="edit-ast-lbl-name-en" for="editAssetNameEnInput" class="block text-xs text-slate-400 mb-1">Name (EN)</label>
-              <input id="editAssetNameEnInput" type="text" class="w-full border border-slate-800 rounded-xl px-3 py-1.5 text-sm bg-slate-950 text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500" />
+              <label id="edit-ast-lbl-name-en" for="editAssetNameEnInput" class="block text-xs text-slate-700 mb-1">Name (EN)</label>
+              <input id="editAssetNameEnInput" type="text" class="w-full border border-slate-300 rounded-xl px-3 py-1.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
             </div>
             <div>
-              <label id="edit-ast-lbl-site-en" for="editAssetSiteEnInput" class="block text-xs text-slate-400 mb-1">Site (EN)</label>
-              <input id="editAssetSiteEnInput" type="text" class="w-full border border-slate-800 rounded-xl px-3 py-1.5 text-sm bg-slate-950 text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500" />
+              <label id="edit-ast-lbl-site-en" for="editAssetSiteEnInput" class="block text-xs text-slate-700 mb-1">Site (EN)</label>
+              <input id="editAssetSiteEnInput" type="text" class="w-full border border-slate-300 rounded-xl px-3 py-1.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
             </div>
             <div>
-              <label id="edit-ast-lbl-name-ar" for="editAssetNameArInput" class="block text-xs text-slate-400 mb-1">Name (AR)</label>
-              <input id="editAssetNameArInput" type="text" dir="rtl" class="w-full border border-slate-800 rounded-xl px-3 py-1.5 text-sm bg-slate-950 text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500" />
+              <label id="edit-ast-lbl-name-ar" for="editAssetNameArInput" class="block text-xs text-slate-700 mb-1">Name (AR)</label>
+              <input id="editAssetNameArInput" type="text" dir="rtl" class="w-full border border-slate-300 rounded-xl px-3 py-1.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
             </div>
             <div>
-              <label id="edit-ast-lbl-site-ar" for="editAssetSiteArInput" class="block text-xs text-slate-400 mb-1">Site (AR)</label>
-              <input id="editAssetSiteArInput" type="text" dir="rtl" class="w-full border border-slate-800 rounded-xl px-3 py-1.5 text-sm bg-slate-950 text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500" />
+              <label id="edit-ast-lbl-site-ar" for="editAssetSiteArInput" class="block text-xs text-slate-700 mb-1">Site (AR)</label>
+              <input id="editAssetSiteArInput" type="text" dir="rtl" class="w-full border border-slate-300 rounded-xl px-3 py-1.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
             </div>
           </div>
         </div>
 
         <div class="lg:col-span-6 flex justify-end gap-2 mt-1">
-          <button id="btn-ast-cancel" type="button" onclick="closeEditAsset()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-sm font-semibold transition">
+          <button id="btn-ast-cancel" type="button" onclick="closeEditAsset()" class="px-4 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-sm font-medium transition">
             Cancel
           </button>
-          <button id="btn-ast-save" type="submit" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-sm font-semibold shadow transition">
+          <button id="btn-ast-save" type="submit" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium transition">
             Save Changes
           </button>
         </div>
@@ -499,80 +490,80 @@
     </section>
 
     <!-- Edit PM Panel (Hidden by default) -->
-    <section id="editPmSection" class="hidden bg-slate-900 border border-violet-700/60 rounded-2xl p-5 shadow mb-6">
-      <h2 id="t-edit-pm-title" class="text-lg font-bold mb-4 text-violet-300">Edit Preventive Maintenance</h2>
+    <section id="editPmSection" class="hidden bg-indigo-50 border border-indigo-200 rounded-2xl p-5 shadow-sm mb-6">
+      <h2 id="t-edit-pm-title" class="text-lg font-bold mb-4 text-indigo-900">Edit Preventive Maintenance</h2>
       <form id="editPmForm" onsubmit="savePmEdit(event)" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-3 items-end">
         <input id="editPmId" type="hidden" />
         <input id="editPmOriginalCode" type="hidden" />
 
         <div>
-          <label id="edit-pm-lbl-code" for="editPmCodeInput" class="block text-xs font-semibold text-slate-300 mb-1">Code</label>
-          <input id="editPmCodeInput" type="text" required class="w-full border border-slate-700 rounded-xl px-3 py-2 text-sm bg-slate-950 text-slate-100 focus:outline-none focus:ring-2 focus:ring-violet-500" />
+          <label id="edit-pm-lbl-code" for="editPmCodeInput" class="block text-xs font-medium text-slate-700 mb-1">Code</label>
+          <input id="editPmCodeInput" type="text" required class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
         </div>
 
         <div class="lg:col-span-2">
-          <label id="edit-pm-lbl-title" for="editPmTitleInput" class="block text-xs font-semibold text-slate-300 mb-1">Title</label>
-          <input id="editPmTitleInput" type="text" required class="w-full border border-slate-700 rounded-xl px-3 py-2 text-sm bg-slate-950 text-slate-100 focus:outline-none focus:ring-2 focus:ring-violet-500" />
+          <label id="edit-pm-lbl-title" for="editPmTitleInput" class="block text-xs font-medium text-slate-700 mb-1">Title</label>
+          <input id="editPmTitleInput" type="text" required class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
         </div>
 
         <div>
-          <label id="edit-pm-lbl-site" for="editPmSiteInput" class="block text-xs font-semibold text-slate-300 mb-1">Site</label>
-          <input id="editPmSiteInput" type="text" required class="w-full border border-slate-700 rounded-xl px-3 py-2 text-sm bg-slate-950 text-slate-100 focus:outline-none focus:ring-2 focus:ring-violet-500" />
+          <label id="edit-pm-lbl-site" for="editPmSiteInput" class="block text-xs font-medium text-slate-700 mb-1">Site</label>
+          <input id="editPmSiteInput" type="text" required class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
         </div>
 
         <div>
-          <label id="edit-pm-lbl-freq" for="editPmFrequencyInput" class="block text-xs font-semibold text-slate-300 mb-1">Frequency</label>
-          <input id="editPmFrequencyInput" type="text" required class="w-full border border-slate-700 rounded-xl px-3 py-2 text-sm bg-slate-950 text-slate-100 focus:outline-none focus:ring-2 focus:ring-violet-500" />
+          <label id="edit-pm-lbl-freq" for="editPmFrequencyInput" class="block text-xs font-medium text-slate-700 mb-1">Frequency</label>
+          <input id="editPmFrequencyInput" type="text" required class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
         </div>
 
         <div>
-          <label id="edit-pm-lbl-tech" for="editPmTechInput" class="block text-xs font-semibold text-slate-300 mb-1">Technician</label>
-          <input id="editPmTechInput" type="text" required class="w-full border border-slate-700 rounded-xl px-3 py-2 text-sm bg-slate-950 text-slate-100 focus:outline-none focus:ring-2 focus:ring-violet-500" />
+          <label id="edit-pm-lbl-tech" for="editPmTechInput" class="block text-xs font-medium text-slate-700 mb-1">Technician</label>
+          <input id="editPmTechInput" type="text" required class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
         </div>
 
         <div class="lg:col-span-2">
-          <label id="edit-pm-lbl-due" for="editPmNextDueInput" class="block text-xs font-semibold text-slate-300 mb-1">Next Due Date</label>
-          <input id="editPmNextDueInput" type="datetime-local" class="w-full border border-slate-700 rounded-xl px-3 py-2 text-sm bg-slate-950 text-slate-100 focus:outline-none focus:ring-2 focus:ring-violet-500" />
+          <label id="edit-pm-lbl-due" for="editPmNextDueInput" class="block text-xs font-medium text-slate-700 mb-1">Next Due Date</label>
+          <input id="editPmNextDueInput" type="datetime-local" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
         </div>
 
         <!-- Direct Translation Fields for Edit PM (EN / AR) -->
-        <div class="lg:col-span-6 pt-2 border-t border-slate-800">
+        <div class="lg:col-span-6 pt-2 border-t border-indigo-200/70">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <span id="edit-pm-trans-hint" class="text-xs font-medium text-slate-400">Direct EN / AR translations for title & site:</span>
+            <span id="edit-pm-trans-hint" class="text-xs font-medium text-indigo-900">Direct EN / AR translations for title & site:</span>
             <button
               id="edit-pm-copy-btn"
               type="button"
               onclick="copyEditPmFieldsToTranslations()"
-              class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 text-xs font-semibold transition"
+              class="px-2.5 py-1 rounded-lg bg-white hover:bg-indigo-100 text-indigo-900 border border-indigo-300 text-xs font-medium transition"
             >
               Copy to EN & AR
             </button>
           </div>
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
             <div>
-              <label id="edit-pm-lbl-title-en" for="editPmTitleEnInput" class="block text-xs text-slate-400 mb-1">Title (EN)</label>
-              <input id="editPmTitleEnInput" type="text" class="w-full border border-slate-800 rounded-xl px-3 py-1.5 text-sm bg-slate-950 text-slate-100 focus:outline-none focus:ring-2 focus:ring-violet-500" />
+              <label id="edit-pm-lbl-title-en" for="editPmTitleEnInput" class="block text-xs text-slate-700 mb-1">Title (EN)</label>
+              <input id="editPmTitleEnInput" type="text" class="w-full border border-slate-300 rounded-xl px-3 py-1.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
             </div>
             <div>
-              <label id="edit-pm-lbl-site-en" for="editPmSiteEnInput" class="block text-xs text-slate-400 mb-1">Site (EN)</label>
-              <input id="editPmSiteEnInput" type="text" class="w-full border border-slate-800 rounded-xl px-3 py-1.5 text-sm bg-slate-950 text-slate-100 focus:outline-none focus:ring-2 focus:ring-violet-500" />
+              <label id="edit-pm-lbl-site-en" for="editPmSiteEnInput" class="block text-xs text-slate-700 mb-1">Site (EN)</label>
+              <input id="editPmSiteEnInput" type="text" class="w-full border border-slate-300 rounded-xl px-3 py-1.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
             </div>
             <div>
-              <label id="edit-pm-lbl-title-ar" for="editPmTitleArInput" class="block text-xs text-slate-400 mb-1">Title (AR)</label>
-              <input id="editPmTitleArInput" type="text" dir="rtl" class="w-full border border-slate-800 rounded-xl px-3 py-1.5 text-sm bg-slate-950 text-slate-100 focus:outline-none focus:ring-2 focus:ring-violet-500" />
+              <label id="edit-pm-lbl-title-ar" for="editPmTitleArInput" class="block text-xs text-slate-700 mb-1">Title (AR)</label>
+              <input id="editPmTitleArInput" type="text" dir="rtl" class="w-full border border-slate-300 rounded-xl px-3 py-1.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
             </div>
             <div>
-              <label id="edit-pm-lbl-site-ar" for="editPmSiteArInput" class="block text-xs text-slate-400 mb-1">Site (AR)</label>
-              <input id="editPmSiteArInput" type="text" dir="rtl" class="w-full border border-slate-800 rounded-xl px-3 py-1.5 text-sm bg-slate-950 text-slate-100 focus:outline-none focus:ring-2 focus:ring-violet-500" />
+              <label id="edit-pm-lbl-site-ar" for="editPmSiteArInput" class="block text-xs text-slate-700 mb-1">Site (AR)</label>
+              <input id="editPmSiteArInput" type="text" dir="rtl" class="w-full border border-slate-300 rounded-xl px-3 py-1.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
             </div>
           </div>
         </div>
 
         <div class="lg:col-span-6 flex justify-end gap-2 mt-1">
-          <button id="btn-pm-cancel" type="button" onclick="closeEditPm()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-sm font-semibold transition">
+          <button id="btn-pm-cancel" type="button" onclick="closeEditPm()" class="px-4 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-sm font-medium transition">
             Cancel
           </button>
-          <button id="btn-pm-save" type="submit" class="px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-sm font-semibold shadow transition">
+          <button id="btn-pm-save" type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium transition">
             Save Changes
           </button>
         </div>
@@ -580,10 +571,10 @@
     </section>
 
     <!-- Work Orders Section -->
-    <section class="bg-slate-900/95 border border-slate-800 rounded-2xl p-5 shadow mb-6">
+    <section class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm mb-6">
       <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-        <h2 id="t-sec-wo" class="text-lg font-bold text-white">Work Orders</h2>
-        <span id="woFilteredCount" class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-800 text-slate-200 border border-slate-700"></span>
+        <h2 id="t-sec-wo" class="text-lg font-bold text-slate-900">Work Orders</h2>
+        <span id="woFilteredCount" class="text-xs font-medium text-slate-500"></span>
       </div>
 
       <!-- Work Orders Search & Filter Controls -->
@@ -593,7 +584,7 @@
             id="woSearchInput"
             type="text"
             oninput="renderWorkOrders()"
-            class="w-full border border-slate-700 rounded-xl px-3 py-2 text-sm bg-slate-950 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-teal-500"
+            class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
         </div>
 
@@ -601,7 +592,7 @@
           <select
             id="woFilterPriority"
             onchange="renderWorkOrders()"
-            class="w-full border border-slate-700 rounded-xl px-3 py-2 text-sm bg-slate-950 text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500"
+            class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
           >
             <option id="flt-wo-prio-all" value="ALL">All Priorities</option>
             <option id="flt-wo-prio-high" value="גבוה">High</option>
@@ -614,7 +605,7 @@
           <select
             id="woFilterStatus"
             onchange="renderWorkOrders()"
-            class="w-full border border-slate-700 rounded-xl px-3 py-2 text-sm bg-slate-950 text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500"
+            class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
           >
             <option id="flt-wo-st-all" value="ALL">All Statuses</option>
             <option id="flt-wo-st-prog" value="בטיפול">In Progress</option>
@@ -628,36 +619,36 @@
             id="btn-wo-reset-filters"
             type="button"
             onclick="resetWorkOrderFilters()"
-            class="w-full px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 text-sm font-semibold transition"
+            class="w-full px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium transition"
           >
             Reset Filters
           </button>
         </div>
       </div>
 
-      <div class="overflow-x-auto rounded-xl border border-slate-800">
+      <div class="overflow-x-auto">
         <table class="w-full text-sm border-collapse">
           <thead>
-            <tr class="bg-slate-950 border-b border-slate-800 text-slate-300">
-              <th id="th-wo-num" class="py-3 px-3 text-start font-bold">Code</th>
-              <th id="th-wo-title" class="py-3 px-3 text-start font-bold">Title</th>
-              <th id="th-wo-site" class="py-3 px-3 text-start font-bold">Site</th>
-              <th id="th-wo-prio" class="py-3 px-3 text-start font-bold">Priority</th>
-              <th id="th-wo-status" class="py-3 px-3 text-start font-bold">Status</th>
-              <th id="th-wo-actions" class="py-3 px-3 text-start font-bold">Actions</th>
+            <tr class="border-b border-slate-200 text-slate-500">
+              <th id="th-wo-num" class="py-2.5 px-3 text-start font-semibold">Code</th>
+              <th id="th-wo-title" class="py-2.5 px-3 text-start font-semibold">Title</th>
+              <th id="th-wo-site" class="py-2.5 px-3 text-start font-semibold">Site</th>
+              <th id="th-wo-prio" class="py-2.5 px-3 text-start font-semibold">Priority</th>
+              <th id="th-wo-status" class="py-2.5 px-3 text-start font-semibold">Status</th>
+              <th id="th-wo-actions" class="py-2.5 px-3 text-start font-semibold">Actions</th>
             </tr>
           </thead>
-          <tbody id="woTableBody" class="divide-y divide-slate-800/80 bg-slate-900/70"></tbody>
+          <tbody id="woTableBody" class="divide-y divide-slate-100"></tbody>
         </table>
       </div>
     </section>
 
     <!-- Assets & PM Grid -->
     <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-      <div class="bg-slate-900/95 border border-slate-800 rounded-2xl p-5 shadow">
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-          <h2 id="t-sec-assets" class="text-lg font-bold text-white">Assets & Systems</h2>
-          <span id="assetsFilteredCount" class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-800 text-slate-200 border border-slate-700"></span>
+          <h2 id="t-sec-assets" class="text-lg font-bold text-slate-900">Assets & Systems</h2>
+          <span id="assetsFilteredCount" class="text-xs font-medium text-slate-500"></span>
         </div>
 
         <!-- Assets Search & Filter Controls -->
@@ -667,14 +658,14 @@
               id="assetSearchInput"
               type="text"
               oninput="renderAssets()"
-              class="w-full border border-slate-700 rounded-xl px-3 py-2 text-sm bg-slate-950 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-teal-500"
+              class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
           </div>
           <div>
             <select
               id="assetFilterStatus"
               onchange="renderAssets()"
-              class="w-full border border-slate-700 rounded-xl px-3 py-2 text-sm bg-slate-950 text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500"
+              class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
             >
               <option id="flt-ast-st-all" value="ALL">All Statuses</option>
               <option id="flt-ast-st-ok" value="תקין">Operational</option>
@@ -687,10 +678,10 @@
         <ul id="assetsList" class="space-y-3 text-sm"></ul>
       </div>
 
-      <div class="bg-slate-900/95 border border-slate-800 rounded-2xl p-5 shadow">
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-          <h2 id="t-sec-pm" class="text-lg font-bold text-white">Preventive Maintenance</h2>
-          <span id="pmFilteredCount" class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-800 text-slate-200 border border-slate-700"></span>
+          <h2 id="t-sec-pm" class="text-lg font-bold text-slate-900">Preventive Maintenance</h2>
+          <span id="pmFilteredCount" class="text-xs font-medium text-slate-500"></span>
         </div>
 
         <!-- PM Search & Filter Controls -->
@@ -700,14 +691,14 @@
               id="pmSearchInput"
               type="text"
               oninput="renderPmList()"
-              class="w-full border border-slate-700 rounded-xl px-3 py-2 text-sm bg-slate-950 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-violet-500"
+              class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
           </div>
           <div>
             <select
               id="pmFilterFreq"
               onchange="renderPmList()"
-              class="w-full border border-slate-700 rounded-xl px-3 py-2 text-sm bg-slate-950 text-slate-100 focus:outline-none focus:ring-2 focus:ring-violet-500"
+              class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
             >
               <option id="flt-pm-freq-all" value="ALL">All Frequencies</option>
             </select>
@@ -1685,15 +1676,15 @@
     }
 
     function getStatusPillClass(statusKey) {
-      if (statusKey === 'תקין') return 'bg-emerald-950/80 text-emerald-300 border-emerald-700/60';
-      if (statusKey === 'דורש בדיקה') return 'bg-amber-950/80 text-amber-300 border-amber-700/60';
-      return 'bg-sky-950/80 text-sky-300 border-sky-700/60';
+      if (statusKey === 'תקין') return 'bg-emerald-50 text-emerald-700 border-emerald-200';
+      if (statusKey === 'דורש בדיקה') return 'bg-amber-50 text-amber-700 border-amber-200';
+      return 'bg-sky-50 text-sky-700 border-sky-200';
     }
 
     function getPriorityBadgeClass(priorityKey) {
-      if (priorityKey === 'גבוה') return 'bg-rose-950/80 text-rose-300 border-rose-700/60';
-      if (priorityKey === 'נמוך') return 'bg-teal-950/80 text-teal-300 border-teal-700/60';
-      return 'bg-amber-950/80 text-amber-300 border-amber-700/60';
+      if (priorityKey === 'גבוה') return 'bg-rose-50 text-rose-700 border-rose-200';
+      if (priorityKey === 'נמוך') return 'bg-slate-100 text-slate-700 border-slate-200';
+      return 'bg-amber-50 text-amber-700 border-amber-200';
     }
 
     function getLocalizedField(record, field, lang) {
@@ -2099,7 +2090,7 @@
       if (filtered.length === 0) {
         woBody.innerHTML = `
           <tr>
-            <td colspan="6" class="py-5 px-3 text-center text-slate-400">${t.noMatchingWo}</td>
+            <td colspan="6" class="py-4 px-3 text-center text-slate-400">${t.noMatchingWo}</td>
           </tr>
         `;
         return;
@@ -2114,19 +2105,19 @@
         const safeNum = `'${String(wo.wo_number || '').replace(/'/g, "\\'")}'`;
 
         return `
-          <tr class="hover:bg-slate-800/70 transition-colors">
-            <td class="py-2.5 px-3 font-bold text-white">${wo.wo_number || ''}</td>
-            <td class="py-2.5 px-3 font-medium text-slate-100">${getLocalizedField(wo, 'title', currentLang)}</td>
-            <td class="py-2.5 px-3 text-slate-300">${getLocalizedField(wo, 'site_name', currentLang)}</td>
+          <tr class="hover:bg-slate-50">
+            <td class="py-2.5 px-3 font-medium text-slate-900">${wo.wo_number || ''}</td>
+            <td class="py-2.5 px-3">${getLocalizedField(wo, 'title', currentLang)}</td>
+            <td class="py-2.5 px-3 text-slate-600">${getLocalizedField(wo, 'site_name', currentLang)}</td>
             <td class="py-2.5 px-3">
-              <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold border ${prioBadge}">
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-medium border ${prioBadge}">
                 ${translateDbValue(wo.priority, PRIORITY_MAP, currentLang)}
               </span>
             </td>
             <td class="py-2.5 px-3">
               <select
                 onchange="updateWorkOrderStatus(${safeId}, ${safeNum}, this.value)"
-                class="px-2.5 py-1 rounded-full text-xs font-semibold border focus:outline-none focus:ring-2 focus:ring-teal-500 cursor-pointer ${statusPill}"
+                class="px-2.5 py-1 rounded-full text-xs font-medium border focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer ${statusPill}"
               >
                 <option value="בטיפול" ${currentStatus === 'בטיפול' ? 'selected' : ''}>${translateDbValue('בטיפול', STATUS_MAP, currentLang)}</option>
                 <option value="דורש בדיקה" ${currentStatus === 'דורש בדיקה' ? 'selected' : ''}>${translateDbValue('דורש בדיקה', STATUS_MAP, currentLang)}</option>
@@ -2138,12 +2129,12 @@
                 <button
                   type="button"
                   onclick="openEditWorkOrder(${safeNum})"
-                  class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-950/80 hover:bg-amber-900/80 text-amber-200 border border-amber-700/60 transition"
+                  class="px-2.5 py-1 rounded-lg text-xs font-medium bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 transition"
                 >${t.btnEdit}</button>
                 <button
                   type="button"
                   onclick="deleteWorkOrder(${safeId}, ${safeNum})"
-                  class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-rose-950/80 hover:bg-rose-900/80 text-rose-200 border border-rose-700/60 transition"
+                  class="px-2.5 py-1 rounded-lg text-xs font-medium bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 transition"
                 >${t.btnDelete}</button>
               </div>
             </td>
@@ -2193,7 +2184,7 @@
 
       const assetsListEl = document.getElementById('assetsList');
       if (filtered.length === 0) {
-        assetsListEl.innerHTML = `<li class="p-4 rounded-xl bg-slate-950/80 border border-slate-800 text-center text-slate-400">${t.noMatchingAssets}</li>`;
+        assetsListEl.innerHTML = `<li class="p-4 rounded-xl bg-slate-50 border border-slate-100 text-center text-slate-400">${t.noMatchingAssets}</li>`;
         return;
       }
 
@@ -2204,15 +2195,15 @@
         const badgeClass = getStatusPillClass(currentStatus);
 
         return `
-          <li class="p-3.5 rounded-xl bg-slate-950/85 border border-slate-800 hover:border-slate-700 flex flex-wrap items-center justify-between gap-2 transition">
+          <li class="p-3 rounded-xl bg-slate-50 border border-slate-100 flex flex-wrap items-center justify-between gap-2">
             <div>
-              <div class="font-bold text-white">${getLocalizedField(a, 'name', currentLang)} <span class="text-xs font-semibold text-teal-400">(${a.asset_code || ''})</span></div>
-              <div class="text-xs text-slate-400 mt-0.5">${getLocalizedField(a, 'site_name', currentLang)} • ${getLocalizedField(a, 'category', currentLang)}</div>
+              <div class="font-semibold text-slate-900">${getLocalizedField(a, 'name', currentLang)} <span class="text-xs text-slate-400">(${a.asset_code || ''})</span></div>
+              <div class="text-xs text-slate-500">${getLocalizedField(a, 'site_name', currentLang)} • ${getLocalizedField(a, 'category', currentLang)}</div>
             </div>
             <div class="flex items-center gap-1.5">
               <select
                 onchange="updateAssetStatus(${safeId}, ${safeCode}, this.value)"
-                class="text-xs font-semibold px-2.5 py-1 rounded-full border cursor-pointer focus:outline-none focus:ring-2 focus:ring-teal-500 ${badgeClass}"
+                class="text-xs font-medium px-2.5 py-1 rounded-full border cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-500 ${badgeClass}"
               >
                 <option value="תקין" ${currentStatus === 'תקין' ? 'selected' : ''}>${translateDbValue('תקין', STATUS_MAP, currentLang)}</option>
                 <option value="דורש בדיקה" ${currentStatus === 'דורש בדיקה' ? 'selected' : ''}>${translateDbValue('דורש בדיקה', STATUS_MAP, currentLang)}</option>
@@ -2221,12 +2212,12 @@
               <button
                 type="button"
                 onclick="openEditAsset(${safeCode})"
-                class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-950/80 hover:bg-amber-900/80 text-amber-200 border border-amber-700/60 transition"
+                class="px-2 py-1 rounded-lg text-xs font-medium bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 transition"
               >${t.btnEdit}</button>
               <button
                 type="button"
                 onclick="deleteAsset(${safeId}, ${safeCode})"
-                class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-rose-950/80 hover:bg-rose-900/80 text-rose-200 border border-rose-700/60 transition"
+                class="px-2 py-1 rounded-lg text-xs font-medium bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 transition"
               >${t.btnDelete}</button>
             </div>
           </li>
@@ -2275,7 +2266,7 @@
 
       const pmListEl = document.getElementById('pmList');
       if (filtered.length === 0) {
-        pmListEl.innerHTML = `<li class="p-4 rounded-xl bg-slate-950/80 border border-slate-800 text-center text-slate-400">${t.noMatchingPm}</li>`;
+        pmListEl.innerHTML = `<li class="p-4 rounded-xl bg-slate-50 border border-slate-100 text-center text-slate-400">${t.noMatchingPm}</li>`;
         return;
       }
 
@@ -2285,27 +2276,27 @@
         const dueText = pm.next_due_at ? formatDisplayDate(pm.next_due_at, currentLang) : '';
 
         return `
-          <li class="p-3.5 rounded-xl bg-slate-950/85 border border-slate-800 hover:border-slate-700 flex flex-wrap items-center justify-between gap-2 transition">
+          <li class="p-3 rounded-xl bg-slate-50 border border-slate-100 flex flex-wrap items-center justify-between gap-2">
             <div>
-              <div class="font-bold text-white">${getLocalizedField(pm, 'title', currentLang)} <span class="text-xs font-semibold text-violet-400">(${pm.pm_code || ''})</span></div>
-              <div class="text-xs text-slate-400 mt-0.5">${getLocalizedField(pm, 'site_name', currentLang)} • ${getLocalizedField(pm, 'frequency', currentLang)} • ${getLocalizedField(pm, 'assigned_technician', currentLang)}</div>
-              ${dueText ? `<div class="text-xs text-violet-300 font-semibold mt-1">${t.lblNextDueShort}: ${dueText}</div>` : ''}
+              <div class="font-semibold text-slate-900">${getLocalizedField(pm, 'title', currentLang)} <span class="text-xs text-slate-400">(${pm.pm_code || ''})</span></div>
+              <div class="text-xs text-slate-500">${getLocalizedField(pm, 'site_name', currentLang)} • ${getLocalizedField(pm, 'frequency', currentLang)} • ${getLocalizedField(pm, 'assigned_technician', currentLang)}</div>
+              ${dueText ? `<div class="text-xs text-indigo-600 font-medium mt-0.5">${t.lblNextDueShort}: ${dueText}</div>` : ''}
             </div>
             <div class="flex flex-wrap items-center gap-1.5">
               <button
                 type="button"
                 onclick="markPmDone(${safeId}, ${safeCode})"
-                class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-950/80 hover:bg-emerald-900/80 text-emerald-200 border border-emerald-700/60 transition"
+                class="px-2 py-1 rounded-lg text-xs font-medium bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 transition"
               >${t.btnMarkDone}</button>
               <button
                 type="button"
                 onclick="openEditPm(${safeCode})"
-                class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-950/80 hover:bg-amber-900/80 text-amber-200 border border-amber-700/60 transition"
+                class="px-2 py-1 rounded-lg text-xs font-medium bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 transition"
               >${t.btnEdit}</button>
               <button
                 type="button"
                 onclick="deletePm(${safeId}, ${safeCode})"
-                class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-rose-950/80 hover:bg-rose-900/80 text-rose-200 border border-rose-700/60 transition"
+                class="px-2 py-1 rounded-lg text-xs font-medium bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 transition"
               >${t.btnDelete}</button>
             </div>
           </li>
@@ -2318,7 +2309,7 @@
       const banner = document.getElementById('statusBanner');
 
       if (!SUPABASE_KEY || SUPABASE_KEY === 'YOUR_PUBLISHABLE_KEY_HERE') {
-        banner.className = 'mb-6 text-sm font-medium rounded-2xl px-4 py-3 bg-amber-950/80 text-amber-200 border border-amber-700/60 shadow';
+        banner.className = 'mb-6 text-sm rounded-xl px-4 py-3 bg-amber-50 text-amber-800 border border-amber-200';
         banner.textContent = t.keyMissing;
         return;
       }
@@ -2343,10 +2334,10 @@
 
         await loadAllData();
 
-        banner.className = 'mb-6 text-sm font-medium rounded-2xl px-4 py-3 bg-emerald-950/80 text-emerald-200 border border-emerald-700/60 shadow';
+        banner.className = 'mb-6 text-sm rounded-xl px-4 py-3 bg-emerald-50 text-emerald-800 border border-emerald-200';
         banner.textContent = t.pmMarkedDone;
       } catch (err) {
-        banner.className = 'mb-6 text-sm font-medium rounded-2xl px-4 py-3 bg-rose-950/80 text-rose-200 border border-rose-700/60 shadow';
+        banner.className = 'mb-6 text-sm rounded-xl px-4 py-3 bg-rose-50 text-rose-800 border border-rose-200';
         banner.textContent = t.pmMarkDoneError + (err.message || err);
       }
     }
@@ -2384,7 +2375,7 @@
       const banner = document.getElementById('statusBanner');
 
       if (!SUPABASE_KEY || SUPABASE_KEY === 'YOUR_PUBLISHABLE_KEY_HERE') {
-        banner.className = 'mb-6 text-sm font-medium rounded-2xl px-4 py-3 bg-amber-950/80 text-amber-200 border border-amber-700/60 shadow';
+        banner.className = 'mb-6 text-sm rounded-xl px-4 py-3 bg-amber-50 text-amber-800 border border-amber-200';
         banner.textContent = t.keyMissing;
         return;
       }
@@ -2443,10 +2434,10 @@
         closeEditAsset();
         await loadAllData();
 
-        banner.className = 'mb-6 text-sm font-medium rounded-2xl px-4 py-3 bg-emerald-950/80 text-emerald-200 border border-emerald-700/60 shadow';
+        banner.className = 'mb-6 text-sm rounded-xl px-4 py-3 bg-emerald-50 text-emerald-800 border border-emerald-200';
         banner.textContent = t.assetUpdated;
       } catch (err) {
-        banner.className = 'mb-6 text-sm font-medium rounded-2xl px-4 py-3 bg-rose-950/80 text-rose-200 border border-rose-700/60 shadow';
+        banner.className = 'mb-6 text-sm rounded-xl px-4 py-3 bg-rose-50 text-rose-800 border border-rose-200';
         banner.textContent = t.assetUpdateError + (err.message || err);
       }
     }
@@ -2458,7 +2449,7 @@
       if (!window.confirm(t.confirmDeleteAsset)) return;
 
       if (!SUPABASE_KEY || SUPABASE_KEY === 'YOUR_PUBLISHABLE_KEY_HERE') {
-        banner.className = 'mb-6 text-sm font-medium rounded-2xl px-4 py-3 bg-amber-950/80 text-amber-200 border border-amber-700/60 shadow';
+        banner.className = 'mb-6 text-sm rounded-xl px-4 py-3 bg-amber-50 text-amber-800 border border-amber-200';
         banner.textContent = t.keyMissing;
         return;
       }
@@ -2483,10 +2474,10 @@
 
         await loadAllData();
 
-        banner.className = 'mb-6 text-sm font-medium rounded-2xl px-4 py-3 bg-emerald-950/80 text-emerald-200 border border-emerald-700/60 shadow';
+        banner.className = 'mb-6 text-sm rounded-xl px-4 py-3 bg-emerald-50 text-emerald-800 border border-emerald-200';
         banner.textContent = t.assetDeleted;
       } catch (err) {
-        banner.className = 'mb-6 text-sm font-medium rounded-2xl px-4 py-3 bg-rose-950/80 text-rose-200 border border-rose-700/60 shadow';
+        banner.className = 'mb-6 text-sm rounded-xl px-4 py-3 bg-rose-50 text-rose-800 border border-rose-200';
         banner.textContent = t.assetDeleteError + (err.message || err);
       }
     }
@@ -2525,7 +2516,7 @@
       const banner = document.getElementById('statusBanner');
 
       if (!SUPABASE_KEY || SUPABASE_KEY === 'YOUR_PUBLISHABLE_KEY_HERE') {
-        banner.className = 'mb-6 text-sm font-medium rounded-2xl px-4 py-3 bg-amber-950/80 text-amber-200 border border-amber-700/60 shadow';
+        banner.className = 'mb-6 text-sm rounded-xl px-4 py-3 bg-amber-50 text-amber-800 border border-amber-200';
         banner.textContent = t.keyMissing;
         return;
       }
@@ -2592,10 +2583,10 @@
         closeEditPm();
         await loadAllData();
 
-        banner.className = 'mb-6 text-sm font-medium rounded-2xl px-4 py-3 bg-emerald-950/80 text-emerald-200 border border-emerald-700/60 shadow';
+        banner.className = 'mb-6 text-sm rounded-xl px-4 py-3 bg-emerald-50 text-emerald-800 border border-emerald-200';
         banner.textContent = t.pmUpdated;
       } catch (err) {
-        banner.className = 'mb-6 text-sm font-medium rounded-2xl px-4 py-3 bg-rose-950/80 text-rose-200 border border-rose-700/60 shadow';
+        banner.className = 'mb-6 text-sm rounded-xl px-4 py-3 bg-rose-50 text-rose-800 border border-rose-200';
         banner.textContent = t.pmUpdateError + (err.message || err);
       }
     }
@@ -2607,7 +2598,7 @@
       if (!window.confirm(t.confirmDeletePm)) return;
 
       if (!SUPABASE_KEY || SUPABASE_KEY === 'YOUR_PUBLISHABLE_KEY_HERE') {
-        banner.className = 'mb-6 text-sm font-medium rounded-2xl px-4 py-3 bg-amber-950/80 text-amber-200 border border-amber-700/60 shadow';
+        banner.className = 'mb-6 text-sm rounded-xl px-4 py-3 bg-amber-50 text-amber-800 border border-amber-200';
         banner.textContent = t.keyMissing;
         return;
       }
@@ -2632,10 +2623,10 @@
 
         await loadAllData();
 
-        banner.className = 'mb-6 text-sm font-medium rounded-2xl px-4 py-3 bg-emerald-950/80 text-emerald-200 border border-emerald-700/60 shadow';
+        banner.className = 'mb-6 text-sm rounded-xl px-4 py-3 bg-emerald-50 text-emerald-800 border border-emerald-200';
         banner.textContent = t.pmDeleted;
       } catch (err) {
-        banner.className = 'mb-6 text-sm font-medium rounded-2xl px-4 py-3 bg-rose-950/80 text-rose-200 border border-rose-700/60 shadow';
+        banner.className = 'mb-6 text-sm rounded-xl px-4 py-3 bg-rose-50 text-rose-800 border border-rose-200';
         banner.textContent = t.pmDeleteError + (err.message || err);
       }
     }
@@ -2646,7 +2637,7 @@
       const banner = document.getElementById('statusBanner');
 
       if (!SUPABASE_KEY || SUPABASE_KEY === 'YOUR_PUBLISHABLE_KEY_HERE') {
-        banner.className = 'mb-6 text-sm font-medium rounded-2xl px-4 py-3 bg-amber-950/80 text-amber-200 border border-amber-700/60 shadow';
+        banner.className = 'mb-6 text-sm rounded-xl px-4 py-3 bg-amber-50 text-amber-800 border border-amber-200';
         banner.textContent = t.keyMissing;
         return;
       }
@@ -2720,10 +2711,10 @@
         document.getElementById('pmForm').reset();
         await loadAllData();
 
-        banner.className = 'mb-6 text-sm font-medium rounded-2xl px-4 py-3 bg-emerald-950/80 text-emerald-200 border border-emerald-700/60 shadow';
+        banner.className = 'mb-6 text-sm rounded-xl px-4 py-3 bg-emerald-50 text-emerald-800 border border-emerald-200';
         banner.textContent = t.pmCreated;
       } catch (err) {
-        banner.className = 'mb-6 text-sm font-medium rounded-2xl px-4 py-3 bg-rose-950/80 text-rose-200 border border-rose-700/60 shadow';
+        banner.className = 'mb-6 text-sm rounded-xl px-4 py-3 bg-rose-50 text-rose-800 border border-rose-200';
         banner.textContent = t.pmCreateError + (err.message || err);
       }
     }
@@ -2734,7 +2725,7 @@
       const banner = document.getElementById('statusBanner');
 
       if (!SUPABASE_KEY || SUPABASE_KEY === 'YOUR_PUBLISHABLE_KEY_HERE') {
-        banner.className = 'mb-6 text-sm font-medium rounded-2xl px-4 py-3 bg-amber-950/80 text-amber-200 border border-amber-700/60 shadow';
+        banner.className = 'mb-6 text-sm rounded-xl px-4 py-3 bg-amber-50 text-amber-800 border border-amber-200';
         banner.textContent = t.keyMissing;
         return;
       }
@@ -2792,10 +2783,10 @@
         document.getElementById('assetForm').reset();
         await loadAllData();
 
-        banner.className = 'mb-6 text-sm font-medium rounded-2xl px-4 py-3 bg-emerald-950/80 text-emerald-200 border border-emerald-700/60 shadow';
+        banner.className = 'mb-6 text-sm rounded-xl px-4 py-3 bg-emerald-50 text-emerald-800 border border-emerald-200';
         banner.textContent = t.assetCreated;
       } catch (err) {
-        banner.className = 'mb-6 text-sm font-medium rounded-2xl px-4 py-3 bg-rose-950/80 text-rose-200 border border-rose-700/60 shadow';
+        banner.className = 'mb-6 text-sm rounded-xl px-4 py-3 bg-rose-50 text-rose-800 border border-rose-200';
         banner.textContent = t.assetCreateError + (err.message || err);
       }
     }
@@ -2833,7 +2824,7 @@
       const banner = document.getElementById('statusBanner');
 
       if (!SUPABASE_KEY || SUPABASE_KEY === 'YOUR_PUBLISHABLE_KEY_HERE') {
-        banner.className = 'mb-6 text-sm font-medium rounded-2xl px-4 py-3 bg-amber-950/80 text-amber-200 border border-amber-700/60 shadow';
+        banner.className = 'mb-6 text-sm rounded-xl px-4 py-3 bg-amber-50 text-amber-800 border border-amber-200';
         banner.textContent = t.keyMissing;
         return;
       }
@@ -2892,10 +2883,10 @@
         closeEditWorkOrder();
         await loadAllData();
 
-        banner.className = 'mb-6 text-sm font-medium rounded-2xl px-4 py-3 bg-emerald-950/80 text-emerald-200 border border-emerald-700/60 shadow';
+        banner.className = 'mb-6 text-sm rounded-xl px-4 py-3 bg-emerald-50 text-emerald-800 border border-emerald-200';
         banner.textContent = t.woUpdated;
       } catch (err) {
-        banner.className = 'mb-6 text-sm font-medium rounded-2xl px-4 py-3 bg-rose-950/80 text-rose-200 border border-rose-700/60 shadow';
+        banner.className = 'mb-6 text-sm rounded-xl px-4 py-3 bg-rose-50 text-rose-800 border border-rose-200';
         banner.textContent = t.woUpdateError + (err.message || err);
       }
     }
@@ -2907,7 +2898,7 @@
       if (!window.confirm(t.confirmDeleteWo)) return;
 
       if (!SUPABASE_KEY || SUPABASE_KEY === 'YOUR_PUBLISHABLE_KEY_HERE') {
-        banner.className = 'mb-6 text-sm font-medium rounded-2xl px-4 py-3 bg-amber-950/80 text-amber-200 border border-amber-700/60 shadow';
+        banner.className = 'mb-6 text-sm rounded-xl px-4 py-3 bg-amber-50 text-amber-800 border border-amber-200';
         banner.textContent = t.keyMissing;
         return;
       }
@@ -2932,10 +2923,10 @@
 
         await loadAllData();
 
-        banner.className = 'mb-6 text-sm font-medium rounded-2xl px-4 py-3 bg-emerald-950/80 text-emerald-200 border border-emerald-700/60 shadow';
+        banner.className = 'mb-6 text-sm rounded-xl px-4 py-3 bg-emerald-50 text-emerald-800 border border-emerald-200';
         banner.textContent = t.woDeleted;
       } catch (err) {
-        banner.className = 'mb-6 text-sm font-medium rounded-2xl px-4 py-3 bg-rose-950/80 text-rose-200 border border-rose-700/60 shadow';
+        banner.className = 'mb-6 text-sm rounded-xl px-4 py-3 bg-rose-50 text-rose-800 border border-rose-200';
         banner.textContent = t.woDeleteError + (err.message || err);
       }
     }
@@ -2946,7 +2937,7 @@
       const banner = document.getElementById('statusBanner');
 
       if (!SUPABASE_KEY || SUPABASE_KEY === 'YOUR_PUBLISHABLE_KEY_HERE') {
-        banner.className = 'mb-6 text-sm font-medium rounded-2xl px-4 py-3 bg-amber-950/80 text-amber-200 border border-amber-700/60 shadow';
+        banner.className = 'mb-6 text-sm rounded-xl px-4 py-3 bg-amber-50 text-amber-800 border border-amber-200';
         banner.textContent = t.keyMissing;
         return;
       }
@@ -3004,10 +2995,10 @@
         document.getElementById('woForm').reset();
         await loadAllData();
 
-        banner.className = 'mb-6 text-sm font-medium rounded-2xl px-4 py-3 bg-emerald-950/80 text-emerald-200 border border-emerald-700/60 shadow';
+        banner.className = 'mb-6 text-sm rounded-xl px-4 py-3 bg-emerald-50 text-emerald-800 border border-emerald-200';
         banner.textContent = t.woCreated;
       } catch (err) {
-        banner.className = 'mb-6 text-sm font-medium rounded-2xl px-4 py-3 bg-rose-950/80 text-rose-200 border border-rose-700/60 shadow';
+        banner.className = 'mb-6 text-sm rounded-xl px-4 py-3 bg-rose-50 text-rose-800 border border-rose-200';
         banner.textContent = t.woCreateError + (err.message || err);
       }
     }
@@ -3017,7 +3008,7 @@
       const banner = document.getElementById('statusBanner');
 
       if (!SUPABASE_KEY || SUPABASE_KEY === 'YOUR_PUBLISHABLE_KEY_HERE') {
-        banner.className = 'mb-6 text-sm font-medium rounded-2xl px-4 py-3 bg-amber-950/80 text-amber-200 border border-amber-700/60 shadow';
+        banner.className = 'mb-6 text-sm rounded-xl px-4 py-3 bg-amber-50 text-amber-800 border border-amber-200';
         banner.textContent = t.keyMissing;
         return;
       }
@@ -3037,10 +3028,10 @@
 
         await loadAllData();
 
-        banner.className = 'mb-6 text-sm font-medium rounded-2xl px-4 py-3 bg-emerald-950/80 text-emerald-200 border border-emerald-700/60 shadow';
+        banner.className = 'mb-6 text-sm rounded-xl px-4 py-3 bg-emerald-50 text-emerald-800 border border-emerald-200';
         banner.textContent = t.woStatusUpdated;
       } catch (err) {
-        banner.className = 'mb-6 text-sm font-medium rounded-2xl px-4 py-3 bg-rose-950/80 text-rose-200 border border-rose-700/60 shadow';
+        banner.className = 'mb-6 text-sm rounded-xl px-4 py-3 bg-rose-50 text-rose-800 border border-rose-200';
         banner.textContent = t.woStatusError + (err.message || err);
       }
     }
@@ -3050,7 +3041,7 @@
       const banner = document.getElementById('statusBanner');
 
       if (!SUPABASE_KEY || SUPABASE_KEY === 'YOUR_PUBLISHABLE_KEY_HERE') {
-        banner.className = 'mb-6 text-sm font-medium rounded-2xl px-4 py-3 bg-amber-950/80 text-amber-200 border border-amber-700/60 shadow';
+        banner.className = 'mb-6 text-sm rounded-xl px-4 py-3 bg-amber-50 text-amber-800 border border-amber-200';
         banner.textContent = t.keyMissing;
         return;
       }
@@ -3070,10 +3061,10 @@
 
         await loadAllData();
 
-        banner.className = 'mb-6 text-sm font-medium rounded-2xl px-4 py-3 bg-emerald-950/80 text-emerald-200 border border-emerald-700/60 shadow';
+        banner.className = 'mb-6 text-sm rounded-xl px-4 py-3 bg-emerald-50 text-emerald-800 border border-emerald-200';
         banner.textContent = t.assetStatusUpdated;
       } catch (err) {
-        banner.className = 'mb-6 text-sm font-medium rounded-2xl px-4 py-3 bg-rose-950/80 text-rose-200 border border-rose-700/60 shadow';
+        banner.className = 'mb-6 text-sm rounded-xl px-4 py-3 bg-rose-50 text-rose-800 border border-rose-200';
         banner.textContent = t.assetStatusError + (err.message || err);
       }
     }
@@ -3083,7 +3074,7 @@
       const banner = document.getElementById('statusBanner');
 
       if (!SUPABASE_KEY || SUPABASE_KEY === 'YOUR_PUBLISHABLE_KEY_HERE') {
-        banner.className = 'mb-6 text-sm font-medium rounded-2xl px-4 py-3 bg-amber-950/80 text-amber-200 border border-amber-700/60 shadow';
+        banner.className = 'mb-6 text-sm rounded-xl px-4 py-3 bg-amber-50 text-amber-800 border border-amber-200';
         banner.textContent = t.keyMissing;
         return;
       }
@@ -3114,10 +3105,10 @@
         renderAssets();
         renderPmList();
 
-        banner.className = 'mb-6 text-sm font-medium rounded-2xl px-4 py-3 bg-emerald-950/80 text-emerald-200 border border-emerald-700/60 shadow';
+        banner.className = 'mb-6 text-sm rounded-xl px-4 py-3 bg-emerald-50 text-emerald-800 border border-emerald-200';
         banner.textContent = t.connected;
       } catch (err) {
-        banner.className = 'mb-6 text-sm font-medium rounded-2xl px-4 py-3 bg-rose-950/80 text-rose-200 border border-rose-700/60 shadow';
+        banner.className = 'mb-6 text-sm rounded-xl px-4 py-3 bg-rose-50 text-rose-800 border border-rose-200';
         banner.textContent = t.loadError + (err.message || err);
       }
     }
