@@ -72,648 +72,683 @@
           <option value="it">Italiano (IT)</option>
           <option value="de">Deutsch (DE)</option>
         </select>
-        <button onclick="loadAllData()" class="px-4 py-1.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-sm font-semibold shadow transition">
+        <button id="refreshBtn" onclick="loadAllData()" class="px-4 py-1.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-sm font-semibold shadow transition">
           <span id="t-refresh">Refresh</span>
         </button>
       </div>
     </header>
+
+    <!-- Auth Panel -->
+    <section id="authSection" class="bg-white border-2 border-slate-400 rounded-2xl p-4 md:p-5 shadow-md mb-6">
+      <div id="loginBox">
+        <h2 id="t-login-title" class="text-lg font-extrabold text-slate-900 mb-3">Sign In</h2>
+        <form id="loginForm" onsubmit="signInUser(event)" class="grid grid-cols-1 md:grid-cols-3 gap-3 items-end">
+          <div>
+            <label id="lbl-login-email" for="loginEmailInput" class="block text-xs font-bold text-slate-800 mb-1">Email</label>
+            <input id="loginEmailInput" type="email" required autocomplete="email" class="w-full border-2 border-slate-300 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-700" />
+          </div>
+          <div>
+            <label id="lbl-login-pass" for="loginPasswordInput" class="block text-xs font-bold text-slate-800 mb-1">Password</label>
+            <input id="loginPasswordInput" type="password" required autocomplete="current-password" class="w-full border-2 border-slate-300 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-700" />
+          </div>
+          <div>
+            <button id="btn-login-submit" type="submit" class="w-full px-4 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-sm font-semibold shadow transition">
+              Sign In
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div id="sessionBox" class="hidden flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2 text-sm">
+          <span id="t-signed-in-as" class="font-bold text-slate-700">Signed in as:</span>
+          <span id="sessionEmailText" class="font-extrabold text-slate-950"></span>
+          <span id="t-role-label" class="font-bold text-slate-700">Role:</span>
+          <span id="sessionRoleBadge" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-200 text-emerald-950 border border-emerald-500"></span>
+        </div>
+        <button id="btn-logout" type="button" onclick="signOutUser()" class="px-4 py-1.5 rounded-xl bg-rose-700 hover:bg-rose-800 text-white text-sm font-semibold shadow transition">
+          Sign Out
+        </button>
+      </div>
+    </section>
 
     <!-- Status Banner -->
     <div id="statusBanner" class="mb-6 text-sm font-semibold rounded-xl px-4 py-3 bg-sky-100 text-sky-950 border-2 border-sky-500 shadow-sm">
       Connecting to Supabase...
     </div>
 
-    <!-- Summary Cards (Each with its own color block) -->
-    <section class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-      <div class="bg-emerald-100 border-2 border-emerald-600 rounded-2xl p-4 shadow-md">
-        <div id="t-card-assets" class="text-xs uppercase tracking-wider text-emerald-900 font-extrabold">Assets</div>
-        <div id="count-assets" class="text-3xl font-extrabold mt-1 text-emerald-950">0</div>
-      </div>
-      <div class="bg-sky-100 border-2 border-sky-600 rounded-2xl p-4 shadow-md">
-        <div id="t-card-wo" class="text-xs uppercase tracking-wider text-sky-900 font-extrabold">Work Orders</div>
-        <div id="count-wo" class="text-3xl font-extrabold mt-1 text-sky-950">0</div>
-      </div>
-      <div class="bg-indigo-100 border-2 border-indigo-600 rounded-2xl p-4 shadow-md">
-        <div id="t-card-pm" class="text-xs uppercase tracking-wider text-indigo-900 font-extrabold">Preventive Maintenance</div>
-        <div id="count-pm" class="text-3xl font-extrabold mt-1 text-indigo-950">0</div>
-      </div>
-    </section>
-
-    <!-- New Work Order Form (Sky Blue Block) -->
-    <section class="bg-sky-100 border-2 border-sky-600 rounded-2xl p-5 shadow-md mb-6">
-      <h2 id="t-form-wo-title" class="text-lg font-extrabold mb-4 text-sky-950">New Work Order</h2>
-      <form id="woForm" onsubmit="createWorkOrder(event)" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-3 items-end">
-        <div>
-          <label id="lbl-wo-code" for="woCodeInput" class="block text-xs font-bold text-sky-950 mb-1">Code</label>
-          <input id="woCodeInput" type="text" required placeholder="WO-2483" class="w-full border-2 border-sky-400 rounded-xl px-3 py-2 text-sm bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-700" />
+    <!-- Main Workspace (Hidden until authenticated) -->
+    <div id="workspaceContent" class="hidden">
+      <!-- Summary Cards -->
+      <section class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+        <div class="bg-emerald-100 border-2 border-emerald-600 rounded-2xl p-4 shadow-md">
+          <div id="t-card-assets" class="text-xs uppercase tracking-wider text-emerald-900 font-extrabold">Assets</div>
+          <div id="count-assets" class="text-3xl font-extrabold mt-1 text-emerald-950">0</div>
         </div>
-
-        <div class="lg:col-span-2">
-          <label id="lbl-wo-title" for="woTitleInput" class="block text-xs font-bold text-sky-950 mb-1">Title</label>
-          <input id="woTitleInput" type="text" required class="w-full border-2 border-sky-400 rounded-xl px-3 py-2 text-sm bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-700" />
+        <div class="bg-sky-100 border-2 border-sky-600 rounded-2xl p-4 shadow-md">
+          <div id="t-card-wo" class="text-xs uppercase tracking-wider text-sky-900 font-extrabold">Work Orders</div>
+          <div id="count-wo" class="text-3xl font-extrabold mt-1 text-sky-950">0</div>
         </div>
-
-        <div>
-          <label id="lbl-wo-site" for="woSiteInput" class="block text-xs font-bold text-sky-950 mb-1">Site</label>
-          <input id="woSiteInput" type="text" required class="w-full border-2 border-sky-400 rounded-xl px-3 py-2 text-sm bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-700" />
+        <div class="bg-indigo-100 border-2 border-indigo-600 rounded-2xl p-4 shadow-md">
+          <div id="t-card-pm" class="text-xs uppercase tracking-wider text-indigo-900 font-extrabold">Preventive Maintenance</div>
+          <div id="count-pm" class="text-3xl font-extrabold mt-1 text-indigo-950">0</div>
         </div>
+      </section>
 
-        <div>
-          <label id="lbl-wo-prio" for="woPrioritySelect" class="block text-xs font-bold text-sky-950 mb-1">Priority</label>
-          <select id="woPrioritySelect" class="w-full border-2 border-sky-400 rounded-xl px-3 py-2 text-sm bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-700">
-            <option id="opt-prio-low" value="נמוך">Low</option>
-            <option id="opt-prio-med" value="בינוני" selected>Medium</option>
-            <option id="opt-prio-high" value="גבוה">High</option>
-          </select>
-        </div>
-
-        <div>
-          <label id="lbl-wo-status" for="woStatusSelect" class="block text-xs font-bold text-sky-950 mb-1">Status</label>
-          <select id="woStatusSelect" class="w-full border-2 border-sky-400 rounded-xl px-3 py-2 text-sm bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-700">
-            <option id="opt-st-prog" value="בטיפול" selected>In Progress</option>
-            <option id="opt-st-insp" value="דורש בדיקה">Needs Inspection</option>
-            <option id="opt-st-ok" value="תקין">Operational</option>
-          </select>
-        </div>
-
-        <!-- Optional Translated Columns (EN / AR) -->
-        <div class="lg:col-span-6 pt-3 border-t-2 border-sky-300">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <span id="t-optional-trans-hint" class="text-xs font-semibold text-sky-950">Optional EN / AR translations (auto-filled for active language if left blank):</span>
-            <button
-              id="btn-copy-to-langs"
-              type="button"
-              onclick="copyMainFieldsToTranslations()"
-              class="px-3 py-1 rounded-lg bg-sky-200 hover:bg-sky-300 text-sky-950 border border-sky-500 text-xs font-bold transition"
-            >
-              Copy to EN & AR
-            </button>
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+      <!-- Admin-Only Creation Forms -->
+      <div id="adminCreateForms">
+        <!-- New Work Order Form -->
+        <section class="bg-sky-100 border-2 border-sky-600 rounded-2xl p-5 shadow-md mb-6">
+          <h2 id="t-form-wo-title" class="text-lg font-extrabold mb-4 text-sky-950">New Work Order</h2>
+          <form id="woForm" onsubmit="createWorkOrder(event)" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-3 items-end">
             <div>
-              <label id="lbl-wo-title-en" for="woTitleEnInput" class="block text-xs font-semibold text-sky-900 mb-1">Title (EN)</label>
-              <input id="woTitleEnInput" type="text" class="w-full border border-sky-400 rounded-xl px-3 py-1.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sky-700" />
+              <label id="lbl-wo-code" for="woCodeInput" class="block text-xs font-bold text-sky-950 mb-1">Code</label>
+              <input id="woCodeInput" type="text" required placeholder="WO-2483" class="w-full border-2 border-sky-400 rounded-xl px-3 py-2 text-sm bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-700" />
             </div>
+
+            <div class="lg:col-span-2">
+              <label id="lbl-wo-title" for="woTitleInput" class="block text-xs font-bold text-sky-950 mb-1">Title</label>
+              <input id="woTitleInput" type="text" required class="w-full border-2 border-sky-400 rounded-xl px-3 py-2 text-sm bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-700" />
+            </div>
+
             <div>
-              <label id="lbl-wo-site-en" for="woSiteEnInput" class="block text-xs font-semibold text-sky-900 mb-1">Site (EN)</label>
-              <input id="woSiteEnInput" type="text" class="w-full border border-sky-400 rounded-xl px-3 py-1.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sky-700" />
+              <label id="lbl-wo-site" for="woSiteInput" class="block text-xs font-bold text-sky-950 mb-1">Site</label>
+              <input id="woSiteInput" type="text" required class="w-full border-2 border-sky-400 rounded-xl px-3 py-2 text-sm bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-700" />
             </div>
+
             <div>
-              <label id="lbl-wo-title-ar" for="woTitleArInput" class="block text-xs font-semibold text-sky-900 mb-1">Title (AR)</label>
-              <input id="woTitleArInput" type="text" dir="rtl" class="w-full border border-sky-400 rounded-xl px-3 py-1.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sky-700" />
+              <label id="lbl-wo-prio" for="woPrioritySelect" class="block text-xs font-bold text-sky-950 mb-1">Priority</label>
+              <select id="woPrioritySelect" class="w-full border-2 border-sky-400 rounded-xl px-3 py-2 text-sm bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-700">
+                <option id="opt-prio-low" value="נמוך">Low</option>
+                <option id="opt-prio-med" value="בינוני" selected>Medium</option>
+                <option id="opt-prio-high" value="גבוה">High</option>
+              </select>
             </div>
+
             <div>
-              <label id="lbl-wo-site-ar" for="woSiteArInput" class="block text-xs font-semibold text-sky-900 mb-1">Site (AR)</label>
-              <input id="woSiteArInput" type="text" dir="rtl" class="w-full border border-sky-400 rounded-xl px-3 py-1.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sky-700" />
+              <label id="lbl-wo-status" for="woStatusSelect" class="block text-xs font-bold text-sky-950 mb-1">Status</label>
+              <select id="woStatusSelect" class="w-full border-2 border-sky-400 rounded-xl px-3 py-2 text-sm bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-700">
+                <option id="opt-st-prog" value="בטיפול" selected>In Progress</option>
+                <option id="opt-st-insp" value="דורש בדיקה">Needs Inspection</option>
+                <option id="opt-st-ok" value="תקין">Operational</option>
+              </select>
             </div>
-          </div>
-        </div>
 
-        <div class="lg:col-span-6 flex justify-end mt-1">
-          <button id="btn-wo-submit" type="submit" class="px-5 py-2 rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-sm font-semibold shadow transition">
-            Add Work Order
-          </button>
-        </div>
-      </form>
-    </section>
+            <div class="lg:col-span-6 pt-3 border-t-2 border-sky-300">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span id="t-optional-trans-hint" class="text-xs font-semibold text-sky-950">Optional EN / AR translations (auto-filled for active language if left blank):</span>
+                <button
+                  id="btn-copy-to-langs"
+                  type="button"
+                  onclick="copyMainFieldsToTranslations()"
+                  class="px-3 py-1 rounded-lg bg-sky-200 hover:bg-sky-300 text-sky-950 border border-sky-500 text-xs font-bold transition"
+                >
+                  Copy to EN & AR
+                </button>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+                <div>
+                  <label id="lbl-wo-title-en" for="woTitleEnInput" class="block text-xs font-semibold text-sky-900 mb-1">Title (EN)</label>
+                  <input id="woTitleEnInput" type="text" class="w-full border border-sky-400 rounded-xl px-3 py-1.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sky-700" />
+                </div>
+                <div>
+                  <label id="lbl-wo-site-en" for="woSiteEnInput" class="block text-xs font-semibold text-sky-900 mb-1">Site (EN)</label>
+                  <input id="woSiteEnInput" type="text" class="w-full border border-sky-400 rounded-xl px-3 py-1.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sky-700" />
+                </div>
+                <div>
+                  <label id="lbl-wo-title-ar" for="woTitleArInput" class="block text-xs font-semibold text-sky-900 mb-1">Title (AR)</label>
+                  <input id="woTitleArInput" type="text" dir="rtl" class="w-full border border-sky-400 rounded-xl px-3 py-1.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sky-700" />
+                </div>
+                <div>
+                  <label id="lbl-wo-site-ar" for="woSiteArInput" class="block text-xs font-semibold text-sky-900 mb-1">Site (AR)</label>
+                  <input id="woSiteArInput" type="text" dir="rtl" class="w-full border border-sky-400 rounded-xl px-3 py-1.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sky-700" />
+                </div>
+              </div>
+            </div>
 
-    <!-- New Asset Form (Teal Block) -->
-    <section class="bg-teal-100 border-2 border-teal-600 rounded-2xl p-5 shadow-md mb-6">
-      <h2 id="t-form-asset-title" class="text-lg font-extrabold mb-4 text-teal-950">New Asset</h2>
-      <form id="assetForm" onsubmit="createAsset(event)" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-3 items-end">
-        <div>
-          <label id="lbl-ast-code" for="assetCodeInput" class="block text-xs font-bold text-teal-950 mb-1">Code</label>
-          <input id="assetCodeInput" type="text" required placeholder="AST-104" class="w-full border-2 border-teal-400 rounded-xl px-3 py-2 text-sm bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-700" />
-        </div>
+            <div class="lg:col-span-6 flex justify-end mt-1">
+              <button id="btn-wo-submit" type="submit" class="px-5 py-2 rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-sm font-semibold shadow transition">
+                Add Work Order
+              </button>
+            </div>
+          </form>
+        </section>
 
-        <div class="lg:col-span-2">
-          <label id="lbl-ast-name" for="assetNameInput" class="block text-xs font-bold text-teal-950 mb-1">Name</label>
-          <input id="assetNameInput" type="text" required class="w-full border-2 border-teal-400 rounded-xl px-3 py-2 text-sm bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-700" />
-        </div>
-
-        <div>
-          <label id="lbl-ast-site" for="assetSiteInput" class="block text-xs font-bold text-teal-950 mb-1">Site</label>
-          <input id="assetSiteInput" type="text" required class="w-full border-2 border-teal-400 rounded-xl px-3 py-2 text-sm bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-700" />
-        </div>
-
-        <div>
-          <label id="lbl-ast-cat" for="assetCategoryInput" class="block text-xs font-bold text-teal-950 mb-1">Category</label>
-          <input id="assetCategoryInput" type="text" required class="w-full border-2 border-teal-400 rounded-xl px-3 py-2 text-sm bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-700" />
-        </div>
-
-        <div>
-          <label id="lbl-ast-status" for="assetStatusSelect" class="block text-xs font-bold text-teal-950 mb-1">Status</label>
-          <select id="assetStatusSelect" class="w-full border-2 border-teal-400 rounded-xl px-3 py-2 text-sm bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-700">
-            <option id="ast-opt-st-ok" value="תקין" selected>Operational</option>
-            <option id="ast-opt-st-insp" value="דורש בדיקה">Needs Inspection</option>
-            <option id="ast-opt-st-prog" value="בטיפול">In Progress</option>
-          </select>
-        </div>
-
-        <!-- Optional Translated Columns for Asset (EN / AR) -->
-        <div class="lg:col-span-6 pt-3 border-t-2 border-teal-300">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <span id="t-ast-trans-hint" class="text-xs font-semibold text-teal-950">Optional EN / AR translations for name & site (auto-filled for active language if left blank):</span>
-            <button
-              id="btn-ast-copy-to-langs"
-              type="button"
-              onclick="copyAssetFieldsToTranslations()"
-              class="px-3 py-1 rounded-lg bg-teal-200 hover:bg-teal-300 text-teal-950 border border-teal-500 text-xs font-bold transition"
-            >
-              Copy to EN & AR
-            </button>
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+        <!-- New Asset Form -->
+        <section class="bg-teal-100 border-2 border-teal-600 rounded-2xl p-5 shadow-md mb-6">
+          <h2 id="t-form-asset-title" class="text-lg font-extrabold mb-4 text-teal-950">New Asset</h2>
+          <form id="assetForm" onsubmit="createAsset(event)" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-3 items-end">
             <div>
-              <label id="lbl-ast-name-en" for="assetNameEnInput" class="block text-xs font-semibold text-teal-900 mb-1">Name (EN)</label>
-              <input id="assetNameEnInput" type="text" class="w-full border border-teal-400 rounded-xl px-3 py-1.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-700" />
+              <label id="lbl-ast-code" for="assetCodeInput" class="block text-xs font-bold text-teal-950 mb-1">Code</label>
+              <input id="assetCodeInput" type="text" required placeholder="AST-104" class="w-full border-2 border-teal-400 rounded-xl px-3 py-2 text-sm bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-700" />
             </div>
+
+            <div class="lg:col-span-2">
+              <label id="lbl-ast-name" for="assetNameInput" class="block text-xs font-bold text-teal-950 mb-1">Name</label>
+              <input id="assetNameInput" type="text" required class="w-full border-2 border-teal-400 rounded-xl px-3 py-2 text-sm bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-700" />
+            </div>
+
             <div>
-              <label id="lbl-ast-site-en" for="assetSiteEnInput" class="block text-xs font-semibold text-teal-900 mb-1">Site (EN)</label>
-              <input id="assetSiteEnInput" type="text" class="w-full border border-teal-400 rounded-xl px-3 py-1.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-700" />
+              <label id="lbl-ast-site" for="assetSiteInput" class="block text-xs font-bold text-teal-950 mb-1">Site</label>
+              <input id="assetSiteInput" type="text" required class="w-full border-2 border-teal-400 rounded-xl px-3 py-2 text-sm bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-700" />
             </div>
+
             <div>
-              <label id="lbl-ast-name-ar" for="assetNameArInput" class="block text-xs font-semibold text-teal-900 mb-1">Name (AR)</label>
-              <input id="assetNameArInput" type="text" dir="rtl" class="w-full border border-teal-400 rounded-xl px-3 py-1.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-700" />
+              <label id="lbl-ast-cat" for="assetCategoryInput" class="block text-xs font-bold text-teal-950 mb-1">Category</label>
+              <input id="assetCategoryInput" type="text" required class="w-full border-2 border-teal-400 rounded-xl px-3 py-2 text-sm bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-700" />
             </div>
+
             <div>
-              <label id="lbl-ast-site-ar" for="assetSiteArInput" class="block text-xs font-semibold text-teal-900 mb-1">Site (AR)</label>
-              <input id="assetSiteArInput" type="text" dir="rtl" class="w-full border border-teal-400 rounded-xl px-3 py-1.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-700" />
+              <label id="lbl-ast-status" for="assetStatusSelect" class="block text-xs font-bold text-teal-950 mb-1">Status</label>
+              <select id="assetStatusSelect" class="w-full border-2 border-teal-400 rounded-xl px-3 py-2 text-sm bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-700">
+                <option id="ast-opt-st-ok" value="תקין" selected>Operational</option>
+                <option id="ast-opt-st-insp" value="דורש בדיקה">Needs Inspection</option>
+                <option id="ast-opt-st-prog" value="בטיפול">In Progress</option>
+              </select>
             </div>
-          </div>
-        </div>
 
-        <div class="lg:col-span-6 flex justify-end mt-1">
-          <button id="btn-ast-submit" type="submit" class="px-5 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-semibold shadow transition">
-            Add Asset
-          </button>
-        </div>
-      </form>
-    </section>
+            <div class="lg:col-span-6 pt-3 border-t-2 border-teal-300">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span id="t-ast-trans-hint" class="text-xs font-semibold text-teal-950">Optional EN / AR translations for name & site (auto-filled for active language if left blank):</span>
+                <button
+                  id="btn-ast-copy-to-langs"
+                  type="button"
+                  onclick="copyAssetFieldsToTranslations()"
+                  class="px-3 py-1 rounded-lg bg-teal-200 hover:bg-teal-300 text-teal-950 border border-teal-500 text-xs font-bold transition"
+                >
+                  Copy to EN & AR
+                </button>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+                <div>
+                  <label id="lbl-ast-name-en" for="assetNameEnInput" class="block text-xs font-semibold text-teal-900 mb-1">Name (EN)</label>
+                  <input id="assetNameEnInput" type="text" class="w-full border border-teal-400 rounded-xl px-3 py-1.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-700" />
+                </div>
+                <div>
+                  <label id="lbl-ast-site-en" for="assetSiteEnInput" class="block text-xs font-semibold text-teal-900 mb-1">Site (EN)</label>
+                  <input id="assetSiteEnInput" type="text" class="w-full border border-teal-400 rounded-xl px-3 py-1.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-700" />
+                </div>
+                <div>
+                  <label id="lbl-ast-name-ar" for="assetNameArInput" class="block text-xs font-semibold text-teal-900 mb-1">Name (AR)</label>
+                  <input id="assetNameArInput" type="text" dir="rtl" class="w-full border border-teal-400 rounded-xl px-3 py-1.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-700" />
+                </div>
+                <div>
+                  <label id="lbl-ast-site-ar" for="assetSiteArInput" class="block text-xs font-semibold text-teal-900 mb-1">Site (AR)</label>
+                  <input id="assetSiteArInput" type="text" dir="rtl" class="w-full border border-teal-400 rounded-xl px-3 py-1.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-700" />
+                </div>
+              </div>
+            </div>
 
-    <!-- New Preventive Maintenance Form (Indigo Block) -->
-    <section class="bg-indigo-100 border-2 border-indigo-600 rounded-2xl p-5 shadow-md mb-6">
-      <h2 id="t-form-pm-title" class="text-lg font-extrabold mb-4 text-indigo-950">New Preventive Maintenance</h2>
-      <form id="pmForm" onsubmit="createPm(event)" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-3 items-end">
-        <div>
-          <label id="lbl-pm-code" for="pmCodeInput" class="block text-xs font-bold text-indigo-950 mb-1">Code</label>
-          <input id="pmCodeInput" type="text" required placeholder="PM-309" class="w-full border-2 border-indigo-400 rounded-xl px-3 py-2 text-sm bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-700" />
-        </div>
+            <div class="lg:col-span-6 flex justify-end mt-1">
+              <button id="btn-ast-submit" type="submit" class="px-5 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-semibold shadow transition">
+                Add Asset
+              </button>
+            </div>
+          </form>
+        </section>
 
-        <div class="lg:col-span-2">
-          <label id="lbl-pm-title" for="pmTitleInput" class="block text-xs font-bold text-indigo-950 mb-1">Title</label>
-          <input id="pmTitleInput" type="text" required class="w-full border-2 border-indigo-400 rounded-xl px-3 py-2 text-sm bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-700" />
-        </div>
-
-        <div>
-          <label id="lbl-pm-site" for="pmSiteInput" class="block text-xs font-bold text-indigo-950 mb-1">Site</label>
-          <input id="pmSiteInput" type="text" required class="w-full border-2 border-indigo-400 rounded-xl px-3 py-2 text-sm bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-700" />
-        </div>
-
-        <div>
-          <label id="lbl-pm-freq" for="pmFrequencyInput" class="block text-xs font-bold text-indigo-950 mb-1">Frequency</label>
-          <input id="pmFrequencyInput" type="text" required class="w-full border-2 border-indigo-400 rounded-xl px-3 py-2 text-sm bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-700" />
-        </div>
-
-        <div>
-          <label id="lbl-pm-tech" for="pmTechInput" class="block text-xs font-bold text-indigo-950 mb-1">Technician</label>
-          <input id="pmTechInput" type="text" required class="w-full border-2 border-indigo-400 rounded-xl px-3 py-2 text-sm bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-700" />
-        </div>
-
-        <div class="lg:col-span-2">
-          <label id="lbl-pm-due" for="pmNextDueInput" class="block text-xs font-bold text-indigo-950 mb-1">Next Due Date</label>
-          <input id="pmNextDueInput" type="datetime-local" class="w-full border-2 border-indigo-400 rounded-xl px-3 py-2 text-sm bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-700" />
-        </div>
-
-        <!-- Optional Translated Columns for PM (EN / AR) -->
-        <div class="lg:col-span-6 pt-3 border-t-2 border-indigo-300">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <span id="t-pm-trans-hint" class="text-xs font-semibold text-indigo-950">Optional EN / AR translations for title & site (auto-filled for active language if left blank):</span>
-            <button
-              id="btn-pm-copy-to-langs"
-              type="button"
-              onclick="copyPmFieldsToTranslations()"
-              class="px-3 py-1 rounded-lg bg-indigo-200 hover:bg-indigo-300 text-indigo-950 border border-indigo-500 text-xs font-bold transition"
-            >
-              Copy to EN & AR
-            </button>
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+        <!-- New Preventive Maintenance Form -->
+        <section class="bg-indigo-100 border-2 border-indigo-600 rounded-2xl p-5 shadow-md mb-6">
+          <h2 id="t-form-pm-title" class="text-lg font-extrabold mb-4 text-indigo-950">New Preventive Maintenance</h2>
+          <form id="pmForm" onsubmit="createPm(event)" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-3 items-end">
             <div>
-              <label id="lbl-pm-title-en" for="pmTitleEnInput" class="block text-xs font-semibold text-indigo-900 mb-1">Title (EN)</label>
-              <input id="pmTitleEnInput" type="text" class="w-full border border-indigo-400 rounded-xl px-3 py-1.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-700" />
+              <label id="lbl-pm-code" for="pmCodeInput" class="block text-xs font-bold text-indigo-950 mb-1">Code</label>
+              <input id="pmCodeInput" type="text" required placeholder="PM-309" class="w-full border-2 border-indigo-400 rounded-xl px-3 py-2 text-sm bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-700" />
             </div>
+
+            <div class="lg:col-span-2">
+              <label id="lbl-pm-title" for="pmTitleInput" class="block text-xs font-bold text-indigo-950 mb-1">Title</label>
+              <input id="pmTitleInput" type="text" required class="w-full border-2 border-indigo-400 rounded-xl px-3 py-2 text-sm bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-700" />
+            </div>
+
             <div>
-              <label id="lbl-pm-site-en" for="pmSiteEnInput" class="block text-xs font-semibold text-indigo-900 mb-1">Site (EN)</label>
-              <input id="pmSiteEnInput" type="text" class="w-full border border-indigo-400 rounded-xl px-3 py-1.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-700" />
+              <label id="lbl-pm-site" for="pmSiteInput" class="block text-xs font-bold text-indigo-950 mb-1">Site</label>
+              <input id="pmSiteInput" type="text" required class="w-full border-2 border-indigo-400 rounded-xl px-3 py-2 text-sm bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-700" />
             </div>
+
             <div>
-              <label id="lbl-pm-title-ar" for="pmTitleArInput" class="block text-xs font-semibold text-indigo-900 mb-1">Title (AR)</label>
-              <input id="pmTitleArInput" type="text" dir="rtl" class="w-full border border-indigo-400 rounded-xl px-3 py-1.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-700" />
+              <label id="lbl-pm-freq" for="pmFrequencyInput" class="block text-xs font-bold text-indigo-950 mb-1">Frequency</label>
+              <input id="pmFrequencyInput" type="text" required class="w-full border-2 border-indigo-400 rounded-xl px-3 py-2 text-sm bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-700" />
             </div>
+
             <div>
-              <label id="lbl-pm-site-ar" for="pmSiteArInput" class="block text-xs font-semibold text-indigo-900 mb-1">Site (AR)</label>
-              <input id="pmSiteArInput" type="text" dir="rtl" class="w-full border border-indigo-400 rounded-xl px-3 py-1.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-700" />
+              <label id="lbl-pm-tech" for="pmTechInput" class="block text-xs font-bold text-indigo-950 mb-1">Technician</label>
+              <input id="pmTechInput" type="text" required class="w-full border-2 border-indigo-400 rounded-xl px-3 py-2 text-sm bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-700" />
             </div>
-          </div>
-        </div>
 
-        <div class="lg:col-span-6 flex justify-end mt-1">
-          <button id="btn-pm-submit" type="submit" class="px-5 py-2 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-sm font-semibold shadow transition">
-            Add PM
-          </button>
-        </div>
-      </form>
-    </section>
-
-    <!-- Edit Work Order Panel (Amber Block - Hidden by default) -->
-    <section id="editWoSection" class="hidden bg-amber-100 border-2 border-amber-600 rounded-2xl p-5 shadow-md mb-6">
-      <h2 id="t-edit-wo-title" class="text-lg font-extrabold mb-4 text-amber-950">Edit Work Order</h2>
-      <form id="editWoForm" onsubmit="saveWorkOrderEdit(event)" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-3 items-end">
-        <input id="editWoId" type="hidden" />
-        <input id="editWoOriginalNum" type="hidden" />
-
-        <div>
-          <label id="edit-lbl-code" for="editWoCodeInput" class="block text-xs font-bold text-amber-950 mb-1">Code</label>
-          <input id="editWoCodeInput" type="text" required class="w-full border-2 border-amber-400 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-amber-700" />
-        </div>
-
-        <div class="lg:col-span-2">
-          <label id="edit-lbl-title" for="editWoTitleInput" class="block text-xs font-bold text-amber-950 mb-1">Title</label>
-          <input id="editWoTitleInput" type="text" required class="w-full border-2 border-amber-400 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-amber-700" />
-        </div>
-
-        <div>
-          <label id="edit-lbl-site" for="editWoSiteInput" class="block text-xs font-bold text-amber-950 mb-1">Site</label>
-          <input id="editWoSiteInput" type="text" required class="w-full border-2 border-amber-400 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-amber-700" />
-        </div>
-
-        <div>
-          <label id="edit-lbl-prio" for="editWoPrioritySelect" class="block text-xs font-bold text-amber-950 mb-1">Priority</label>
-          <select id="editWoPrioritySelect" class="w-full border-2 border-amber-400 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-amber-700">
-            <option id="edit-opt-prio-low" value="נמוך">Low</option>
-            <option id="edit-opt-prio-med" value="בינוני">Medium</option>
-            <option id="edit-opt-prio-high" value="גבוה">High</option>
-          </select>
-        </div>
-
-        <div>
-          <label id="edit-lbl-status" for="editWoStatusSelect" class="block text-xs font-bold text-amber-950 mb-1">Status</label>
-          <select id="editWoStatusSelect" class="w-full border-2 border-amber-400 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-amber-700">
-            <option id="edit-opt-st-prog" value="בטיפול">In Progress</option>
-            <option id="edit-opt-st-insp" value="דורש בדיקה">Needs Inspection</option>
-            <option id="edit-opt-st-ok" value="תקין">Operational</option>
-          </select>
-        </div>
-
-        <!-- Direct Translation Fields for Edit Work Order (EN / AR) -->
-        <div class="lg:col-span-6 pt-2 border-t-2 border-amber-300">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <span id="edit-wo-trans-hint" class="text-xs font-semibold text-amber-950">Direct EN / AR translations:</span>
-            <button
-              id="edit-wo-copy-btn"
-              type="button"
-              onclick="copyEditWoFieldsToTranslations()"
-              class="px-2.5 py-1 rounded-lg bg-amber-200 hover:bg-amber-300 text-amber-950 border border-amber-500 text-xs font-bold transition"
-            >
-              Copy to EN & AR
-            </button>
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
-            <div>
-              <label id="edit-wo-lbl-title-en" for="editWoTitleEnInput" class="block text-xs font-semibold text-amber-900 mb-1">Title (EN)</label>
-              <input id="editWoTitleEnInput" type="text" class="w-full border border-amber-400 rounded-xl px-3 py-1.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-amber-700" />
+            <div class="lg:col-span-2">
+              <label id="lbl-pm-due" for="pmNextDueInput" class="block text-xs font-bold text-indigo-950 mb-1">Next Due Date</label>
+              <input id="pmNextDueInput" type="datetime-local" class="w-full border-2 border-indigo-400 rounded-xl px-3 py-2 text-sm bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-700" />
             </div>
-            <div>
-              <label id="edit-wo-lbl-site-en" for="editWoSiteEnInput" class="block text-xs font-semibold text-amber-900 mb-1">Site (EN)</label>
-              <input id="editWoSiteEnInput" type="text" class="w-full border border-amber-400 rounded-xl px-3 py-1.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-amber-700" />
+
+            <div class="lg:col-span-6 pt-3 border-t-2 border-indigo-300">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span id="t-pm-trans-hint" class="text-xs font-semibold text-indigo-950">Optional EN / AR translations for title & site (auto-filled for active language if left blank):</span>
+                <button
+                  id="btn-pm-copy-to-langs"
+                  type="button"
+                  onclick="copyPmFieldsToTranslations()"
+                  class="px-3 py-1 rounded-lg bg-indigo-200 hover:bg-indigo-300 text-indigo-950 border border-indigo-500 text-xs font-bold transition"
+                >
+                  Copy to EN & AR
+                </button>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+                <div>
+                  <label id="lbl-pm-title-en" for="pmTitleEnInput" class="block text-xs font-semibold text-indigo-900 mb-1">Title (EN)</label>
+                  <input id="pmTitleEnInput" type="text" class="w-full border border-indigo-400 rounded-xl px-3 py-1.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-700" />
+                </div>
+                <div>
+                  <label id="lbl-pm-site-en" for="pmSiteEnInput" class="block text-xs font-semibold text-indigo-900 mb-1">Site (EN)</label>
+                  <input id="pmSiteEnInput" type="text" class="w-full border border-indigo-400 rounded-xl px-3 py-1.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-700" />
+                </div>
+                <div>
+                  <label id="lbl-pm-title-ar" for="pmTitleArInput" class="block text-xs font-semibold text-indigo-900 mb-1">Title (AR)</label>
+                  <input id="pmTitleArInput" type="text" dir="rtl" class="w-full border border-indigo-400 rounded-xl px-3 py-1.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-700" />
+                </div>
+                <div>
+                  <label id="lbl-pm-site-ar" for="pmSiteArInput" class="block text-xs font-semibold text-indigo-900 mb-1">Site (AR)</label>
+                  <input id="pmSiteArInput" type="text" dir="rtl" class="w-full border border-indigo-400 rounded-xl px-3 py-1.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-700" />
+                </div>
+              </div>
             </div>
-            <div>
-              <label id="edit-wo-lbl-title-ar" for="editWoTitleArInput" class="block text-xs font-semibold text-amber-900 mb-1">Title (AR)</label>
-              <input id="editWoTitleArInput" type="text" dir="rtl" class="w-full border border-amber-400 rounded-xl px-3 py-1.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-amber-700" />
+
+            <div class="lg:col-span-6 flex justify-end mt-1">
+              <button id="btn-pm-submit" type="submit" class="px-5 py-2 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-sm font-semibold shadow transition">
+                Add PM
+              </button>
             </div>
-            <div>
-              <label id="edit-wo-lbl-site-ar" for="editWoSiteArInput" class="block text-xs font-semibold text-amber-900 mb-1">Site (AR)</label>
-              <input id="editWoSiteArInput" type="text" dir="rtl" class="w-full border border-amber-400 rounded-xl px-3 py-1.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-amber-700" />
-            </div>
-          </div>
-        </div>
-
-        <div class="lg:col-span-6 flex justify-end gap-2 mt-1">
-          <button id="btn-wo-cancel" type="button" onclick="closeEditWorkOrder()" class="px-4 py-2 rounded-xl bg-white hover:bg-amber-50 text-slate-800 border border-amber-400 text-sm font-semibold transition">
-            Cancel
-          </button>
-          <button id="btn-wo-save" type="submit" class="px-4 py-2 rounded-xl bg-amber-700 hover:bg-amber-800 text-white text-sm font-semibold transition">
-            Save Changes
-          </button>
-        </div>
-      </form>
-    </section>
-
-    <!-- Edit Asset Panel (Emerald Block - Hidden by default) -->
-    <section id="editAssetSection" class="hidden bg-emerald-100 border-2 border-emerald-600 rounded-2xl p-5 shadow-md mb-6">
-      <h2 id="t-edit-asset-title" class="text-lg font-extrabold mb-4 text-emerald-950">Edit Asset</h2>
-      <form id="editAssetForm" onsubmit="saveAssetEdit(event)" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-3 items-end">
-        <input id="editAssetId" type="hidden" />
-        <input id="editAssetOriginalCode" type="hidden" />
-
-        <div>
-          <label id="edit-ast-lbl-code" for="editAssetCodeInput" class="block text-xs font-bold text-emerald-950 mb-1">Code</label>
-          <input id="editAssetCodeInput" type="text" required class="w-full border-2 border-emerald-400 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-700" />
-        </div>
-
-        <div class="lg:col-span-2">
-          <label id="edit-ast-lbl-name" for="editAssetNameInput" class="block text-xs font-bold text-emerald-950 mb-1">Name</label>
-          <input id="editAssetNameInput" type="text" required class="w-full border-2 border-emerald-400 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-700" />
-        </div>
-
-        <div>
-          <label id="edit-ast-lbl-site" for="editAssetSiteInput" class="block text-xs font-bold text-emerald-950 mb-1">Site</label>
-          <input id="editAssetSiteInput" type="text" required class="w-full border-2 border-emerald-400 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-700" />
-        </div>
-
-        <div>
-          <label id="edit-ast-lbl-cat" for="editAssetCategoryInput" class="block text-xs font-bold text-emerald-950 mb-1">Category</label>
-          <input id="editAssetCategoryInput" type="text" required class="w-full border-2 border-emerald-400 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-700" />
-        </div>
-
-        <div>
-          <label id="edit-ast-lbl-status" for="editAssetStatusSelect" class="block text-xs font-bold text-emerald-950 mb-1">Status</label>
-          <select id="editAssetStatusSelect" class="w-full border-2 border-emerald-400 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-700">
-            <option id="edit-ast-opt-ok" value="תקין">Operational</option>
-            <option id="edit-ast-opt-insp" value="דורש בדיקה">Needs Inspection</option>
-            <option id="edit-ast-opt-prog" value="בטיפול">In Progress</option>
-          </select>
-        </div>
-
-        <!-- Direct Translation Fields for Edit Asset (EN / AR) -->
-        <div class="lg:col-span-6 pt-2 border-t-2 border-emerald-300">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <span id="edit-ast-trans-hint" class="text-xs font-semibold text-emerald-950">Direct EN / AR translations for name & site:</span>
-            <button
-              id="edit-ast-copy-btn"
-              type="button"
-              onclick="copyEditAssetFieldsToTranslations()"
-              class="px-2.5 py-1 rounded-lg bg-emerald-200 hover:bg-emerald-300 text-emerald-950 border border-emerald-500 text-xs font-bold transition"
-            >
-              Copy to EN & AR
-            </button>
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
-            <div>
-              <label id="edit-ast-lbl-name-en" for="editAssetNameEnInput" class="block text-xs font-semibold text-emerald-900 mb-1">Name (EN)</label>
-              <input id="editAssetNameEnInput" type="text" class="w-full border border-emerald-400 rounded-xl px-3 py-1.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-700" />
-            </div>
-            <div>
-              <label id="edit-ast-lbl-site-en" for="editAssetSiteEnInput" class="block text-xs font-semibold text-emerald-900 mb-1">Site (EN)</label>
-              <input id="editAssetSiteEnInput" type="text" class="w-full border border-emerald-400 rounded-xl px-3 py-1.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-700" />
-            </div>
-            <div>
-              <label id="edit-ast-lbl-name-ar" for="editAssetNameArInput" class="block text-xs font-semibold text-emerald-900 mb-1">Name (AR)</label>
-              <input id="editAssetNameArInput" type="text" dir="rtl" class="w-full border border-emerald-400 rounded-xl px-3 py-1.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-700" />
-            </div>
-            <div>
-              <label id="edit-ast-lbl-site-ar" for="editAssetSiteArInput" class="block text-xs font-semibold text-emerald-900 mb-1">Site (AR)</label>
-              <input id="editAssetSiteArInput" type="text" dir="rtl" class="w-full border border-emerald-400 rounded-xl px-3 py-1.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-700" />
-            </div>
-          </div>
-        </div>
-
-        <div class="lg:col-span-6 flex justify-end gap-2 mt-1">
-          <button id="btn-ast-cancel" type="button" onclick="closeEditAsset()" class="px-4 py-2 rounded-xl bg-white hover:bg-emerald-50 text-slate-800 border border-emerald-400 text-sm font-semibold transition">
-            Cancel
-          </button>
-          <button id="btn-ast-save" type="submit" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold transition">
-            Save Changes
-          </button>
-        </div>
-      </form>
-    </section>
-
-    <!-- Edit PM Panel (Violet Block - Hidden by default) -->
-    <section id="editPmSection" class="hidden bg-violet-100 border-2 border-violet-600 rounded-2xl p-5 shadow-md mb-6">
-      <h2 id="t-edit-pm-title" class="text-lg font-extrabold mb-4 text-violet-950">Edit Preventive Maintenance</h2>
-      <form id="editPmForm" onsubmit="savePmEdit(event)" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-3 items-end">
-        <input id="editPmId" type="hidden" />
-        <input id="editPmOriginalCode" type="hidden" />
-
-        <div>
-          <label id="edit-pm-lbl-code" for="editPmCodeInput" class="block text-xs font-bold text-violet-950 mb-1">Code</label>
-          <input id="editPmCodeInput" type="text" required class="w-full border-2 border-violet-400 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-violet-700" />
-        </div>
-
-        <div class="lg:col-span-2">
-          <label id="edit-pm-lbl-title" for="editPmTitleInput" class="block text-xs font-bold text-violet-950 mb-1">Title</label>
-          <input id="editPmTitleInput" type="text" required class="w-full border-2 border-violet-400 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-violet-700" />
-        </div>
-
-        <div>
-          <label id="edit-pm-lbl-site" for="editPmSiteInput" class="block text-xs font-bold text-violet-950 mb-1">Site</label>
-          <input id="editPmSiteInput" type="text" required class="w-full border-2 border-violet-400 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-violet-700" />
-        </div>
-
-        <div>
-          <label id="edit-pm-lbl-freq" for="editPmFrequencyInput" class="block text-xs font-bold text-violet-950 mb-1">Frequency</label>
-          <input id="editPmFrequencyInput" type="text" required class="w-full border-2 border-violet-400 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-violet-700" />
-        </div>
-
-        <div>
-          <label id="edit-pm-lbl-tech" for="editPmTechInput" class="block text-xs font-bold text-violet-950 mb-1">Technician</label>
-          <input id="editPmTechInput" type="text" required class="w-full border-2 border-violet-400 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-violet-700" />
-        </div>
-
-        <div class="lg:col-span-2">
-          <label id="edit-pm-lbl-due" for="editPmNextDueInput" class="block text-xs font-bold text-violet-950 mb-1">Next Due Date</label>
-          <input id="editPmNextDueInput" type="datetime-local" class="w-full border-2 border-violet-400 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-violet-700" />
-        </div>
-
-        <!-- Direct Translation Fields for Edit PM (EN / AR) -->
-        <div class="lg:col-span-6 pt-2 border-t-2 border-violet-300">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <span id="edit-pm-trans-hint" class="text-xs font-semibold text-violet-950">Direct EN / AR translations for title & site:</span>
-            <button
-              id="edit-pm-copy-btn"
-              type="button"
-              onclick="copyEditPmFieldsToTranslations()"
-              class="px-2.5 py-1 rounded-lg bg-violet-200 hover:bg-violet-300 text-violet-950 border border-violet-500 text-xs font-bold transition"
-            >
-              Copy to EN & AR
-            </button>
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
-            <div>
-              <label id="edit-pm-lbl-title-en" for="editPmTitleEnInput" class="block text-xs font-semibold text-violet-900 mb-1">Title (EN)</label>
-              <input id="editPmTitleEnInput" type="text" class="w-full border border-violet-400 rounded-xl px-3 py-1.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-violet-700" />
-            </div>
-            <div>
-              <label id="edit-pm-lbl-site-en" for="editPmSiteEnInput" class="block text-xs font-semibold text-violet-900 mb-1">Site (EN)</label>
-              <input id="editPmSiteEnInput" type="text" class="w-full border border-violet-400 rounded-xl px-3 py-1.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-violet-700" />
-            </div>
-            <div>
-              <label id="edit-pm-lbl-title-ar" for="editPmTitleArInput" class="block text-xs font-semibold text-violet-900 mb-1">Title (AR)</label>
-              <input id="editPmTitleArInput" type="text" dir="rtl" class="w-full border border-violet-400 rounded-xl px-3 py-1.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-violet-700" />
-            </div>
-            <div>
-              <label id="edit-pm-lbl-site-ar" for="editPmSiteArInput" class="block text-xs font-semibold text-violet-900 mb-1">Site (AR)</label>
-              <input id="editPmSiteArInput" type="text" dir="rtl" class="w-full border border-violet-400 rounded-xl px-3 py-1.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-violet-700" />
-            </div>
-          </div>
-        </div>
-
-        <div class="lg:col-span-6 flex justify-end gap-2 mt-1">
-          <button id="btn-pm-cancel" type="button" onclick="closeEditPm()" class="px-4 py-2 rounded-xl bg-white hover:bg-violet-50 text-slate-800 border border-violet-400 text-sm font-semibold transition">
-            Cancel
-          </button>
-          <button id="btn-pm-save" type="submit" class="px-4 py-2 rounded-xl bg-violet-700 hover:bg-violet-800 text-white text-sm font-semibold transition">
-            Save Changes
-          </button>
-        </div>
-      </form>
-    </section>
-
-    <!-- Work Orders Section (Sky Blue Block) -->
-    <section class="bg-sky-100 border-2 border-sky-600 rounded-2xl p-5 shadow-md mb-6">
-      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-        <h2 id="t-sec-wo" class="text-lg font-extrabold text-sky-950">Work Orders</h2>
-        <span id="woFilteredCount" class="text-xs font-bold text-sky-900 bg-sky-200 px-3 py-1 rounded-full border border-sky-400"></span>
+          </form>
+        </section>
       </div>
 
-      <!-- Work Orders Search & Filter Controls -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-3 mb-4">
-        <div class="lg:col-span-2">
-          <input
-            id="woSearchInput"
-            type="text"
-            oninput="renderWorkOrders()"
-            class="w-full border-2 border-sky-400 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sky-700"
-          />
-        </div>
+      <!-- Edit Panels (Admin Only) -->
+      <div id="adminEditForms">
+        <!-- Edit Work Order Panel -->
+        <section id="editWoSection" class="hidden bg-amber-100 border-2 border-amber-600 rounded-2xl p-5 shadow-md mb-6">
+          <h2 id="t-edit-wo-title" class="text-lg font-extrabold mb-4 text-amber-950">Edit Work Order</h2>
+          <form id="editWoForm" onsubmit="saveWorkOrderEdit(event)" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-3 items-end">
+            <input id="editWoId" type="hidden" />
+            <input id="editWoOriginalNum" type="hidden" />
 
-        <div>
-          <select
-            id="woFilterPriority"
-            onchange="renderWorkOrders()"
-            class="w-full border-2 border-sky-400 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sky-700"
-          >
-            <option id="flt-wo-prio-all" value="ALL">All Priorities</option>
-            <option id="flt-wo-prio-high" value="גבוה">High</option>
-            <option id="flt-wo-prio-med" value="בינוני">Medium</option>
-            <option id="flt-wo-prio-low" value="נמוך">Low</option>
-          </select>
-        </div>
+            <div>
+              <label id="edit-lbl-code" for="editWoCodeInput" class="block text-xs font-bold text-amber-950 mb-1">Code</label>
+              <input id="editWoCodeInput" type="text" required class="w-full border-2 border-amber-400 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-amber-700" />
+            </div>
 
-        <div>
-          <select
-            id="woFilterStatus"
-            onchange="renderWorkOrders()"
-            class="w-full border-2 border-sky-400 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sky-700"
-          >
-            <option id="flt-wo-st-all" value="ALL">All Statuses</option>
-            <option id="flt-wo-st-prog" value="בטיפול">In Progress</option>
-            <option id="flt-wo-st-insp" value="דורש בדיקה">Needs Inspection</option>
-            <option id="flt-wo-st-ok" value="תקין">Operational</option>
-          </select>
-        </div>
+            <div class="lg:col-span-2">
+              <label id="edit-lbl-title" for="editWoTitleInput" class="block text-xs font-bold text-amber-950 mb-1">Title</label>
+              <input id="editWoTitleInput" type="text" required class="w-full border-2 border-amber-400 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-amber-700" />
+            </div>
 
-        <div>
-          <button
-            id="btn-wo-reset-filters"
-            type="button"
-            onclick="resetWorkOrderFilters()"
-            class="w-full px-3 py-2 rounded-xl bg-sky-200 hover:bg-sky-300 text-sky-950 border-2 border-sky-500 text-sm font-bold transition"
-          >
-            Reset Filters
-          </button>
-        </div>
+            <div>
+              <label id="edit-lbl-site" for="editWoSiteInput" class="block text-xs font-bold text-amber-950 mb-1">Site</label>
+              <input id="editWoSiteInput" type="text" required class="w-full border-2 border-amber-400 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-amber-700" />
+            </div>
+
+            <div>
+              <label id="edit-lbl-prio" for="editWoPrioritySelect" class="block text-xs font-bold text-amber-950 mb-1">Priority</label>
+              <select id="editWoPrioritySelect" class="w-full border-2 border-amber-400 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-amber-700">
+                <option id="edit-opt-prio-low" value="נמוך">Low</option>
+                <option id="edit-opt-prio-med" value="בינוני">Medium</option>
+                <option id="edit-opt-prio-high" value="גבוה">High</option>
+              </select>
+            </div>
+
+            <div>
+              <label id="edit-lbl-status" for="editWoStatusSelect" class="block text-xs font-bold text-amber-950 mb-1">Status</label>
+              <select id="editWoStatusSelect" class="w-full border-2 border-amber-400 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-amber-700">
+                <option id="edit-opt-st-prog" value="בטיפול">In Progress</option>
+                <option id="edit-opt-st-insp" value="דורש בדיקה">Needs Inspection</option>
+                <option id="edit-opt-st-ok" value="תקין">Operational</option>
+              </select>
+            </div>
+
+            <div class="lg:col-span-6 pt-2 border-t-2 border-amber-300">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span id="edit-wo-trans-hint" class="text-xs font-semibold text-amber-950">Direct EN / AR translations:</span>
+                <button
+                  id="edit-wo-copy-btn"
+                  type="button"
+                  onclick="copyEditWoFieldsToTranslations()"
+                  class="px-2.5 py-1 rounded-lg bg-amber-200 hover:bg-amber-300 text-amber-950 border border-amber-500 text-xs font-bold transition"
+                >
+                  Copy to EN & AR
+                </button>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+                <div>
+                  <label id="edit-wo-lbl-title-en" for="editWoTitleEnInput" class="block text-xs font-semibold text-amber-900 mb-1">Title (EN)</label>
+                  <input id="editWoTitleEnInput" type="text" class="w-full border border-amber-400 rounded-xl px-3 py-1.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-amber-700" />
+                </div>
+                <div>
+                  <label id="edit-wo-lbl-site-en" for="editWoSiteEnInput" class="block text-xs font-semibold text-amber-900 mb-1">Site (EN)</label>
+                  <input id="editWoSiteEnInput" type="text" class="w-full border border-amber-400 rounded-xl px-3 py-1.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-amber-700" />
+                </div>
+                <div>
+                  <label id="edit-wo-lbl-title-ar" for="editWoTitleArInput" class="block text-xs font-semibold text-amber-900 mb-1">Title (AR)</label>
+                  <input id="editWoTitleArInput" type="text" dir="rtl" class="w-full border border-amber-400 rounded-xl px-3 py-1.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-amber-700" />
+                </div>
+                <div>
+                  <label id="edit-wo-lbl-site-ar" for="editWoSiteArInput" class="block text-xs font-semibold text-amber-900 mb-1">Site (AR)</label>
+                  <input id="editWoSiteArInput" type="text" dir="rtl" class="w-full border border-amber-400 rounded-xl px-3 py-1.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-amber-700" />
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 flex justify-end gap-2 mt-1">
+              <button id="btn-wo-cancel" type="button" onclick="closeEditWorkOrder()" class="px-4 py-2 rounded-xl bg-white hover:bg-amber-50 text-slate-800 border border-amber-400 text-sm font-semibold transition">
+                Cancel
+              </button>
+              <button id="btn-wo-save" type="submit" class="px-4 py-2 rounded-xl bg-amber-700 hover:bg-amber-800 text-white text-sm font-semibold transition">
+                Save Changes
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Edit Asset Panel -->
+        <section id="editAssetSection" class="hidden bg-emerald-100 border-2 border-emerald-600 rounded-2xl p-5 shadow-md mb-6">
+          <h2 id="t-edit-asset-title" class="text-lg font-extrabold mb-4 text-emerald-950">Edit Asset</h2>
+          <form id="editAssetForm" onsubmit="saveAssetEdit(event)" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-3 items-end">
+            <input id="editAssetId" type="hidden" />
+            <input id="editAssetOriginalCode" type="hidden" />
+
+            <div>
+              <label id="edit-ast-lbl-code" for="editAssetCodeInput" class="block text-xs font-bold text-emerald-950 mb-1">Code</label>
+              <input id="editAssetCodeInput" type="text" required class="w-full border-2 border-emerald-400 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-700" />
+            </div>
+
+            <div class="lg:col-span-2">
+              <label id="edit-ast-lbl-name" for="editAssetNameInput" class="block text-xs font-bold text-emerald-950 mb-1">Name</label>
+              <input id="editAssetNameInput" type="text" required class="w-full border-2 border-emerald-400 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-700" />
+            </div>
+
+            <div>
+              <label id="edit-ast-lbl-site" for="editAssetSiteInput" class="block text-xs font-bold text-emerald-950 mb-1">Site</label>
+              <input id="editAssetSiteInput" type="text" required class="w-full border-2 border-emerald-400 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-700" />
+            </div>
+
+            <div>
+              <label id="edit-ast-lbl-cat" for="editAssetCategoryInput" class="block text-xs font-bold text-emerald-950 mb-1">Category</label>
+              <input id="editAssetCategoryInput" type="text" required class="w-full border-2 border-emerald-400 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-700" />
+            </div>
+
+            <div>
+              <label id="edit-ast-lbl-status" for="editAssetStatusSelect" class="block text-xs font-bold text-emerald-950 mb-1">Status</label>
+              <select id="editAssetStatusSelect" class="w-full border-2 border-emerald-400 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-700">
+                <option id="edit-ast-opt-ok" value="תקין">Operational</option>
+                <option id="edit-ast-opt-insp" value="דורש בדיקה">Needs Inspection</option>
+                <option id="edit-ast-opt-prog" value="בטיפול">In Progress</option>
+              </select>
+            </div>
+
+            <div class="lg:col-span-6 pt-2 border-t-2 border-emerald-300">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span id="edit-ast-trans-hint" class="text-xs font-semibold text-emerald-950">Direct EN / AR translations for name & site:</span>
+                <button
+                  id="edit-ast-copy-btn"
+                  type="button"
+                  onclick="copyEditAssetFieldsToTranslations()"
+                  class="px-2.5 py-1 rounded-lg bg-emerald-200 hover:bg-emerald-300 text-emerald-950 border border-emerald-500 text-xs font-bold transition"
+                >
+                  Copy to EN & AR
+                </button>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+                <div>
+                  <label id="edit-ast-lbl-name-en" for="editAssetNameEnInput" class="block text-xs font-semibold text-emerald-900 mb-1">Name (EN)</label>
+                  <input id="editAssetNameEnInput" type="text" class="w-full border border-emerald-400 rounded-xl px-3 py-1.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-700" />
+                </div>
+                <div>
+                  <label id="edit-ast-lbl-site-en" for="editAssetSiteEnInput" class="block text-xs font-semibold text-emerald-900 mb-1">Site (EN)</label>
+                  <input id="editAssetSiteEnInput" type="text" class="w-full border border-emerald-400 rounded-xl px-3 py-1.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-700" />
+                </div>
+                <div>
+                  <label id="edit-ast-lbl-name-ar" for="editAssetNameArInput" class="block text-xs font-semibold text-emerald-900 mb-1">Name (AR)</label>
+                  <input id="editAssetNameArInput" type="text" dir="rtl" class="w-full border border-emerald-400 rounded-xl px-3 py-1.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-700" />
+                </div>
+                <div>
+                  <label id="edit-ast-lbl-site-ar" for="editAssetSiteArInput" class="block text-xs font-semibold text-emerald-900 mb-1">Site (AR)</label>
+                  <input id="editAssetSiteArInput" type="text" dir="rtl" class="w-full border border-emerald-400 rounded-xl px-3 py-1.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-700" />
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 flex justify-end gap-2 mt-1">
+              <button id="btn-ast-cancel" type="button" onclick="closeEditAsset()" class="px-4 py-2 rounded-xl bg-white hover:bg-emerald-50 text-slate-800 border border-emerald-400 text-sm font-semibold transition">
+                Cancel
+              </button>
+              <button id="btn-ast-save" type="submit" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold transition">
+                Save Changes
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Edit PM Panel -->
+        <section id="editPmSection" class="hidden bg-violet-100 border-2 border-violet-600 rounded-2xl p-5 shadow-md mb-6">
+          <h2 id="t-edit-pm-title" class="text-lg font-extrabold mb-4 text-violet-950">Edit Preventive Maintenance</h2>
+          <form id="editPmForm" onsubmit="savePmEdit(event)" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-3 items-end">
+            <input id="editPmId" type="hidden" />
+            <input id="editPmOriginalCode" type="hidden" />
+
+            <div>
+              <label id="edit-pm-lbl-code" for="editPmCodeInput" class="block text-xs font-bold text-violet-950 mb-1">Code</label>
+              <input id="editPmCodeInput" type="text" required class="w-full border-2 border-violet-400 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-violet-700" />
+            </div>
+
+            <div class="lg:col-span-2">
+              <label id="edit-pm-lbl-title" for="editPmTitleInput" class="block text-xs font-bold text-violet-950 mb-1">Title</label>
+              <input id="editPmTitleInput" type="text" required class="w-full border-2 border-violet-400 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-violet-700" />
+            </div>
+
+            <div>
+              <label id="edit-pm-lbl-site" for="editPmSiteInput" class="block text-xs font-bold text-violet-950 mb-1">Site</label>
+              <input id="editPmSiteInput" type="text" required class="w-full border-2 border-violet-400 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-violet-700" />
+            </div>
+
+            <div>
+              <label id="edit-pm-lbl-freq" for="editPmFrequencyInput" class="block text-xs font-bold text-violet-950 mb-1">Frequency</label>
+              <input id="editPmFrequencyInput" type="text" required class="w-full border-2 border-violet-400 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-violet-700" />
+            </div>
+
+            <div>
+              <label id="edit-pm-lbl-tech" for="editPmTechInput" class="block text-xs font-bold text-violet-950 mb-1">Technician</label>
+              <input id="editPmTechInput" type="text" required class="w-full border-2 border-violet-400 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-violet-700" />
+            </div>
+
+            <div class="lg:col-span-2">
+              <label id="edit-pm-lbl-due" for="editPmNextDueInput" class="block text-xs font-bold text-violet-950 mb-1">Next Due Date</label>
+              <input id="editPmNextDueInput" type="datetime-local" class="w-full border-2 border-violet-400 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-violet-700" />
+            </div>
+
+            <div class="lg:col-span-6 pt-2 border-t-2 border-violet-300">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span id="edit-pm-trans-hint" class="text-xs font-semibold text-violet-950">Direct EN / AR translations for title & site:</span>
+                <button
+                  id="edit-pm-copy-btn"
+                  type="button"
+                  onclick="copyEditPmFieldsToTranslations()"
+                  class="px-2.5 py-1 rounded-lg bg-violet-200 hover:bg-violet-300 text-violet-950 border border-violet-500 text-xs font-bold transition"
+                >
+                  Copy to EN & AR
+                </button>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+                <div>
+                  <label id="edit-pm-lbl-title-en" for="editPmTitleEnInput" class="block text-xs font-semibold text-violet-900 mb-1">Title (EN)</label>
+                  <input id="editPmTitleEnInput" type="text" class="w-full border border-violet-400 rounded-xl px-3 py-1.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-violet-700" />
+                </div>
+                <div>
+                  <label id="edit-pm-lbl-site-en" for="editPmSiteEnInput" class="block text-xs font-semibold text-violet-900 mb-1">Site (EN)</label>
+                  <input id="editPmSiteEnInput" type="text" class="w-full border border-violet-400 rounded-xl px-3 py-1.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-violet-700" />
+                </div>
+                <div>
+                  <label id="edit-pm-lbl-title-ar" for="editPmTitleArInput" class="block text-xs font-semibold text-violet-900 mb-1">Title (AR)</label>
+                  <input id="editPmTitleArInput" type="text" dir="rtl" class="w-full border border-violet-400 rounded-xl px-3 py-1.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-violet-700" />
+                </div>
+                <div>
+                  <label id="edit-pm-lbl-site-ar" for="editPmSiteArInput" class="block text-xs font-semibold text-violet-900 mb-1">Site (AR)</label>
+                  <input id="editPmSiteArInput" type="text" dir="rtl" class="w-full border border-violet-400 rounded-xl px-3 py-1.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-violet-700" />
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 flex justify-end gap-2 mt-1">
+              <button id="btn-pm-cancel" type="button" onclick="closeEditPm()" class="px-4 py-2 rounded-xl bg-white hover:bg-violet-50 text-slate-800 border border-violet-400 text-sm font-semibold transition">
+                Cancel
+              </button>
+              <button id="btn-pm-save" type="submit" class="px-4 py-2 rounded-xl bg-violet-700 hover:bg-violet-800 text-white text-sm font-semibold transition">
+                Save Changes
+              </button>
+            </div>
+          </form>
+        </section>
       </div>
 
-      <div class="overflow-x-auto rounded-xl border-2 border-sky-400 bg-white shadow-sm">
-        <table class="w-full text-sm border-collapse">
-          <thead>
-            <tr class="bg-sky-200 border-b-2 border-sky-400 text-sky-950">
-              <th id="th-wo-num" class="py-2.5 px-3 text-start font-extrabold">Code</th>
-              <th id="th-wo-title" class="py-2.5 px-3 text-start font-extrabold">Title</th>
-              <th id="th-wo-site" class="py-2.5 px-3 text-start font-extrabold">Site</th>
-              <th id="th-wo-prio" class="py-2.5 px-3 text-start font-extrabold">Priority</th>
-              <th id="th-wo-status" class="py-2.5 px-3 text-start font-extrabold">Status</th>
-              <th id="th-wo-actions" class="py-2.5 px-3 text-start font-extrabold">Actions</th>
-            </tr>
-          </thead>
-          <tbody id="woTableBody" class="divide-y divide-sky-100"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- Assets & PM Grid (Each its own colored block) -->
-    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-      <div class="bg-emerald-100 border-2 border-emerald-600 rounded-2xl p-5 shadow-md">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-          <h2 id="t-sec-assets" class="text-lg font-extrabold text-emerald-950">Assets & Systems</h2>
-          <span id="assetsFilteredCount" class="text-xs font-bold text-emerald-900 bg-emerald-200 px-3 py-1 rounded-full border border-emerald-400"></span>
+      <!-- Work Orders Section -->
+      <section class="bg-sky-100 border-2 border-sky-600 rounded-2xl p-5 shadow-md mb-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <h2 id="t-sec-wo" class="text-lg font-extrabold text-sky-950">Work Orders</h2>
+          <span id="woFilteredCount" class="text-xs font-bold text-sky-900 bg-sky-200 px-3 py-1 rounded-full border border-sky-400"></span>
         </div>
 
-        <!-- Assets Search & Filter Controls -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-4">
-          <div class="sm:col-span-2">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-3 mb-4">
+          <div class="lg:col-span-2">
             <input
-              id="assetSearchInput"
+              id="woSearchInput"
               type="text"
-              oninput="renderAssets()"
-              class="w-full border-2 border-emerald-400 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-700"
+              oninput="renderWorkOrders()"
+              class="w-full border-2 border-sky-400 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sky-700"
             />
           </div>
+
           <div>
             <select
-              id="assetFilterStatus"
-              onchange="renderAssets()"
-              class="w-full border-2 border-emerald-400 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-700"
+              id="woFilterPriority"
+              onchange="renderWorkOrders()"
+              class="w-full border-2 border-sky-400 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sky-700"
             >
-              <option id="flt-ast-st-all" value="ALL">All Statuses</option>
-              <option id="flt-ast-st-ok" value="תקין">Operational</option>
-              <option id="flt-ast-st-insp" value="דורש בדיקה">Needs Inspection</option>
-              <option id="flt-ast-st-prog" value="בטיפול">In Progress</option>
+              <option id="flt-wo-prio-all" value="ALL">All Priorities</option>
+              <option id="flt-wo-prio-high" value="גבוה">High</option>
+              <option id="flt-wo-prio-med" value="בינוני">Medium</option>
+              <option id="flt-wo-prio-low" value="נמוך">Low</option>
             </select>
           </div>
-        </div>
 
-        <ul id="assetsList" class="space-y-3 text-sm"></ul>
-      </div>
-
-      <div class="bg-indigo-100 border-2 border-indigo-600 rounded-2xl p-5 shadow-md">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-          <h2 id="t-sec-pm" class="text-lg font-extrabold text-indigo-950">Preventive Maintenance</h2>
-          <span id="pmFilteredCount" class="text-xs font-bold text-indigo-900 bg-indigo-200 px-3 py-1 rounded-full border border-indigo-400"></span>
-        </div>
-
-        <!-- PM Search & Filter Controls -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-4">
-          <div class="sm:col-span-2">
-            <input
-              id="pmSearchInput"
-              type="text"
-              oninput="renderPmList()"
-              class="w-full border-2 border-indigo-400 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-700"
-            />
-          </div>
           <div>
             <select
-              id="pmFilterFreq"
-              onchange="renderPmList()"
-              class="w-full border-2 border-indigo-400 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-700"
+              id="woFilterStatus"
+              onchange="renderWorkOrders()"
+              class="w-full border-2 border-sky-400 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sky-700"
             >
-              <option id="flt-pm-freq-all" value="ALL">All Frequencies</option>
+              <option id="flt-wo-st-all" value="ALL">All Statuses</option>
+              <option id="flt-wo-st-prog" value="בטיפול">In Progress</option>
+              <option id="flt-wo-st-insp" value="דורש בדיקה">Needs Inspection</option>
+              <option id="flt-wo-st-ok" value="תקין">Operational</option>
             </select>
+          </div>
+
+          <div>
+            <button
+              id="btn-wo-reset-filters"
+              type="button"
+              onclick="resetWorkOrderFilters()"
+              class="w-full px-3 py-2 rounded-xl bg-sky-200 hover:bg-sky-300 text-sky-950 border-2 border-sky-500 text-sm font-bold transition"
+            >
+              Reset Filters
+            </button>
           </div>
         </div>
 
-        <ul id="pmList" class="space-y-3 text-sm"></ul>
-      </div>
-    </section>
+        <div class="overflow-x-auto rounded-xl border-2 border-sky-400 bg-white shadow-sm">
+          <table class="w-full text-sm border-collapse">
+            <thead>
+              <tr class="bg-sky-200 border-b-2 border-sky-400 text-sky-950">
+                <th id="th-wo-num" class="py-2.5 px-3 text-start font-extrabold">Code</th>
+                <th id="th-wo-title" class="py-2.5 px-3 text-start font-extrabold">Title</th>
+                <th id="th-wo-site" class="py-2.5 px-3 text-start font-extrabold">Site</th>
+                <th id="th-wo-prio" class="py-2.5 px-3 text-start font-extrabold">Priority</th>
+                <th id="th-wo-status" class="py-2.5 px-3 text-start font-extrabold">Status</th>
+                <th id="th-wo-actions" class="py-2.5 px-3 text-start font-extrabold">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="woTableBody" class="divide-y divide-sky-100"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Assets & PM Grid -->
+      <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-emerald-100 border-2 border-emerald-600 rounded-2xl p-5 shadow-md">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <h2 id="t-sec-assets" class="text-lg font-extrabold text-emerald-950">Assets & Systems</h2>
+            <span id="assetsFilteredCount" class="text-xs font-bold text-emerald-900 bg-emerald-200 px-3 py-1 rounded-full border border-emerald-400"></span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-4">
+            <div class="sm:col-span-2">
+              <input
+                id="assetSearchInput"
+                type="text"
+                oninput="renderAssets()"
+                class="w-full border-2 border-emerald-400 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-700"
+              />
+            </div>
+            <div>
+              <select
+                id="assetFilterStatus"
+                onchange="renderAssets()"
+                class="w-full border-2 border-emerald-400 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-700"
+              >
+                <option id="flt-ast-st-all" value="ALL">All Statuses</option>
+                <option id="flt-ast-st-ok" value="תקין">Operational</option>
+                <option id="flt-ast-st-insp" value="דורש בדיקה">Needs Inspection</option>
+                <option id="flt-ast-st-prog" value="בטיפול">In Progress</option>
+              </select>
+            </div>
+          </div>
+
+          <ul id="assetsList" class="space-y-3 text-sm"></ul>
+        </div>
+
+        <div class="bg-indigo-100 border-2 border-indigo-600 rounded-2xl p-5 shadow-md">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <h2 id="t-sec-pm" class="text-lg font-extrabold text-indigo-950">Preventive Maintenance</h2>
+            <span id="pmFilteredCount" class="text-xs font-bold text-indigo-900 bg-indigo-200 px-3 py-1 rounded-full border border-indigo-400"></span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-4">
+            <div class="sm:col-span-2">
+              <input
+                id="pmSearchInput"
+                type="text"
+                oninput="renderPmList()"
+                class="w-full border-2 border-indigo-400 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-700"
+              />
+            </div>
+            <div>
+              <select
+                id="pmFilterFreq"
+                onchange="renderPmList()"
+                class="w-full border-2 border-indigo-400 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-700"
+              >
+                <option id="flt-pm-freq-all" value="ALL">All Frequencies</option>
+              </select>
+            </div>
+          </div>
+
+          <ul id="pmList" class="space-y-3 text-sm"></ul>
+        </div>
+      </section>
+    </div>
   </div>
 
   <script>
     const SUPABASE_URL = 'https://hwceiwauyukjzmawluvp.supabase.co';
     const SUPABASE_KEY = 'sb_publishable__DTqJhrL96laE3R7Y-nNYg_Gxl_yrL4';
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
     const RTL_LANGS = ['he', 'ar'];
 
@@ -723,6 +758,15 @@
         subtitle: 'Building & Facilities Maintenance Platform',
         langLabel: 'Language:',
         refresh: 'Refresh',
+        loginTitle: 'Sign In',
+        lblEmail: 'Email',
+        lblPassword: 'Password',
+        btnSignIn: 'Sign In',
+        btnSignOut: 'Sign Out',
+        signedInAs: 'Signed in as:',
+        roleLabel: 'Role:',
+        authRequired: 'Please sign in to access Fixa.',
+        signInError: 'Sign in failed: ',
         cardAssets: 'Assets',
         cardWo: 'Work Orders',
         cardPm: 'Preventive Maintenance',
@@ -824,6 +868,15 @@
         subtitle: 'מערכת לניהול ותחזוקת מבנים ומתקנים',
         langLabel: 'שפה:',
         refresh: 'רענן',
+        loginTitle: 'התחברות למערכת',
+        lblEmail: 'אימייל',
+        lblPassword: 'סיסמה',
+        btnSignIn: 'התחבר',
+        btnSignOut: 'התנתק',
+        signedInAs: 'מחובר כ:',
+        roleLabel: 'תפקיד:',
+        authRequired: 'יש להתחבר כדי לגשת למערכת Fixa.',
+        signInError: 'שגיאה בהתחברות: ',
         cardAssets: 'נכסים ומערכות',
         cardWo: 'קריאות שירות',
         cardPm: 'תחזוקה מונעת',
@@ -925,6 +978,15 @@
         subtitle: 'منصة إدارة وصيانة المباني والمرافق',
         langLabel: 'اللغة:',
         refresh: 'تحديث',
+        loginTitle: 'تسجيل الدخول',
+        lblEmail: 'البريد الإلكتروني',
+        lblPassword: 'كلمة المرور',
+        btnSignIn: 'دخول',
+        btnSignOut: 'تسجيل الخروج',
+        signedInAs: 'تم الدخول كـ:',
+        roleLabel: 'الدور:',
+        authRequired: 'يرجى تسجيل الدخول للوصول إلى نظام Fixa.',
+        signInError: 'فشل تسجيل الدخول: ',
         cardAssets: 'الأصول والمعدات',
         cardWo: 'أوامر العمل',
         cardPm: 'الصيانة الوقائية',
@@ -1026,6 +1088,15 @@
         subtitle: 'Платформа технического обслуживания зданий и объектов',
         langLabel: 'Язык:',
         refresh: 'Обновить',
+        loginTitle: 'Вход в систему',
+        lblEmail: 'Эл. почта',
+        lblPassword: 'Пароль',
+        btnSignIn: 'Войти',
+        btnSignOut: 'Выйти',
+        signedInAs: 'Пользователь:',
+        roleLabel: 'Роль:',
+        authRequired: 'Войдите в систему для доступа к Fixa.',
+        signInError: 'Ошибка входа: ',
         cardAssets: 'Активы',
         cardWo: 'Заявки на работы',
         cardPm: 'Плановое ТО',
@@ -1127,6 +1198,15 @@
         subtitle: 'Plataforma de mantenimiento de edificios e instalaciones',
         langLabel: 'Idioma:',
         refresh: 'Actualizar',
+        loginTitle: 'Iniciar sesión',
+        lblEmail: 'Correo electrónico',
+        lblPassword: 'Contraseña',
+        btnSignIn: 'Entrar',
+        btnSignOut: 'Cerrar sesión',
+        signedInAs: 'Sesión iniciada como:',
+        roleLabel: 'Rol:',
+        authRequired: 'Inicia sesión para acceder a Fixa.',
+        signInError: 'Error al iniciar sesión: ',
         cardAssets: 'Activos',
         cardWo: 'Órdenes de trabajo',
         cardPm: 'Mantenimiento preventivo',
@@ -1228,6 +1308,15 @@
         subtitle: 'Plateforme de maintenance des bâtiments et équipements',
         langLabel: 'Langue :',
         refresh: 'Actualiser',
+        loginTitle: 'Connexion',
+        lblEmail: 'E-mail',
+        lblPassword: 'Mot de passe',
+        btnSignIn: 'Se connecter',
+        btnSignOut: 'Déconnexion',
+        signedInAs: 'Connecté en tant que :',
+        roleLabel: 'Rôle :',
+        authRequired: 'Veuillez vous connecter pour accéder à Fixa.',
+        signInError: 'Échec de connexion : ',
         cardAssets: 'Équipements',
         cardWo: 'Ordres de travail',
         cardPm: 'Maintenance préventive',
@@ -1329,6 +1418,15 @@
         subtitle: 'Piattaforma di manutenzione edifici e impianti',
         langLabel: 'Lingua:',
         refresh: 'Aggiorna',
+        loginTitle: 'Accesso',
+        lblEmail: 'Email',
+        lblPassword: 'Password',
+        btnSignIn: 'Accedi',
+        btnSignOut: 'Esci',
+        signedInAs: 'Accesso come:',
+        roleLabel: 'Ruolo:',
+        authRequired: 'Accedi per utilizzare Fixa.',
+        signInError: 'Errore di accesso: ',
         cardAssets: 'Asset',
         cardWo: 'Ordini di lavoro',
         cardPm: 'Manutenzione preventiva',
@@ -1430,6 +1528,15 @@
         subtitle: 'Plattform für Gebäude- und Anlagenwartung',
         langLabel: 'Sprache:',
         refresh: 'Aktualisieren',
+        loginTitle: 'Anmelden',
+        lblEmail: 'E-Mail',
+        lblPassword: 'Passwort',
+        btnSignIn: 'Anmelden',
+        btnSignOut: 'Abmelden',
+        signedInAs: 'Angemeldet als:',
+        roleLabel: 'Rolle:',
+        authRequired: 'Bitte melden Sie sich an, um Fixa zu nutzen.',
+        signInError: 'Anmeldung fehlgeschlagen: ',
         cardAssets: 'Anlagen',
         cardWo: 'Arbeitsaufträge',
         cardPm: 'Vorbeugende Wartung',
@@ -1529,130 +1636,37 @@
     };
 
     const STATUS_MAP = {
-      'תקין': {
-        he: 'תקין',
-        ar: 'سليم',
-        en: 'Operational',
-        ru: 'Исправно',
-        es: 'Operativo',
-        fr: 'Opérationnel',
-        it: 'Operativo',
-        de: 'Betriebsbereit'
-      },
-      'operational': {
-        he: 'תקין',
-        ar: 'سليم',
-        en: 'Operational',
-        ru: 'Исправно',
-        es: 'Operativo',
-        fr: 'Opérationnel',
-        it: 'Operativo',
-        de: 'Betriebsbereit'
-      },
-      'בטיפול': {
-        he: 'בטיפול',
-        ar: 'قيد المعالجة',
-        en: 'In Progress',
-        ru: 'В работе',
-        es: 'En curso',
-        fr: 'En cours',
-        it: 'In corso',
-        de: 'In Bearbeitung'
-      },
-      'in progress': {
-        he: 'בטיפול',
-        ar: 'قيد المعالجة',
-        en: 'In Progress',
-        ru: 'В работе',
-        es: 'En curso',
-        fr: 'En cours',
-        it: 'In corso',
-        de: 'In Bearbeitung'
-      },
-      'דורש בדיקה': {
-        he: 'דורש בדיקה',
-        ar: 'يتطلب فحصًا',
-        en: 'Needs Inspection',
-        ru: 'Требует проверки',
-        es: 'Requiere inspección',
-        fr: 'Inspection requise',
-        it: 'Richiede ispezione',
-        de: 'Prüfung erforderlich'
-      },
-      'needs inspection': {
-        he: 'דורש בדיקה',
-        ar: 'يتطلب فحصًا',
-        en: 'Needs Inspection',
-        ru: 'Требует проверки',
-        es: 'Requiere inspección',
-        fr: 'Inspection requise',
-        it: 'Richiede ispezione',
-        de: 'Prüfung erforderlich'
-      }
+      'תקין': { he: 'תקין', ar: 'سليم', en: 'Operational', ru: 'Исправно', es: 'Operativo', fr: 'Opérationnel', it: 'Operativo', de: 'Betriebsbereit' },
+      'operational': { he: 'תקין', ar: 'سليم', en: 'Operational', ru: 'Исправно', es: 'Operativo', fr: 'Opérationnel', it: 'Operativo', de: 'Betriebsbereit' },
+      'בטיפול': { he: 'בטיפול', ar: 'قيد المعالجة', en: 'In Progress', ru: 'В работе', es: 'En curso', fr: 'En cours', it: 'In corso', de: 'In Bearbeitung' },
+      'in progress': { he: 'בטיפול', ar: 'قيد المعالجة', en: 'In Progress', ru: 'В работе', es: 'En curso', fr: 'En cours', it: 'In corso', de: 'In Bearbeitung' },
+      'דורש בדיקה': { he: 'דורש בדיקה', ar: 'يتطلب فحصًا', en: 'Needs Inspection', ru: 'Требует проверки', es: 'Requiere inspección', fr: 'Inspection requise', it: 'Richiede ispezione', de: 'Prüfung erforderlich' },
+      'needs inspection': { he: 'דורש בדיקה', ar: 'يتطلب فحصًا', en: 'Needs Inspection', ru: 'Требует проверки', es: 'Requiere inspección', fr: 'Inspection requise', it: 'Richiede ispezione', de: 'Prüfung erforderlich' }
     };
 
     const PRIORITY_MAP = {
-      'גבוה': {
-        he: 'גבוה',
-        ar: 'عالية',
-        en: 'High',
-        ru: 'Высокий',
-        es: 'Alta',
-        fr: 'Élevée',
-        it: 'Alta',
-        de: 'Hoch'
-      },
-      'high': {
-        he: 'גבוה',
-        ar: 'عالية',
-        en: 'High',
-        ru: 'Высокий',
-        es: 'Alta',
-        fr: 'Élevée',
-        it: 'Alta',
-        de: 'Hoch'
-      },
-      'בינוני': {
-        he: 'בינוני',
-        ar: 'متوسطة',
-        en: 'Medium',
-        ru: 'Средний',
-        es: 'Media',
-        fr: 'Moyenne',
-        it: 'Media',
-        de: 'Mittel'
-      },
-      'medium': {
-        he: 'בינוני',
-        ar: 'متوسطة',
-        en: 'Medium',
-        ru: 'Средний',
-        es: 'Media',
-        fr: 'Moyenne',
-        it: 'Media',
-        de: 'Mittel'
-      },
-      'נמוך': {
-        he: 'נמוך',
-        ar: 'منخفضة',
-        en: 'Low',
-        ru: 'Низкий',
-        es: 'Baja',
-        fr: 'Faible',
-        it: 'Bassa',
-        de: 'Niedrig'
-      },
-      'low': {
-        he: 'נמוך',
-        ar: 'منخفضة',
-        en: 'Low',
-        ru: 'Низкий',
-        es: 'Baja',
-        fr: 'Faible',
-        it: 'Bassa',
-        de: 'Niedrig'
-      }
+      'גבוה': { he: 'גבוה', ar: 'عالية', en: 'High', ru: 'Высокий', es: 'Alta', fr: 'Élevée', it: 'Alta', de: 'Hoch' },
+      'high': { he: 'גבוה', ar: 'عالية', en: 'High', ru: 'Высокий', es: 'Alta', fr: 'Élevée', it: 'Alta', de: 'Hoch' },
+      'בינוני': { he: 'בינוני', ar: 'متوسطة', en: 'Medium', ru: 'Средний', es: 'Media', fr: 'Moyenne', it: 'Media', de: 'Mittel' },
+      'medium': { he: 'בינוני', ar: 'متوسطة', en: 'Medium', ru: 'Средний', es: 'Media', fr: 'Moyenne', it: 'Media', de: 'Mittel' },
+      'נמוך': { he: 'נמוך', ar: 'منخفضة', en: 'Low', ru: 'Низкий', es: 'Baja', fr: 'Faible', it: 'Bassa', de: 'Niedrig' },
+      'low': { he: 'נמוך', ar: 'منخفضة', en: 'Low', ru: 'Низкий', es: 'Baja', fr: 'Faible', it: 'Bassa', de: 'Niedrig' }
     };
+
+    let currentLang = 'en';
+    let currentUser = null;
+    let currentRole = 'viewer';
+    let cachedWorkOrders = [];
+    let cachedAssets = [];
+    let cachedPmList = [];
+
+    function canManageAdmin() {
+      return currentRole === 'admin';
+    }
+
+    function canUpdateStatusOrPm() {
+      return currentRole === 'admin' || currentRole === 'technician';
+    }
 
     function translateDbValue(value, map, lang) {
       if (!value) return '';
@@ -1751,7 +1765,6 @@
     function copyMainFieldsToTranslations() {
       const title = document.getElementById('woTitleInput').value.trim();
       const site = document.getElementById('woSiteInput').value.trim();
-
       if (title) {
         document.getElementById('woTitleEnInput').value = title;
         document.getElementById('woTitleArInput').value = title;
@@ -1765,7 +1778,6 @@
     function copyAssetFieldsToTranslations() {
       const name = document.getElementById('assetNameInput').value.trim();
       const site = document.getElementById('assetSiteInput').value.trim();
-
       if (name) {
         document.getElementById('assetNameEnInput').value = name;
         document.getElementById('assetNameArInput').value = name;
@@ -1779,7 +1791,6 @@
     function copyPmFieldsToTranslations() {
       const title = document.getElementById('pmTitleInput').value.trim();
       const site = document.getElementById('pmSiteInput').value.trim();
-
       if (title) {
         document.getElementById('pmTitleEnInput').value = title;
         document.getElementById('pmTitleArInput').value = title;
@@ -1793,7 +1804,6 @@
     function copyEditWoFieldsToTranslations() {
       const title = document.getElementById('editWoTitleInput').value.trim();
       const site = document.getElementById('editWoSiteInput').value.trim();
-
       if (title) {
         document.getElementById('editWoTitleEnInput').value = title;
         document.getElementById('editWoTitleArInput').value = title;
@@ -1807,7 +1817,6 @@
     function copyEditAssetFieldsToTranslations() {
       const name = document.getElementById('editAssetNameInput').value.trim();
       const site = document.getElementById('editAssetSiteInput').value.trim();
-
       if (name) {
         document.getElementById('editAssetNameEnInput').value = name;
         document.getElementById('editAssetNameArInput').value = name;
@@ -1821,7 +1830,6 @@
     function copyEditPmFieldsToTranslations() {
       const title = document.getElementById('editPmTitleInput').value.trim();
       const site = document.getElementById('editPmSiteInput').value.trim();
-
       if (title) {
         document.getElementById('editPmTitleEnInput').value = title;
         document.getElementById('editPmTitleArInput').value = title;
@@ -1832,10 +1840,82 @@
       }
     }
 
-    let currentLang = 'en';
-    let cachedWorkOrders = [];
-    let cachedAssets = [];
-    let cachedPmList = [];
+    function applyRoleVisibility() {
+      const isAdmin = canManageAdmin();
+      document.getElementById('adminCreateForms').classList.toggle('hidden', !isAdmin);
+      document.getElementById('adminEditForms').classList.toggle('hidden', !isAdmin);
+      if (!isAdmin) {
+        closeEditWorkOrder();
+        closeEditAsset();
+        closeEditPm();
+      }
+      document.getElementById('sessionRoleBadge').textContent = currentRole;
+    }
+
+    async function fetchUserRole(userId) {
+      if (!userId) return 'viewer';
+      try {
+        const { data, error } = await supabaseClient
+          .from('profiles')
+          .select('role')
+          .eq('id', userId)
+          .single();
+        if (error || !data || !data.role) return 'viewer';
+        const role = String(data.role).toLowerCase();
+        if (role === 'admin' || role === 'technician' || role === 'viewer') return role;
+        return 'viewer';
+      } catch (_) {
+        return 'viewer';
+      }
+    }
+
+    async function signInUser(event) {
+      event.preventDefault();
+      const t = TRANSLATIONS[currentLang];
+      const banner = document.getElementById('statusBanner');
+      const email = document.getElementById('loginEmailInput').value.trim();
+      const password = document.getElementById('loginPasswordInput').value;
+
+      if (!email || !password) return;
+
+      const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
+      if (error) {
+        banner.className = 'mb-6 text-sm font-semibold rounded-xl px-4 py-3 bg-rose-200 text-rose-950 border-2 border-rose-500 shadow-sm';
+        banner.textContent = t.signInError + error.message;
+      }
+    }
+
+    async function signOutUser() {
+      await supabaseClient.auth.signOut();
+    }
+
+    async function syncSessionState(session) {
+      const t = TRANSLATIONS[currentLang];
+      const banner = document.getElementById('statusBanner');
+      const loginBox = document.getElementById('loginBox');
+      const sessionBox = document.getElementById('sessionBox');
+      const workspace = document.getElementById('workspaceContent');
+
+      if (!session || !session.user) {
+        currentUser = null;
+        currentRole = 'viewer';
+        loginBox.classList.remove('hidden');
+        sessionBox.classList.add('hidden');
+        workspace.classList.add('hidden');
+        banner.className = 'mb-6 text-sm font-semibold rounded-xl px-4 py-3 bg-amber-100 text-amber-950 border-2 border-amber-500 shadow-sm';
+        banner.textContent = t.authRequired;
+        return;
+      }
+
+      currentUser = session.user;
+      currentRole = await fetchUserRole(currentUser.id);
+      document.getElementById('sessionEmailText').textContent = currentUser.email || '';
+      loginBox.classList.add('hidden');
+      sessionBox.classList.remove('hidden');
+      workspace.classList.remove('hidden');
+      applyRoleVisibility();
+      await loadAllData();
+    }
 
     function populatePmFrequencyOptions() {
       const t = TRANSLATIONS[currentLang];
@@ -1873,6 +1953,15 @@
       document.getElementById('t-subtitle').textContent = t.subtitle;
       document.getElementById('t-lang-label').textContent = t.langLabel;
       document.getElementById('t-refresh').textContent = t.refresh;
+
+      document.getElementById('t-login-title').textContent = t.loginTitle;
+      document.getElementById('lbl-login-email').textContent = t.lblEmail;
+      document.getElementById('lbl-login-pass').textContent = t.lblPassword;
+      document.getElementById('btn-login-submit').textContent = t.btnSignIn;
+      document.getElementById('btn-logout').textContent = t.btnSignOut;
+      document.getElementById('t-signed-in-as').textContent = t.signedInAs;
+      document.getElementById('t-role-label').textContent = t.roleLabel;
+
       document.getElementById('t-card-assets').textContent = t.cardAssets;
       document.getElementById('t-card-wo').textContent = t.cardWo;
       document.getElementById('t-card-pm').textContent = t.cardPm;
@@ -2036,9 +2125,11 @@
 
     document.getElementById('langSelect').addEventListener('change', (e) => {
       applyLanguage(e.target.value);
-      renderWorkOrders();
-      renderAssets();
-      renderPmList();
+      if (currentUser) {
+        renderWorkOrders();
+        renderAssets();
+        renderPmList();
+      }
     });
 
     function resetWorkOrderFilters() {
@@ -2053,6 +2144,8 @@
       const searchQuery = (document.getElementById('woSearchInput').value || '').trim().toLowerCase();
       const priorityFilter = document.getElementById('woFilterPriority').value;
       const statusFilter = document.getElementById('woFilterStatus').value;
+      const canStatus = canUpdateStatusOrPm();
+      const isAdmin = canManageAdmin();
 
       const filtered = cachedWorkOrders.filter(wo => {
         const woPriorityKey = normalizePriorityKey(wo.priority);
@@ -2077,7 +2170,6 @@
 
           if (!matches) return false;
         }
-
         return true;
       });
 
@@ -2089,11 +2181,7 @@
 
       const woBody = document.getElementById('woTableBody');
       if (filtered.length === 0) {
-        woBody.innerHTML = `
-          <tr>
-            <td colspan="6" class="py-4 px-3 text-center text-slate-500">${t.noMatchingWo}</td>
-          </tr>
-        `;
+        woBody.innerHTML = `<tr><td colspan="6" class="py-4 px-3 text-center text-slate-500">${t.noMatchingWo}</td></tr>`;
         return;
       }
 
@@ -2105,6 +2193,28 @@
         const safeId = wo.id ? `'${String(wo.id).replace(/'/g, "\\'")}'` : 'null';
         const safeNum = `'${String(wo.wo_number || '').replace(/'/g, "\\'")}'`;
 
+        const statusControl = canStatus
+          ? `
+            <select
+              onchange="updateWorkOrderStatus(${safeId}, ${safeNum}, this.value)"
+              class="px-2.5 py-1 rounded-full text-xs font-bold border focus:outline-none focus:ring-2 focus:ring-sky-700 cursor-pointer ${statusPill}"
+            >
+              <option value="בטיפול" ${currentStatus === 'בטיפול' ? 'selected' : ''}>${translateDbValue('בטיפול', STATUS_MAP, currentLang)}</option>
+              <option value="דורש בדיקה" ${currentStatus === 'דורש בדיקה' ? 'selected' : ''}>${translateDbValue('דורש בדיקה', STATUS_MAP, currentLang)}</option>
+              <option value="תקין" ${currentStatus === 'תקין' ? 'selected' : ''}>${translateDbValue('תקין', STATUS_MAP, currentLang)}</option>
+            </select>
+          `
+          : `<span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold border ${statusPill}">${translateDbValue(wo.status, STATUS_MAP, currentLang)}</span>`;
+
+        const actionButtons = isAdmin
+          ? `
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="openEditWorkOrder(${safeNum})" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-200 hover:bg-amber-300 text-amber-950 border border-amber-500 transition">${t.btnEdit}</button>
+              <button type="button" onclick="deleteWorkOrder(${safeId}, ${safeNum})" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-200 hover:bg-rose-300 text-rose-950 border border-rose-500 transition">${t.btnDelete}</button>
+            </div>
+          `
+          : `<span class="text-xs text-slate-400">—</span>`;
+
         return `
           <tr class="hover:bg-sky-50 transition-colors">
             <td class="py-2.5 px-3 font-bold text-slate-900">${wo.wo_number || ''}</td>
@@ -2115,30 +2225,8 @@
                 ${translateDbValue(wo.priority, PRIORITY_MAP, currentLang)}
               </span>
             </td>
-            <td class="py-2.5 px-3">
-              <select
-                onchange="updateWorkOrderStatus(${safeId}, ${safeNum}, this.value)"
-                class="px-2.5 py-1 rounded-full text-xs font-bold border focus:outline-none focus:ring-2 focus:ring-sky-700 cursor-pointer ${statusPill}"
-              >
-                <option value="בטיפול" ${currentStatus === 'בטיפול' ? 'selected' : ''}>${translateDbValue('בטיפול', STATUS_MAP, currentLang)}</option>
-                <option value="דורש בדיקה" ${currentStatus === 'דורש בדיקה' ? 'selected' : ''}>${translateDbValue('דורש בדיקה', STATUS_MAP, currentLang)}</option>
-                <option value="תקין" ${currentStatus === 'תקין' ? 'selected' : ''}>${translateDbValue('תקין', STATUS_MAP, currentLang)}</option>
-              </select>
-            </td>
-            <td class="py-2.5 px-3">
-              <div class="flex items-center gap-1.5">
-                <button
-                  type="button"
-                  onclick="openEditWorkOrder(${safeNum})"
-                  class="px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-200 hover:bg-amber-300 text-amber-950 border border-amber-500 transition"
-                >${t.btnEdit}</button>
-                <button
-                  type="button"
-                  onclick="deleteWorkOrder(${safeId}, ${safeNum})"
-                  class="px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-200 hover:bg-rose-300 text-rose-950 border border-rose-500 transition"
-                >${t.btnDelete}</button>
-              </div>
-            </td>
+            <td class="py-2.5 px-3">${statusControl}</td>
+            <td class="py-2.5 px-3">${actionButtons}</td>
           </tr>
         `;
       }).join('');
@@ -2148,6 +2236,8 @@
       const t = TRANSLATIONS[currentLang];
       const searchQuery = (document.getElementById('assetSearchInput').value || '').trim().toLowerCase();
       const statusFilter = document.getElementById('assetFilterStatus').value;
+      const canStatus = canUpdateStatusOrPm();
+      const isAdmin = canManageAdmin();
 
       const filtered = cachedAssets.filter(a => {
         const assetStatusKey = normalizeStatusKey(a.status);
@@ -2173,7 +2263,6 @@
 
           if (!matches) return false;
         }
-
         return true;
       });
 
@@ -2195,6 +2284,26 @@
         const safeCode = `'${String(a.asset_code || '').replace(/'/g, "\\'")}'`;
         const badgeClass = getStatusPillClass(currentStatus);
 
+        const statusControl = canStatus
+          ? `
+            <select
+              onchange="updateAssetStatus(${safeId}, ${safeCode}, this.value)"
+              class="text-xs font-bold px-2.5 py-1 rounded-full border cursor-pointer focus:outline-none focus:ring-2 focus:ring-emerald-700 ${badgeClass}"
+            >
+              <option value="תקין" ${currentStatus === 'תקין' ? 'selected' : ''}>${translateDbValue('תקין', STATUS_MAP, currentLang)}</option>
+              <option value="דורש בדיקה" ${currentStatus === 'דורש בדיקה' ? 'selected' : ''}>${translateDbValue('דורש בדיקה', STATUS_MAP, currentLang)}</option>
+              <option value="בטיפול" ${currentStatus === 'בטיפול' ? 'selected' : ''}>${translateDbValue('בטיפול', STATUS_MAP, currentLang)}</option>
+            </select>
+          `
+          : `<span class="text-xs font-bold px-2.5 py-0.5 rounded-full border ${badgeClass}">${translateDbValue(a.status, STATUS_MAP, currentLang)}</span>`;
+
+        const adminButtons = isAdmin
+          ? `
+            <button type="button" onclick="openEditAsset(${safeCode})" class="px-2 py-1 rounded-lg text-xs font-bold bg-amber-200 hover:bg-amber-300 text-amber-950 border border-amber-500 transition">${t.btnEdit}</button>
+            <button type="button" onclick="deleteAsset(${safeId}, ${safeCode})" class="px-2 py-1 rounded-lg text-xs font-bold bg-rose-200 hover:bg-rose-300 text-rose-950 border border-rose-500 transition">${t.btnDelete}</button>
+          `
+          : '';
+
         return `
           <li class="p-3 rounded-xl bg-white border-2 border-emerald-400 flex flex-wrap items-center justify-between gap-2 shadow-sm">
             <div>
@@ -2202,24 +2311,8 @@
               <div class="text-xs text-slate-600">${getLocalizedField(a, 'site_name', currentLang)} • ${getLocalizedField(a, 'category', currentLang)}</div>
             </div>
             <div class="flex items-center gap-1.5">
-              <select
-                onchange="updateAssetStatus(${safeId}, ${safeCode}, this.value)"
-                class="text-xs font-bold px-2.5 py-1 rounded-full border cursor-pointer focus:outline-none focus:ring-2 focus:ring-emerald-700 ${badgeClass}"
-              >
-                <option value="תקין" ${currentStatus === 'תקין' ? 'selected' : ''}>${translateDbValue('תקין', STATUS_MAP, currentLang)}</option>
-                <option value="דורש בדיקה" ${currentStatus === 'דורש בדיקה' ? 'selected' : ''}>${translateDbValue('דורש בדיקה', STATUS_MAP, currentLang)}</option>
-                <option value="בטיפול" ${currentStatus === 'בטיפול' ? 'selected' : ''}>${translateDbValue('בטיפול', STATUS_MAP, currentLang)}</option>
-              </select>
-              <button
-                type="button"
-                onclick="openEditAsset(${safeCode})"
-                class="px-2 py-1 rounded-lg text-xs font-bold bg-amber-200 hover:bg-amber-300 text-amber-950 border border-amber-500 transition"
-              >${t.btnEdit}</button>
-              <button
-                type="button"
-                onclick="deleteAsset(${safeId}, ${safeCode})"
-                class="px-2 py-1 rounded-lg text-xs font-bold bg-rose-200 hover:bg-rose-300 text-rose-950 border border-rose-500 transition"
-              >${t.btnDelete}</button>
+              ${statusControl}
+              ${adminButtons}
             </div>
           </li>
         `;
@@ -2230,6 +2323,8 @@
       const t = TRANSLATIONS[currentLang];
       const searchQuery = (document.getElementById('pmSearchInput').value || '').trim().toLowerCase();
       const freqFilter = document.getElementById('pmFilterFreq').value;
+      const canPmDone = canUpdateStatusOrPm();
+      const isAdmin = canManageAdmin();
 
       const filtered = cachedPmList.filter(pm => {
         const freqLocalized = getLocalizedField(pm, 'frequency', currentLang).trim();
@@ -2255,7 +2350,6 @@
 
           if (!matches) return false;
         }
-
         return true;
       });
 
@@ -2276,6 +2370,17 @@
         const safeCode = `'${String(pm.pm_code || '').replace(/'/g, "\\'")}'`;
         const dueText = pm.next_due_at ? formatDisplayDate(pm.next_due_at, currentLang) : '';
 
+        const doneBtn = canPmDone
+          ? `<button type="button" onclick="markPmDone(${safeId}, ${safeCode})" class="px-2 py-1 rounded-lg text-xs font-bold bg-emerald-200 hover:bg-emerald-300 text-emerald-950 border border-emerald-500 transition">${t.btnMarkDone}</button>`
+          : '';
+
+        const adminButtons = isAdmin
+          ? `
+            <button type="button" onclick="openEditPm(${safeCode})" class="px-2 py-1 rounded-lg text-xs font-bold bg-amber-200 hover:bg-amber-300 text-amber-950 border border-amber-500 transition">${t.btnEdit}</button>
+            <button type="button" onclick="deletePm(${safeId}, ${safeCode})" class="px-2 py-1 rounded-lg text-xs font-bold bg-rose-200 hover:bg-rose-300 text-rose-950 border border-rose-500 transition">${t.btnDelete}</button>
+          `
+          : '';
+
         return `
           <li class="p-3 rounded-xl bg-white border-2 border-indigo-400 flex flex-wrap items-center justify-between gap-2 shadow-sm">
             <div>
@@ -2284,21 +2389,8 @@
               ${dueText ? `<div class="text-xs text-indigo-800 font-bold mt-0.5">${t.lblNextDueShort}: ${dueText}</div>` : ''}
             </div>
             <div class="flex flex-wrap items-center gap-1.5">
-              <button
-                type="button"
-                onclick="markPmDone(${safeId}, ${safeCode})"
-                class="px-2 py-1 rounded-lg text-xs font-bold bg-emerald-200 hover:bg-emerald-300 text-emerald-950 border border-emerald-500 transition"
-              >${t.btnMarkDone}</button>
-              <button
-                type="button"
-                onclick="openEditPm(${safeCode})"
-                class="px-2 py-1 rounded-lg text-xs font-bold bg-amber-200 hover:bg-amber-300 text-amber-950 border border-amber-500 transition"
-              >${t.btnEdit}</button>
-              <button
-                type="button"
-                onclick="deletePm(${safeId}, ${safeCode})"
-                class="px-2 py-1 rounded-lg text-xs font-bold bg-rose-200 hover:bg-rose-300 text-rose-950 border border-rose-500 transition"
-              >${t.btnDelete}</button>
+              ${doneBtn}
+              ${adminButtons}
             </div>
           </li>
         `;
@@ -2306,35 +2398,18 @@
     }
 
     async function markPmDone(pmId, pmCode) {
+      if (!canUpdateStatusOrPm()) return;
       const t = TRANSLATIONS[currentLang];
       const banner = document.getElementById('statusBanner');
-
-      if (!SUPABASE_KEY || SUPABASE_KEY === 'YOUR_PUBLISHABLE_KEY_HERE') {
-        banner.className = 'mb-6 text-sm font-semibold rounded-xl px-4 py-3 bg-amber-200 text-amber-950 border-2 border-amber-500 shadow-sm';
-        banner.textContent = t.keyMissing;
-        return;
-      }
-
-      const pm = cachedPmList.find(item =>
-        (pmId && String(item.id) === String(pmId)) || String(item.pm_code) === String(pmCode)
-      );
+      const pm = cachedPmList.find(item => (pmId && String(item.id) === String(pmId)) || String(item.pm_code) === String(pmCode));
       const nextDueIso = computeNextDueIso(pm ? pm.frequency : '');
 
-      const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
       try {
-        let query = client.from('preventive_maintenance').update({ next_due_at: nextDueIso });
-        if (pmId) {
-          query = query.eq('id', pmId);
-        } else {
-          query = query.eq('pm_code', pmCode);
-        }
-
+        let query = supabaseClient.from('preventive_maintenance').update({ next_due_at: nextDueIso });
+        query = pmId ? query.eq('id', pmId) : query.eq('pm_code', pmCode);
         const { error } = await query;
         if (error) throw error;
-
         await loadAllData();
-
         banner.className = 'mb-6 text-sm font-semibold rounded-xl px-4 py-3 bg-emerald-200 text-emerald-950 border-2 border-emerald-500 shadow-sm';
         banner.textContent = t.pmMarkedDone;
       } catch (err) {
@@ -2344,6 +2419,7 @@
     }
 
     function openEditAsset(assetCode) {
+      if (!canManageAdmin()) return;
       const asset = cachedAssets.find(item => String(item.asset_code) === String(assetCode));
       if (!asset) return;
 
@@ -2354,7 +2430,6 @@
       document.getElementById('editAssetSiteInput').value = getLocalizedField(asset, 'site_name', currentLang) || asset.site_name || '';
       document.getElementById('editAssetCategoryInput').value = getLocalizedField(asset, 'category', currentLang) || asset.category || '';
       document.getElementById('editAssetStatusSelect').value = normalizeStatusKey(asset.status);
-
       document.getElementById('editAssetNameEnInput').value = asset.name_en || '';
       document.getElementById('editAssetSiteEnInput').value = asset.site_name_en || '';
       document.getElementById('editAssetNameArInput').value = asset.name_ar || '';
@@ -2372,14 +2447,9 @@
 
     async function saveAssetEdit(event) {
       event.preventDefault();
+      if (!canManageAdmin()) return;
       const t = TRANSLATIONS[currentLang];
       const banner = document.getElementById('statusBanner');
-
-      if (!SUPABASE_KEY || SUPABASE_KEY === 'YOUR_PUBLISHABLE_KEY_HERE') {
-        banner.className = 'mb-6 text-sm font-semibold rounded-xl px-4 py-3 bg-amber-200 text-amber-950 border-2 border-amber-500 shadow-sm';
-        banner.textContent = t.keyMissing;
-        return;
-      }
 
       const assetId = document.getElementById('editAssetId').value.trim();
       const originalCode = document.getElementById('editAssetOriginalCode').value.trim();
@@ -2388,7 +2458,6 @@
       const site_name = document.getElementById('editAssetSiteInput').value.trim();
       const category = document.getElementById('editAssetCategoryInput').value.trim();
       const status = document.getElementById('editAssetStatusSelect').value;
-
       const nameEnVal = document.getElementById('editAssetNameEnInput').value.trim();
       const siteEnVal = document.getElementById('editAssetSiteEnInput').value.trim();
       const nameArVal = document.getElementById('editAssetNameArInput').value.trim();
@@ -2397,15 +2466,9 @@
       if (!asset_code || !name || !site_name || !category) return;
 
       const updatePayload = {
-        asset_code,
-        name,
-        site_name,
-        category,
-        status,
-        name_en: nameEnVal || null,
-        site_name_en: siteEnVal || null,
-        name_ar: nameArVal || null,
-        site_name_ar: siteArVal || null
+        asset_code, name, site_name, category, status,
+        name_en: nameEnVal || null, site_name_en: siteEnVal || null,
+        name_ar: nameArVal || null, site_name_ar: siteArVal || null
       };
 
       if (currentLang === 'en') {
@@ -2419,22 +2482,13 @@
         updatePayload[`site_name_${currentLang}`] = site_name;
       }
 
-      const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
       try {
-        let query = client.from('assets').update(updatePayload);
-        if (assetId) {
-          query = query.eq('id', assetId);
-        } else {
-          query = query.eq('asset_code', originalCode);
-        }
-
+        let query = supabaseClient.from('assets').update(updatePayload);
+        query = assetId ? query.eq('id', assetId) : query.eq('asset_code', originalCode);
         const { error } = await query;
         if (error) throw error;
-
         closeEditAsset();
         await loadAllData();
-
         banner.className = 'mb-6 text-sm font-semibold rounded-xl px-4 py-3 bg-emerald-200 text-emerald-950 border-2 border-emerald-500 shadow-sm';
         banner.textContent = t.assetUpdated;
       } catch (err) {
@@ -2444,37 +2498,18 @@
     }
 
     async function deleteAsset(assetId, assetCode) {
+      if (!canManageAdmin()) return;
       const t = TRANSLATIONS[currentLang];
       const banner = document.getElementById('statusBanner');
-
       if (!window.confirm(t.confirmDeleteAsset)) return;
 
-      if (!SUPABASE_KEY || SUPABASE_KEY === 'YOUR_PUBLISHABLE_KEY_HERE') {
-        banner.className = 'mb-6 text-sm font-semibold rounded-xl px-4 py-3 bg-amber-200 text-amber-950 border-2 border-amber-500 shadow-sm';
-        banner.textContent = t.keyMissing;
-        return;
-      }
-
-      const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
       try {
-        let query = client.from('assets').delete();
-        if (assetId) {
-          query = query.eq('id', assetId);
-        } else {
-          query = query.eq('asset_code', assetCode);
-        }
-
+        let query = supabaseClient.from('assets').delete();
+        query = assetId ? query.eq('id', assetId) : query.eq('asset_code', assetCode);
         const { error } = await query;
         if (error) throw error;
-
-        const editingCode = document.getElementById('editAssetOriginalCode').value;
-        if (editingCode && String(editingCode) === String(assetCode)) {
-          closeEditAsset();
-        }
-
+        if (document.getElementById('editAssetOriginalCode').value === String(assetCode)) closeEditAsset();
         await loadAllData();
-
         banner.className = 'mb-6 text-sm font-semibold rounded-xl px-4 py-3 bg-emerald-200 text-emerald-950 border-2 border-emerald-500 shadow-sm';
         banner.textContent = t.assetDeleted;
       } catch (err) {
@@ -2484,6 +2519,7 @@
     }
 
     function openEditPm(pmCode) {
+      if (!canManageAdmin()) return;
       const pm = cachedPmList.find(item => String(item.pm_code) === String(pmCode));
       if (!pm) return;
 
@@ -2495,7 +2531,6 @@
       document.getElementById('editPmFrequencyInput').value = getLocalizedField(pm, 'frequency', currentLang) || pm.frequency || '';
       document.getElementById('editPmTechInput').value = getLocalizedField(pm, 'assigned_technician', currentLang) || pm.assigned_technician || '';
       document.getElementById('editPmNextDueInput').value = toDatetimeLocalValue(pm.next_due_at);
-
       document.getElementById('editPmTitleEnInput').value = pm.title_en || '';
       document.getElementById('editPmSiteEnInput').value = pm.site_name_en || '';
       document.getElementById('editPmTitleArInput').value = pm.title_ar || '';
@@ -2513,14 +2548,9 @@
 
     async function savePmEdit(event) {
       event.preventDefault();
+      if (!canManageAdmin()) return;
       const t = TRANSLATIONS[currentLang];
       const banner = document.getElementById('statusBanner');
-
-      if (!SUPABASE_KEY || SUPABASE_KEY === 'YOUR_PUBLISHABLE_KEY_HERE') {
-        banner.className = 'mb-6 text-sm font-semibold rounded-xl px-4 py-3 bg-amber-200 text-amber-950 border-2 border-amber-500 shadow-sm';
-        banner.textContent = t.keyMissing;
-        return;
-      }
 
       const pmId = document.getElementById('editPmId').value.trim();
       const originalCode = document.getElementById('editPmOriginalCode').value.trim();
@@ -2530,7 +2560,6 @@
       const frequency = document.getElementById('editPmFrequencyInput').value.trim();
       const assigned_technician = document.getElementById('editPmTechInput').value.trim();
       const nextDueLocal = document.getElementById('editPmNextDueInput').value;
-
       const titleEnVal = document.getElementById('editPmTitleEnInput').value.trim();
       const siteEnVal = document.getElementById('editPmSiteEnInput').value.trim();
       const titleArVal = document.getElementById('editPmTitleArInput').value.trim();
@@ -2539,22 +2568,14 @@
       if (!pm_code || !title || !site_name || !frequency || !assigned_technician) return;
 
       const updatePayload = {
-        pm_code,
-        title,
-        site_name,
-        frequency,
-        assigned_technician,
-        title_en: titleEnVal || null,
-        site_name_en: siteEnVal || null,
-        title_ar: titleArVal || null,
-        site_name_ar: siteArVal || null
+        pm_code, title, site_name, frequency, assigned_technician,
+        title_en: titleEnVal || null, site_name_en: siteEnVal || null,
+        title_ar: titleArVal || null, site_name_ar: siteArVal || null
       };
 
       if (nextDueLocal) {
         const parsed = new Date(nextDueLocal);
-        if (!Number.isNaN(parsed.getTime())) {
-          updatePayload.next_due_at = parsed.toISOString();
-        }
+        if (!Number.isNaN(parsed.getTime())) updatePayload.next_due_at = parsed.toISOString();
       }
 
       if (currentLang === 'en') {
@@ -2568,22 +2589,13 @@
         updatePayload[`site_name_${currentLang}`] = site_name;
       }
 
-      const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
       try {
-        let query = client.from('preventive_maintenance').update(updatePayload);
-        if (pmId) {
-          query = query.eq('id', pmId);
-        } else {
-          query = query.eq('pm_code', originalCode);
-        }
-
+        let query = supabaseClient.from('preventive_maintenance').update(updatePayload);
+        query = pmId ? query.eq('id', pmId) : query.eq('pm_code', originalCode);
         const { error } = await query;
         if (error) throw error;
-
         closeEditPm();
         await loadAllData();
-
         banner.className = 'mb-6 text-sm font-semibold rounded-xl px-4 py-3 bg-emerald-200 text-emerald-950 border-2 border-emerald-500 shadow-sm';
         banner.textContent = t.pmUpdated;
       } catch (err) {
@@ -2593,37 +2605,18 @@
     }
 
     async function deletePm(pmId, pmCode) {
+      if (!canManageAdmin()) return;
       const t = TRANSLATIONS[currentLang];
       const banner = document.getElementById('statusBanner');
-
       if (!window.confirm(t.confirmDeletePm)) return;
 
-      if (!SUPABASE_KEY || SUPABASE_KEY === 'YOUR_PUBLISHABLE_KEY_HERE') {
-        banner.className = 'mb-6 text-sm font-semibold rounded-xl px-4 py-3 bg-amber-200 text-amber-950 border-2 border-amber-500 shadow-sm';
-        banner.textContent = t.keyMissing;
-        return;
-      }
-
-      const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
       try {
-        let query = client.from('preventive_maintenance').delete();
-        if (pmId) {
-          query = query.eq('id', pmId);
-        } else {
-          query = query.eq('pm_code', pmCode);
-        }
-
+        let query = supabaseClient.from('preventive_maintenance').delete();
+        query = pmId ? query.eq('id', pmId) : query.eq('pm_code', pmCode);
         const { error } = await query;
         if (error) throw error;
-
-        const editingCode = document.getElementById('editPmOriginalCode').value;
-        if (editingCode && String(editingCode) === String(pmCode)) {
-          closeEditPm();
-        }
-
+        if (document.getElementById('editPmOriginalCode').value === String(pmCode)) closeEditPm();
         await loadAllData();
-
         banner.className = 'mb-6 text-sm font-semibold rounded-xl px-4 py-3 bg-emerald-200 text-emerald-950 border-2 border-emerald-500 shadow-sm';
         banner.textContent = t.pmDeleted;
       } catch (err) {
@@ -2634,14 +2627,9 @@
 
     async function createPm(event) {
       event.preventDefault();
+      if (!canManageAdmin()) return;
       const t = TRANSLATIONS[currentLang];
       const banner = document.getElementById('statusBanner');
-
-      if (!SUPABASE_KEY || SUPABASE_KEY === 'YOUR_PUBLISHABLE_KEY_HERE') {
-        banner.className = 'mb-6 text-sm font-semibold rounded-xl px-4 py-3 bg-amber-200 text-amber-950 border-2 border-amber-500 shadow-sm';
-        banner.textContent = t.keyMissing;
-        return;
-      }
 
       const pm_code = document.getElementById('pmCodeInput').value.trim();
       const title = document.getElementById('pmTitleInput').value.trim();
@@ -2649,7 +2637,6 @@
       const frequency = document.getElementById('pmFrequencyInput').value.trim();
       const assigned_technician = document.getElementById('pmTechInput').value.trim();
       const nextDueLocal = document.getElementById('pmNextDueInput').value;
-
       const titleEnInput = document.getElementById('pmTitleEnInput').value.trim();
       const siteEnInput = document.getElementById('pmSiteEnInput').value.trim();
       const titleArInput = document.getElementById('pmTitleArInput').value.trim();
@@ -2660,58 +2647,28 @@
       let nextDueDate = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString();
       if (nextDueLocal) {
         const parsed = new Date(nextDueLocal);
-        if (!Number.isNaN(parsed.getTime())) {
-          nextDueDate = parsed.toISOString();
-        }
+        if (!Number.isNaN(parsed.getTime())) nextDueDate = parsed.toISOString();
       }
 
-      const payload = {
-        pm_code,
-        title,
-        site_name,
-        frequency,
-        assigned_technician,
-        next_due_at: nextDueDate
-      };
-
-      if (titleEnInput) {
-        payload.title_en = titleEnInput;
-      } else if (currentLang === 'en') {
-        payload.title_en = title;
-      }
-
-      if (siteEnInput) {
-        payload.site_name_en = siteEnInput;
-      } else if (currentLang === 'en') {
-        payload.site_name_en = site_name;
-      }
-
-      if (titleArInput) {
-        payload.title_ar = titleArInput;
-      } else if (currentLang === 'ar') {
-        payload.title_ar = title;
-      }
-
-      if (siteArInput) {
-        payload.site_name_ar = siteArInput;
-      } else if (currentLang === 'ar') {
-        payload.site_name_ar = site_name;
-      }
-
+      const payload = { pm_code, title, site_name, frequency, assigned_technician, next_due_at: nextDueDate };
+      if (titleEnInput) payload.title_en = titleEnInput;
+      else if (currentLang === 'en') payload.title_en = title;
+      if (siteEnInput) payload.site_name_en = siteEnInput;
+      else if (currentLang === 'en') payload.site_name_en = site_name;
+      if (titleArInput) payload.title_ar = titleArInput;
+      else if (currentLang === 'ar') payload.title_ar = title;
+      if (siteArInput) payload.site_name_ar = siteArInput;
+      else if (currentLang === 'ar') payload.site_name_ar = site_name;
       if (currentLang !== 'he' && currentLang !== 'en' && currentLang !== 'ar' && TRANSLATIONS[currentLang]) {
         payload[`title_${currentLang}`] = title;
         payload[`site_name_${currentLang}`] = site_name;
       }
 
-      const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
       try {
-        const { error } = await client.from('preventive_maintenance').insert([payload]);
+        const { error } = await supabaseClient.from('preventive_maintenance').insert([payload]);
         if (error) throw error;
-
         document.getElementById('pmForm').reset();
         await loadAllData();
-
         banner.className = 'mb-6 text-sm font-semibold rounded-xl px-4 py-3 bg-emerald-200 text-emerald-950 border-2 border-emerald-500 shadow-sm';
         banner.textContent = t.pmCreated;
       } catch (err) {
@@ -2722,21 +2679,15 @@
 
     async function createAsset(event) {
       event.preventDefault();
+      if (!canManageAdmin()) return;
       const t = TRANSLATIONS[currentLang];
       const banner = document.getElementById('statusBanner');
-
-      if (!SUPABASE_KEY || SUPABASE_KEY === 'YOUR_PUBLISHABLE_KEY_HERE') {
-        banner.className = 'mb-6 text-sm font-semibold rounded-xl px-4 py-3 bg-amber-200 text-amber-950 border-2 border-amber-500 shadow-sm';
-        banner.textContent = t.keyMissing;
-        return;
-      }
 
       const asset_code = document.getElementById('assetCodeInput').value.trim();
       const name = document.getElementById('assetNameInput').value.trim();
       const site_name = document.getElementById('assetSiteInput').value.trim();
       const category = document.getElementById('assetCategoryInput').value.trim();
       const status = document.getElementById('assetStatusSelect').value;
-
       const nameEnInput = document.getElementById('assetNameEnInput').value.trim();
       const siteEnInput = document.getElementById('assetSiteEnInput').value.trim();
       const nameArInput = document.getElementById('assetNameArInput').value.trim();
@@ -2745,45 +2696,24 @@
       if (!asset_code || !name || !site_name || !category) return;
 
       const payload = { asset_code, name, site_name, category, status };
-
-      if (nameEnInput) {
-        payload.name_en = nameEnInput;
-      } else if (currentLang === 'en') {
-        payload.name_en = name;
-      }
-
-      if (siteEnInput) {
-        payload.site_name_en = siteEnInput;
-      } else if (currentLang === 'en') {
-        payload.site_name_en = site_name;
-      }
-
-      if (nameArInput) {
-        payload.name_ar = nameArInput;
-      } else if (currentLang === 'ar') {
-        payload.name_ar = name;
-      }
-
-      if (siteArInput) {
-        payload.site_name_ar = siteArInput;
-      } else if (currentLang === 'ar') {
-        payload.site_name_ar = site_name;
-      }
-
+      if (nameEnInput) payload.name_en = nameEnInput;
+      else if (currentLang === 'en') payload.name_en = name;
+      if (siteEnInput) payload.site_name_en = siteEnInput;
+      else if (currentLang === 'en') payload.site_name_en = site_name;
+      if (nameArInput) payload.name_ar = nameArInput;
+      else if (currentLang === 'ar') payload.name_ar = name;
+      if (siteArInput) payload.site_name_ar = siteArInput;
+      else if (currentLang === 'ar') payload.site_name_ar = site_name;
       if (currentLang !== 'he' && currentLang !== 'en' && currentLang !== 'ar' && TRANSLATIONS[currentLang]) {
         payload[`name_${currentLang}`] = name;
         payload[`site_name_${currentLang}`] = site_name;
       }
 
-      const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
       try {
-        const { error } = await client.from('assets').insert([payload]);
+        const { error } = await supabaseClient.from('assets').insert([payload]);
         if (error) throw error;
-
         document.getElementById('assetForm').reset();
         await loadAllData();
-
         banner.className = 'mb-6 text-sm font-semibold rounded-xl px-4 py-3 bg-emerald-200 text-emerald-950 border-2 border-emerald-500 shadow-sm';
         banner.textContent = t.assetCreated;
       } catch (err) {
@@ -2793,6 +2723,7 @@
     }
 
     function openEditWorkOrder(woNumber) {
+      if (!canManageAdmin()) return;
       const wo = cachedWorkOrders.find(item => String(item.wo_number) === String(woNumber));
       if (!wo) return;
 
@@ -2803,7 +2734,6 @@
       document.getElementById('editWoSiteInput').value = getLocalizedField(wo, 'site_name', currentLang) || wo.site_name || '';
       document.getElementById('editWoPrioritySelect').value = normalizePriorityKey(wo.priority);
       document.getElementById('editWoStatusSelect').value = normalizeStatusKey(wo.status);
-
       document.getElementById('editWoTitleEnInput').value = wo.title_en || '';
       document.getElementById('editWoSiteEnInput').value = wo.site_name_en || '';
       document.getElementById('editWoTitleArInput').value = wo.title_ar || '';
@@ -2821,14 +2751,9 @@
 
     async function saveWorkOrderEdit(event) {
       event.preventDefault();
+      if (!canManageAdmin()) return;
       const t = TRANSLATIONS[currentLang];
       const banner = document.getElementById('statusBanner');
-
-      if (!SUPABASE_KEY || SUPABASE_KEY === 'YOUR_PUBLISHABLE_KEY_HERE') {
-        banner.className = 'mb-6 text-sm font-semibold rounded-xl px-4 py-3 bg-amber-200 text-amber-950 border-2 border-amber-500 shadow-sm';
-        banner.textContent = t.keyMissing;
-        return;
-      }
 
       const woId = document.getElementById('editWoId').value.trim();
       const originalNum = document.getElementById('editWoOriginalNum').value.trim();
@@ -2837,7 +2762,6 @@
       const site_name = document.getElementById('editWoSiteInput').value.trim();
       const priority = document.getElementById('editWoPrioritySelect').value;
       const status = document.getElementById('editWoStatusSelect').value;
-
       const titleEnVal = document.getElementById('editWoTitleEnInput').value.trim();
       const siteEnVal = document.getElementById('editWoSiteEnInput').value.trim();
       const titleArVal = document.getElementById('editWoTitleArInput').value.trim();
@@ -2846,15 +2770,9 @@
       if (!wo_number || !title || !site_name) return;
 
       const updatePayload = {
-        wo_number,
-        title,
-        site_name,
-        priority,
-        status,
-        title_en: titleEnVal || null,
-        site_name_en: siteEnVal || null,
-        title_ar: titleArVal || null,
-        site_name_ar: siteArVal || null
+        wo_number, title, site_name, priority, status,
+        title_en: titleEnVal || null, site_name_en: siteEnVal || null,
+        title_ar: titleArVal || null, site_name_ar: siteArVal || null
       };
 
       if (currentLang === 'en') {
@@ -2868,22 +2786,13 @@
         updatePayload[`site_name_${currentLang}`] = site_name;
       }
 
-      const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
       try {
-        let query = client.from('work_orders').update(updatePayload);
-        if (woId) {
-          query = query.eq('id', woId);
-        } else {
-          query = query.eq('wo_number', originalNum);
-        }
-
+        let query = supabaseClient.from('work_orders').update(updatePayload);
+        query = woId ? query.eq('id', woId) : query.eq('wo_number', originalNum);
         const { error } = await query;
         if (error) throw error;
-
         closeEditWorkOrder();
         await loadAllData();
-
         banner.className = 'mb-6 text-sm font-semibold rounded-xl px-4 py-3 bg-emerald-200 text-emerald-950 border-2 border-emerald-500 shadow-sm';
         banner.textContent = t.woUpdated;
       } catch (err) {
@@ -2893,37 +2802,18 @@
     }
 
     async function deleteWorkOrder(woId, woNumber) {
+      if (!canManageAdmin()) return;
       const t = TRANSLATIONS[currentLang];
       const banner = document.getElementById('statusBanner');
-
       if (!window.confirm(t.confirmDeleteWo)) return;
 
-      if (!SUPABASE_KEY || SUPABASE_KEY === 'YOUR_PUBLISHABLE_KEY_HERE') {
-        banner.className = 'mb-6 text-sm font-semibold rounded-xl px-4 py-3 bg-amber-200 text-amber-950 border-2 border-amber-500 shadow-sm';
-        banner.textContent = t.keyMissing;
-        return;
-      }
-
-      const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
       try {
-        let query = client.from('work_orders').delete();
-        if (woId) {
-          query = query.eq('id', woId);
-        } else {
-          query = query.eq('wo_number', woNumber);
-        }
-
+        let query = supabaseClient.from('work_orders').delete();
+        query = woId ? query.eq('id', woId) : query.eq('wo_number', woNumber);
         const { error } = await query;
         if (error) throw error;
-
-        const editingNum = document.getElementById('editWoOriginalNum').value;
-        if (editingNum && String(editingNum) === String(woNumber)) {
-          closeEditWorkOrder();
-        }
-
+        if (document.getElementById('editWoOriginalNum').value === String(woNumber)) closeEditWorkOrder();
         await loadAllData();
-
         banner.className = 'mb-6 text-sm font-semibold rounded-xl px-4 py-3 bg-emerald-200 text-emerald-950 border-2 border-emerald-500 shadow-sm';
         banner.textContent = t.woDeleted;
       } catch (err) {
@@ -2934,21 +2824,15 @@
 
     async function createWorkOrder(event) {
       event.preventDefault();
+      if (!canManageAdmin()) return;
       const t = TRANSLATIONS[currentLang];
       const banner = document.getElementById('statusBanner');
-
-      if (!SUPABASE_KEY || SUPABASE_KEY === 'YOUR_PUBLISHABLE_KEY_HERE') {
-        banner.className = 'mb-6 text-sm font-semibold rounded-xl px-4 py-3 bg-amber-200 text-amber-950 border-2 border-amber-500 shadow-sm';
-        banner.textContent = t.keyMissing;
-        return;
-      }
 
       const wo_number = document.getElementById('woCodeInput').value.trim();
       const title = document.getElementById('woTitleInput').value.trim();
       const site_name = document.getElementById('woSiteInput').value.trim();
       const priority = document.getElementById('woPrioritySelect').value;
       const status = document.getElementById('woStatusSelect').value;
-
       const titleEnInput = document.getElementById('woTitleEnInput').value.trim();
       const siteEnInput = document.getElementById('woSiteEnInput').value.trim();
       const titleArInput = document.getElementById('woTitleArInput').value.trim();
@@ -2957,45 +2841,24 @@
       if (!wo_number || !title || !site_name) return;
 
       const payload = { wo_number, title, site_name, priority, status };
-
-      if (titleEnInput) {
-        payload.title_en = titleEnInput;
-      } else if (currentLang === 'en') {
-        payload.title_en = title;
-      }
-
-      if (siteEnInput) {
-        payload.site_name_en = siteEnInput;
-      } else if (currentLang === 'en') {
-        payload.site_name_en = site_name;
-      }
-
-      if (titleArInput) {
-        payload.title_ar = titleArInput;
-      } else if (currentLang === 'ar') {
-        payload.title_ar = title;
-      }
-
-      if (siteArInput) {
-        payload.site_name_ar = siteArInput;
-      } else if (currentLang === 'ar') {
-        payload.site_name_ar = site_name;
-      }
-
+      if (titleEnInput) payload.title_en = titleEnInput;
+      else if (currentLang === 'en') payload.title_en = title;
+      if (siteEnInput) payload.site_name_en = siteEnInput;
+      else if (currentLang === 'en') payload.site_name_en = site_name;
+      if (titleArInput) payload.title_ar = titleArInput;
+      else if (currentLang === 'ar') payload.title_ar = title;
+      if (siteArInput) payload.site_name_ar = siteArInput;
+      else if (currentLang === 'ar') payload.site_name_ar = site_name;
       if (currentLang !== 'he' && currentLang !== 'en' && currentLang !== 'ar' && TRANSLATIONS[currentLang]) {
         payload[`title_${currentLang}`] = title;
         payload[`site_name_${currentLang}`] = site_name;
       }
 
-      const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
       try {
-        const { error } = await client.from('work_orders').insert([payload]);
+        const { error } = await supabaseClient.from('work_orders').insert([payload]);
         if (error) throw error;
-
         document.getElementById('woForm').reset();
         await loadAllData();
-
         banner.className = 'mb-6 text-sm font-semibold rounded-xl px-4 py-3 bg-emerald-200 text-emerald-950 border-2 border-emerald-500 shadow-sm';
         banner.textContent = t.woCreated;
       } catch (err) {
@@ -3005,30 +2868,16 @@
     }
 
     async function updateWorkOrderStatus(woId, woNumber, newStatus) {
+      if (!canUpdateStatusOrPm()) return;
       const t = TRANSLATIONS[currentLang];
       const banner = document.getElementById('statusBanner');
 
-      if (!SUPABASE_KEY || SUPABASE_KEY === 'YOUR_PUBLISHABLE_KEY_HERE') {
-        banner.className = 'mb-6 text-sm font-semibold rounded-xl px-4 py-3 bg-amber-200 text-amber-950 border-2 border-amber-500 shadow-sm';
-        banner.textContent = t.keyMissing;
-        return;
-      }
-
-      const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
       try {
-        let query = client.from('work_orders').update({ status: newStatus });
-        if (woId) {
-          query = query.eq('id', woId);
-        } else {
-          query = query.eq('wo_number', woNumber);
-        }
-
+        let query = supabaseClient.from('work_orders').update({ status: newStatus });
+        query = woId ? query.eq('id', woId) : query.eq('wo_number', woNumber);
         const { error } = await query;
         if (error) throw error;
-
         await loadAllData();
-
         banner.className = 'mb-6 text-sm font-semibold rounded-xl px-4 py-3 bg-emerald-200 text-emerald-950 border-2 border-emerald-500 shadow-sm';
         banner.textContent = t.woStatusUpdated;
       } catch (err) {
@@ -3038,30 +2887,16 @@
     }
 
     async function updateAssetStatus(assetId, assetCode, newStatus) {
+      if (!canUpdateStatusOrPm()) return;
       const t = TRANSLATIONS[currentLang];
       const banner = document.getElementById('statusBanner');
 
-      if (!SUPABASE_KEY || SUPABASE_KEY === 'YOUR_PUBLISHABLE_KEY_HERE') {
-        banner.className = 'mb-6 text-sm font-semibold rounded-xl px-4 py-3 bg-amber-200 text-amber-950 border-2 border-amber-500 shadow-sm';
-        banner.textContent = t.keyMissing;
-        return;
-      }
-
-      const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
       try {
-        let query = client.from('assets').update({ status: newStatus });
-        if (assetId) {
-          query = query.eq('id', assetId);
-        } else {
-          query = query.eq('asset_code', assetCode);
-        }
-
+        let query = supabaseClient.from('assets').update({ status: newStatus });
+        query = assetId ? query.eq('id', assetId) : query.eq('asset_code', assetCode);
         const { error } = await query;
         if (error) throw error;
-
         await loadAllData();
-
         banner.className = 'mb-6 text-sm font-semibold rounded-xl px-4 py-3 bg-emerald-200 text-emerald-950 border-2 border-emerald-500 shadow-sm';
         banner.textContent = t.assetStatusUpdated;
       } catch (err) {
@@ -3073,20 +2908,17 @@
     async function loadAllData() {
       const t = TRANSLATIONS[currentLang];
       const banner = document.getElementById('statusBanner');
-
-      if (!SUPABASE_KEY || SUPABASE_KEY === 'YOUR_PUBLISHABLE_KEY_HERE') {
-        banner.className = 'mb-6 text-sm font-semibold rounded-xl px-4 py-3 bg-amber-200 text-amber-950 border-2 border-amber-500 shadow-sm';
-        banner.textContent = t.keyMissing;
+      if (!currentUser) {
+        banner.className = 'mb-6 text-sm font-semibold rounded-xl px-4 py-3 bg-amber-100 text-amber-950 border-2 border-amber-500 shadow-sm';
+        banner.textContent = t.authRequired;
         return;
       }
 
-      const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
       try {
         const [assetsRes, woRes, pmRes] = await Promise.all([
-          client.from('assets').select('*').order('asset_code', { ascending: true }),
-          client.from('work_orders').select('*').order('created_at', { ascending: false }),
-          client.from('preventive_maintenance').select('*').order('next_due_at', { ascending: true })
+          supabaseClient.from('assets').select('*').order('asset_code', { ascending: true }),
+          supabaseClient.from('work_orders').select('*').order('created_at', { ascending: false }),
+          supabaseClient.from('preventive_maintenance').select('*').order('next_due_at', { ascending: true })
         ]);
 
         if (assetsRes.error) throw assetsRes.error;
@@ -3115,7 +2947,14 @@
     }
 
     applyLanguage('en');
-    loadAllData();
+
+    supabaseClient.auth.onAuthStateChange((_event, session) => {
+      syncSessionState(session);
+    });
+
+    supabaseClient.auth.getSession().then(({ data }) => {
+      syncSessionState(data.session);
+    });
   </script>
 </body>
 </html>
