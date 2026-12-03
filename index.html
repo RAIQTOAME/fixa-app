@@ -136,6 +136,31 @@
         </div>
       </section>
 
+      <!-- Asset Details & History Drawer -->
+      <section id="assetDetailSection" class="hidden bg-white border-2 border-emerald-700 rounded-2xl p-5 shadow-lg mb-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-3 mb-4 border-b-2 border-emerald-200">
+          <div>
+            <h2 id="t-asset-detail-heading" class="text-lg font-extrabold text-emerald-950">Asset Details & History</h2>
+            <p id="assetDetailTitle" class="text-base font-bold text-slate-900 mt-0.5"></p>
+            <p id="assetDetailMeta" class="text-xs font-semibold text-slate-600"></p>
+          </div>
+          <button id="btn-close-asset-detail" type="button" onclick="closeAssetDetails()" class="px-4 py-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-900 text-sm font-bold transition">
+            Close
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="bg-sky-50 border border-sky-300 rounded-xl p-4">
+            <h3 id="t-asset-linked-wo" class="text-sm font-extrabold text-sky-950 mb-2">Linked Work Orders</h3>
+            <ul id="assetLinkedWoList" class="space-y-2 text-xs"></ul>
+          </div>
+          <div class="bg-indigo-50 border border-indigo-300 rounded-xl p-4">
+            <h3 id="t-asset-linked-pm" class="text-sm font-extrabold text-indigo-950 mb-2">Linked Preventive Maintenance</h3>
+            <ul id="assetLinkedPmList" class="space-y-2 text-xs"></ul>
+          </div>
+        </div>
+      </section>
+
       <!-- Admin-Only Creation Forms -->
       <div id="adminCreateForms">
         <!-- New Work Order Form -->
@@ -150,6 +175,13 @@
             <div class="lg:col-span-2">
               <label id="lbl-wo-title" for="woTitleInput" class="block text-xs font-bold text-sky-950 mb-1">Title</label>
               <input id="woTitleInput" type="text" required maxlength="200" class="w-full border-2 border-sky-400 rounded-xl px-3 py-2 text-sm bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-700" />
+            </div>
+
+            <div>
+              <label id="lbl-wo-asset" for="woAssetSelect" class="block text-xs font-bold text-sky-950 mb-1">Linked Asset</label>
+              <select id="woAssetSelect" onchange="onAssetSelectChange('woAssetSelect', 'woSiteInput')" class="w-full border-2 border-sky-400 rounded-xl px-3 py-2 text-sm bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-700">
+                <option value="">No Asset</option>
+              </select>
             </div>
 
             <div>
@@ -303,6 +335,13 @@
             </div>
 
             <div>
+              <label id="lbl-pm-asset" for="pmAssetSelect" class="block text-xs font-bold text-indigo-950 mb-1">Linked Asset</label>
+              <select id="pmAssetSelect" onchange="onAssetSelectChange('pmAssetSelect', 'pmSiteInput')" class="w-full border-2 border-indigo-400 rounded-xl px-3 py-2 text-sm bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-700">
+                <option value="">No Asset</option>
+              </select>
+            </div>
+
+            <div>
               <label id="lbl-pm-site" for="pmSiteInput" class="block text-xs font-bold text-indigo-950 mb-1">Site</label>
               <input id="pmSiteInput" type="text" required maxlength="150" class="w-full border-2 border-indigo-400 rounded-xl px-3 py-2 text-sm bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-700" />
             </div>
@@ -312,7 +351,7 @@
               <input id="pmFrequencyInput" type="text" required maxlength="80" class="w-full border-2 border-indigo-400 rounded-xl px-3 py-2 text-sm bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-700" />
             </div>
 
-            <div>
+            <div class="lg:col-span-2">
               <label id="lbl-pm-tech" for="pmTechInput" class="block text-xs font-bold text-indigo-950 mb-1">Technician</label>
               <input id="pmTechInput" type="text" required maxlength="120" class="w-full border-2 border-indigo-400 rounded-xl px-3 py-2 text-sm bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-700" />
             </div>
@@ -380,6 +419,13 @@
             <div class="lg:col-span-2">
               <label id="edit-lbl-title" for="editWoTitleInput" class="block text-xs font-bold text-amber-950 mb-1">Title</label>
               <input id="editWoTitleInput" type="text" required maxlength="200" class="w-full border-2 border-amber-400 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-amber-700" />
+            </div>
+
+            <div>
+              <label id="edit-lbl-wo-asset" for="editWoAssetSelect" class="block text-xs font-bold text-amber-950 mb-1">Linked Asset</label>
+              <select id="editWoAssetSelect" onchange="onAssetSelectChange('editWoAssetSelect', 'editWoSiteInput')" class="w-full border-2 border-amber-400 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-amber-700">
+                <option value="">No Asset</option>
+              </select>
             </div>
 
             <div>
@@ -545,6 +591,13 @@
             </div>
 
             <div>
+              <label id="edit-pm-lbl-asset" for="editPmAssetSelect" class="block text-xs font-bold text-violet-950 mb-1">Linked Asset</label>
+              <select id="editPmAssetSelect" onchange="onAssetSelectChange('editPmAssetSelect', 'editPmSiteInput')" class="w-full border-2 border-violet-400 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-violet-700">
+                <option value="">No Asset</option>
+              </select>
+            </div>
+
+            <div>
               <label id="edit-pm-lbl-site" for="editPmSiteInput" class="block text-xs font-bold text-violet-950 mb-1">Site</label>
               <input id="editPmSiteInput" type="text" required maxlength="150" class="w-full border-2 border-violet-400 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-violet-700" />
             </div>
@@ -554,7 +607,7 @@
               <input id="editPmFrequencyInput" type="text" required maxlength="80" class="w-full border-2 border-violet-400 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-violet-700" />
             </div>
 
-            <div>
+            <div class="lg:col-span-2">
               <label id="edit-pm-lbl-tech" for="editPmTechInput" class="block text-xs font-bold text-violet-950 mb-1">Technician</label>
               <input id="editPmTechInput" type="text" required maxlength="120" class="w-full border-2 border-violet-400 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-violet-700" />
             </div>
@@ -669,6 +722,7 @@
               <tr class="bg-sky-200 border-b-2 border-sky-400 text-sky-950">
                 <th id="th-wo-num" class="py-2.5 px-3 text-start font-extrabold">Code</th>
                 <th id="th-wo-title" class="py-2.5 px-3 text-start font-extrabold">Title</th>
+                <th id="th-wo-asset" class="py-2.5 px-3 text-start font-extrabold">Asset</th>
                 <th id="th-wo-site" class="py-2.5 px-3 text-start font-extrabold">Site</th>
                 <th id="th-wo-prio" class="py-2.5 px-3 text-start font-extrabold">Priority</th>
                 <th id="th-wo-status" class="py-2.5 px-3 text-start font-extrabold">Status</th>
@@ -823,6 +877,16 @@
         dueOverdue: 'Overdue',
         dueSoon: 'Due Within 48h',
         dueUpcoming: 'Scheduled',
+        lblLinkedAsset: 'Linked Asset',
+        optNoAsset: 'No Asset',
+        thAsset: 'Asset',
+        btnAssetDetails: 'Details',
+        assetDetailHeading: 'Asset Details & History',
+        btnClose: 'Close',
+        assetLinkedWo: 'Linked Work Orders',
+        assetLinkedPm: 'Linked Preventive Maintenance',
+        noLinkedWo: 'No work orders linked to this asset.',
+        noLinkedPm: 'No preventive maintenance linked to this asset.',
         formWoTitle: 'New Work Order',
         btnWoSubmit: 'Add Work Order',
         phWoTitle: 'e.g. Replace circuit breaker',
@@ -892,9 +956,9 @@
         woDeleteError: 'Could not delete work order: ',
         assetStatusUpdated: 'Asset status updated successfully.',
         assetStatusError: 'Could not update asset status: ',
-        phWoSearch: 'Search by code, title, or site...',
+        phWoSearch: 'Search by code, title, asset, or site...',
         phAssetSearch: 'Search asset by name, code, site, or category...',
-        phPmSearch: 'Search PM by code, title, site, or technician...',
+        phPmSearch: 'Search PM by code, title, asset, site, or technician...',
         allPriorities: 'All Priorities',
         allStatuses: 'All Statuses',
         allFrequencies: 'All Frequencies',
@@ -939,6 +1003,16 @@
         dueOverdue: 'באיחור',
         dueSoon: 'עד 48 שעות',
         dueUpcoming: 'מתוכנן',
+        lblLinkedAsset: 'נכס משויך',
+        optNoAsset: 'ללא נכס משויך',
+        thAsset: 'נכס',
+        btnAssetDetails: 'תיק נכס',
+        assetDetailHeading: 'תיק נכס והיסטוריית תחזוקה',
+        btnClose: 'סגור',
+        assetLinkedWo: 'קריאות שירות משויכות',
+        assetLinkedPm: 'תחזוקה מונעת משויכת',
+        noLinkedWo: 'אין קריאות שירות משויכות לנכס זה.',
+        noLinkedPm: 'אין תוכניות תחזוקה מונעת משויכות לנכס זה.',
         formWoTitle: 'קריאת שירות חדשה',
         btnWoSubmit: 'הוסף קריאת שירות',
         phWoTitle: 'למשל: החלפת מפסק ראשי',
@@ -1008,9 +1082,9 @@
         woDeleteError: 'שגיאה במחיקת קריאת השירות: ',
         assetStatusUpdated: 'סטטוס הנכס עודכן בהצלחה.',
         assetStatusError: 'שגיאה בעדכון סטטוס הנכס: ',
-        phWoSearch: 'חיפוש לפי קוד, כותרת או אתר...',
+        phWoSearch: 'חיפוש לפי קוד, כותרת, נכס או אתר...',
         phAssetSearch: 'חיפוש נכס לפי שם, קוד, אתר או קטגוריה...',
-        phPmSearch: 'חיפוש תחזוקה מונעת לפי קוד, כותרת, אתר או טכנאי...',
+        phPmSearch: 'חיפוש תחזוקה מונעת לפי קוד, כותרת, נכס, אתר או טכנאי...',
         allPriorities: 'כל העדיפויות',
         allStatuses: 'כל הסטטוסים',
         allFrequencies: 'כל התדירויות',
@@ -1055,6 +1129,16 @@
         dueOverdue: 'متأخرة',
         dueSoon: 'خلال 48 ساعة',
         dueUpcoming: 'مجدولة',
+        lblLinkedAsset: 'الأصل المرتبط',
+        optNoAsset: 'بدون أصل مرتبط',
+        thAsset: 'الأصل',
+        btnAssetDetails: 'ملف الأصل',
+        assetDetailHeading: 'ملف الأصل وسجل الصيانة',
+        btnClose: 'إغلاق',
+        assetLinkedWo: 'أوامر العمل المرتبطة',
+        assetLinkedPm: 'الصيانة الوقائية المرتبطة',
+        noLinkedWo: 'لا توجد أوامر عمل مرتبطة بهذا الأصل.',
+        noLinkedPm: 'لا توجد صيانة وقائية مرتبطة بهذا الأصل.',
         formWoTitle: 'إضافة أمر عمل جديد',
         btnWoSubmit: 'إضافة أمر العمل',
         phWoTitle: 'مثال: استبدال قاطع كهربائي',
@@ -1124,9 +1208,9 @@
         woDeleteError: 'تعذر حذف أمر العمل: ',
         assetStatusUpdated: 'تم تحديث حالة الأصل بنجاح.',
         assetStatusError: 'تعذر تحديث حالة الأصل: ',
-        phWoSearch: 'بحث بالرمز أو العنوان أو الموقع...',
+        phWoSearch: 'بحث بالرمز أو العنوان أو الأصل أو الموقع...',
         phAssetSearch: 'بحث عن أصل بالاسم أو الرمز أو الموقع أو الفئة...',
-        phPmSearch: 'بحث في الصيانة الوقائية بالرمز أو العنوان أو الموقع أو الفني...',
+        phPmSearch: 'بحث في الصيانة الوقائية بالرمز أو العنوان أو الأصل أو الموقع أو الفني...',
         allPriorities: 'كل الأولويات',
         allStatuses: 'كل الحالات',
         allFrequencies: 'كل التكرارات',
@@ -1171,6 +1255,16 @@
         dueOverdue: 'Просрочено',
         dueSoon: 'До 48 часов',
         dueUpcoming: 'Запланировано',
+        lblLinkedAsset: 'Связанный актив',
+        optNoAsset: 'Без актива',
+        thAsset: 'Актив',
+        btnAssetDetails: 'Карточка',
+        assetDetailHeading: 'Карточка актива и история работ',
+        btnClose: 'Закрыть',
+        assetLinkedWo: 'Связанные заявки на работы',
+        assetLinkedPm: 'Связанное плановое ТО',
+        noLinkedWo: 'Нет заявок, связанных с этим активом.',
+        noLinkedPm: 'Нет планового ТО, связанного с этим активом.',
         formWoTitle: 'Новая заявка на работы',
         btnWoSubmit: 'Добавить заявку',
         phWoTitle: 'Например: Замена автомата защиты',
@@ -1240,9 +1334,9 @@
         woDeleteError: 'Ошибка удаления заявки: ',
         assetStatusUpdated: 'Статус актива обновлён.',
         assetStatusError: 'Ошибка обновления статуса актива: ',
-        phWoSearch: 'Поиск по коду, названию или объекту...',
+        phWoSearch: 'Поиск по коду, названию, активу или объекту...',
         phAssetSearch: 'Поиск актива по имени, коду, объекту или категории...',
-        phPmSearch: 'Поиск ТО по коду, названию, объекту или технику...',
+        phPmSearch: 'Поиск ТО по коду, названию, активу, объекту или технику...',
         allPriorities: 'Все приоритеты',
         allStatuses: 'Все статусы',
         allFrequencies: 'Все интервалы',
@@ -1287,6 +1381,16 @@
         dueOverdue: 'Vencidos',
         dueSoon: 'En 48 horas',
         dueUpcoming: 'Programados',
+        lblLinkedAsset: 'Activo vinculado',
+        optNoAsset: 'Sin activo',
+        thAsset: 'Activo',
+        btnAssetDetails: 'Ficha',
+        assetDetailHeading: 'Ficha e historial del activo',
+        btnClose: 'Cerrar',
+        assetLinkedWo: 'Órdenes de trabajo vinculadas',
+        assetLinkedPm: 'Mantenimiento preventivo vinculado',
+        noLinkedWo: 'No hay órdenes de trabajo vinculadas a este activo.',
+        noLinkedPm: 'No hay mantenimientos preventivos vinculados a este activo.',
         formWoTitle: 'Nueva orden de trabajo',
         btnWoSubmit: 'Agregar orden',
         phWoTitle: 'Ej.: Reemplazar interruptor',
@@ -1356,9 +1460,9 @@
         woDeleteError: 'Error al eliminar la orden: ',
         assetStatusUpdated: 'Estado del activo actualizado.',
         assetStatusError: 'Error al actualizar el estado del activo: ',
-        phWoSearch: 'Buscar por código, título o sitio...',
+        phWoSearch: 'Buscar por código, título, activo o sitio...',
         phAssetSearch: 'Buscar activo por nombre, código, sitio o categoría...',
-        phPmSearch: 'Buscar PM por código, título, sitio o técnico...',
+        phPmSearch: 'Buscar PM por código, título, activo, sitio o técnico...',
         allPriorities: 'Todas las prioridades',
         allStatuses: 'Todos los estados',
         allFrequencies: 'Todas las frecuencias',
@@ -1403,6 +1507,16 @@
         dueOverdue: 'En retard',
         dueSoon: 'Sous 48h',
         dueUpcoming: 'Planifiées',
+        lblLinkedAsset: 'Équipement lié',
+        optNoAsset: 'Aucun équipement',
+        thAsset: 'Équipement',
+        btnAssetDetails: 'Détails',
+        assetDetailHeading: 'Détails et historique de l’équipement',
+        btnClose: 'Fermer',
+        assetLinkedWo: 'Ordres de travail liés',
+        assetLinkedPm: 'Maintenance préventive liée',
+        noLinkedWo: 'Aucun ordre de travail lié à cet équipement.',
+        noLinkedPm: 'Aucune maintenance préventive liée à cet équipement.',
         formWoTitle: 'Nouvel ordre de travail',
         btnWoSubmit: 'Ajouter un ordre',
         phWoTitle: 'Ex. : Remplacer le disjoncteur',
@@ -1472,9 +1586,9 @@
         woDeleteError: 'Impossible de supprimer l’ordre : ',
         assetStatusUpdated: 'Statut de l’équipement mis à jour.',
         assetStatusError: 'Impossible de mettre à jour le statut de l’équipement : ',
-        phWoSearch: 'Rechercher par code, titre ou site...',
+        phWoSearch: 'Rechercher par code, titre, équipement ou site...',
         phAssetSearch: 'Rechercher un équipement par nom, code, site ou catégorie...',
-        phPmSearch: 'Rechercher une PM par code, titre, site ou technicien...',
+        phPmSearch: 'Rechercher une PM par code, titre, équipement, site ou technicien...',
         allPriorities: 'Toutes les priorités',
         allStatuses: 'Tous les statuts',
         allFrequencies: 'Toutes les fréquences',
@@ -1519,6 +1633,16 @@
         dueOverdue: 'In ritardo',
         dueSoon: 'Entro 48h',
         dueUpcoming: 'Programmate',
+        lblLinkedAsset: 'Asset collegato',
+        optNoAsset: 'Nessun asset',
+        thAsset: 'Asset',
+        btnAssetDetails: 'Scheda',
+        assetDetailHeading: 'Scheda e storico asset',
+        btnClose: 'Chiudi',
+        assetLinkedWo: 'Ordini di lavoro collegati',
+        assetLinkedPm: 'Manutenzione preventiva collegata',
+        noLinkedWo: 'Nessun ordine di lavoro collegato a questo asset.',
+        noLinkedPm: 'Nessuna manutenzione preventiva collegata a questo asset.',
         formWoTitle: 'Nuovo ordine di lavoro',
         btnWoSubmit: 'Aggiungi ordine',
         phWoTitle: 'Es.: Sostituzione interruttore',
@@ -1588,9 +1712,9 @@
         woDeleteError: 'Impossibile eliminare l’ordine: ',
         assetStatusUpdated: 'Stato dell’asset aggiornato.',
         assetStatusError: 'Impossibile aggiornare lo stato dell’asset: ',
-        phWoSearch: 'Cerca per codice, titolo o sito...',
+        phWoSearch: 'Cerca per codice, titolo, asset o sito...',
         phAssetSearch: 'Cerca asset per nome, codice, sito o categoria...',
-        phPmSearch: 'Cerca PM per codice, titolo, sito o tecnico...',
+        phPmSearch: 'Cerca PM per codice, titolo, asset, sito o tecnico...',
         allPriorities: 'Tutte le priorità',
         allStatuses: 'Tutti gli stati',
         allFrequencies: 'Tutte le frequenze',
@@ -1635,6 +1759,16 @@
         dueOverdue: 'Überfällig',
         dueSoon: 'In 48h',
         dueUpcoming: 'Geplant',
+        lblLinkedAsset: 'Verknüpfte Anlage',
+        optNoAsset: 'Keine Anlage',
+        thAsset: 'Anlage',
+        btnAssetDetails: 'Details',
+        assetDetailHeading: 'Anlagendetails & Historie',
+        btnClose: 'Schließen',
+        assetLinkedWo: 'Verknüpfte Arbeitsaufträge',
+        assetLinkedPm: 'Verknüpfte vorbeugende Wartung',
+        noLinkedWo: 'Keine Arbeitsaufträge mit dieser Anlage verknüpft.',
+        noLinkedPm: 'Keine vorbeugende Wartung mit dieser Anlage verknüpft.',
         formWoTitle: 'Neuer Arbeitsauftrag',
         btnWoSubmit: 'Auftrag hinzufügen',
         phWoTitle: 'Z. B.: Schutzschalter tauschen',
@@ -1704,9 +1838,9 @@
         woDeleteError: 'Arbeitsauftrag konnte nicht gelöscht werden: ',
         assetStatusUpdated: 'Status der Anlage aktualisiert.',
         assetStatusError: 'Status der Anlage konnte nicht aktualisiert werden: ',
-        phWoSearch: 'Suche nach Code, Titel oder Standort...',
+        phWoSearch: 'Suche nach Code, Titel, Anlage oder Standort...',
         phAssetSearch: 'Anlage nach Name, Code, Standort oder Kategorie suchen...',
-        phPmSearch: 'PM nach Code, Titel, Standort oder Techniker suchen...',
+        phPmSearch: 'PM nach Code, Titel, Anlage, Standort oder Techniker suchen...',
         allPriorities: 'Alle Prioritäten',
         allStatuses: 'Alle Status',
         allFrequencies: 'Alle Intervalle',
@@ -1754,6 +1888,7 @@
     let cachedWorkOrders = [];
     let cachedAssets = [];
     let cachedPmList = [];
+    let activeDetailAssetCode = null;
 
     function canManageAdmin() {
       return currentRole === 'admin';
@@ -1805,6 +1940,93 @@
         return localizedVal;
       }
       return record[field] || '';
+    }
+
+    function getAssetDisplayLabel(assetCode) {
+      if (!assetCode) return '';
+      const asset = cachedAssets.find(item => String(item.asset_code) === String(assetCode));
+      if (!asset) return assetCode;
+      const localizedName = getLocalizedField(asset, 'name', currentLang);
+      return `${assetCode} — ${localizedName}`;
+    }
+
+    function populateAssetSelects() {
+      const t = TRANSLATIONS[currentLang];
+      const selectIds = ['woAssetSelect', 'pmAssetSelect', 'editWoAssetSelect', 'editPmAssetSelect'];
+      const optionsHtml = `<option value="">${escapeHtml(t.optNoAsset)}</option>` +
+        cachedAssets.map(a => {
+          const code = a.asset_code || '';
+          const name = getLocalizedField(a, 'name', currentLang);
+          return `<option value="${escapeHtml(code)}">${escapeHtml(code)} — ${escapeHtml(name)}</option>`;
+        }).join('');
+
+      selectIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const prev = el.value;
+        el.innerHTML = optionsHtml;
+        if (prev && Array.from(el.options).some(opt => opt.value === prev)) {
+          el.value = prev;
+        }
+      });
+    }
+
+    function onAssetSelectChange(selectId, siteInputId) {
+      const code = document.getElementById(selectId).value;
+      if (!code) return;
+      const asset = cachedAssets.find(a => String(a.asset_code) === String(code));
+      if (!asset) return;
+      const siteEl = document.getElementById(siteInputId);
+      if (siteEl && !siteEl.value.trim()) {
+        siteEl.value = getLocalizedField(asset, 'site_name', currentLang) || asset.site_name || '';
+      }
+    }
+
+    function openAssetDetails(assetCode) {
+      const t = TRANSLATIONS[currentLang];
+      const asset = cachedAssets.find(a => String(a.asset_code) === String(assetCode));
+      if (!asset) return;
+
+      activeDetailAssetCode = assetCode;
+      document.getElementById('assetDetailTitle').textContent = `${getLocalizedField(asset, 'name', currentLang)} (${asset.asset_code})`;
+      document.getElementById('assetDetailMeta').textContent = `${getLocalizedField(asset, 'site_name', currentLang)} • ${getLocalizedField(asset, 'category', currentLang)} • ${translateDbValue(asset.status, STATUS_MAP, currentLang)}`;
+
+      const linkedWos = cachedWorkOrders.filter(wo => String(wo.asset_code || '') === String(assetCode));
+      const linkedPms = cachedPmList.filter(pm => String(pm.asset_code || '') === String(assetCode));
+
+      const woListEl = document.getElementById('assetLinkedWoList');
+      woListEl.innerHTML = linkedWos.length === 0
+        ? `<li class="text-slate-500">${escapeHtml(t.noLinkedWo)}</li>`
+        : linkedWos.map(wo => `
+            <li class="p-2.5 rounded-lg bg-white border border-sky-300 flex items-center justify-between gap-2">
+              <div>
+                <span class="font-bold text-slate-900">${escapeHtml(wo.wo_number)}</span> — <span>${escapeHtml(getLocalizedField(wo, 'title', currentLang))}</span>
+              </div>
+              <span class="px-2 py-0.5 rounded-full font-bold border ${getStatusPillClass(normalizeStatusKey(wo.status))}">${escapeHtml(translateDbValue(wo.status, STATUS_MAP, currentLang))}</span>
+            </li>
+          `).join('');
+
+      const pmListEl = document.getElementById('assetLinkedPmList');
+      pmListEl.innerHTML = linkedPms.length === 0
+        ? `<li class="text-slate-500">${escapeHtml(t.noLinkedPm)}</li>`
+        : linkedPms.map(pm => `
+            <li class="p-2.5 rounded-lg bg-white border border-indigo-300 flex items-center justify-between gap-2">
+              <div>
+                <span class="font-bold text-slate-900">${escapeHtml(pm.pm_code)}</span> — <span>${escapeHtml(getLocalizedField(pm, 'title', currentLang))}</span>
+                <div class="text-slate-600">${escapeHtml(getLocalizedField(pm, 'frequency', currentLang))} • ${escapeHtml(getLocalizedField(pm, 'assigned_technician', currentLang))}</div>
+              </div>
+              ${pm.next_due_at ? `<span class="font-bold text-indigo-900">${escapeHtml(formatDisplayDate(pm.next_due_at, currentLang))}</span>` : ''}
+            </li>
+          `).join('');
+
+      const section = document.getElementById('assetDetailSection');
+      section.classList.remove('hidden');
+      section.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function closeAssetDetails() {
+      activeDetailAssetCode = null;
+      document.getElementById('assetDetailSection').classList.add('hidden');
     }
 
     function formatCountText(template, shown, total) {
@@ -2071,6 +2293,17 @@
       document.getElementById('t-card-pm').textContent = t.cardPm;
       updatePmAlertsSummary();
 
+      document.getElementById('t-asset-detail-heading').textContent = t.assetDetailHeading;
+      document.getElementById('btn-close-asset-detail').textContent = t.btnClose;
+      document.getElementById('t-asset-linked-wo').textContent = t.assetLinkedWo;
+      document.getElementById('t-asset-linked-pm').textContent = t.assetLinkedPm;
+
+      document.getElementById('lbl-wo-asset').textContent = t.lblLinkedAsset;
+      document.getElementById('lbl-pm-asset').textContent = t.lblLinkedAsset;
+      document.getElementById('edit-lbl-wo-asset').textContent = t.lblLinkedAsset;
+      document.getElementById('edit-pm-lbl-asset').textContent = t.lblLinkedAsset;
+      populateAssetSelects();
+
       document.getElementById('flt-pm-due-all').textContent = t.dueAll;
       document.getElementById('flt-pm-due-overdue').textContent = t.dueOverdue;
       document.getElementById('flt-pm-due-soon').textContent = t.dueSoon;
@@ -2227,6 +2460,7 @@
       document.getElementById('t-sec-pm').textContent = t.secPm;
       document.getElementById('th-wo-num').textContent = t.thCode;
       document.getElementById('th-wo-title').textContent = t.thTitle;
+      document.getElementById('th-wo-asset').textContent = t.thAsset;
       document.getElementById('th-wo-site').textContent = t.thSite;
       document.getElementById('th-wo-prio').textContent = t.thPriority;
       document.getElementById('th-wo-status').textContent = t.thStatus;
@@ -2239,6 +2473,7 @@
         renderWorkOrders();
         renderAssets();
         renderPmList();
+        if (activeDetailAssetCode) openAssetDetails(activeDetailAssetCode);
       }
     });
 
@@ -2270,13 +2505,15 @@
           const titleRaw = String(wo.title || '').toLowerCase();
           const siteLocalized = getLocalizedField(wo, 'site_name', currentLang).toLowerCase();
           const siteRaw = String(wo.site_name || '').toLowerCase();
+          const assetLabel = getAssetDisplayLabel(wo.asset_code).toLowerCase();
 
           const matches =
             code.includes(searchQuery) ||
             titleLocalized.includes(searchQuery) ||
             titleRaw.includes(searchQuery) ||
             siteLocalized.includes(searchQuery) ||
-            siteRaw.includes(searchQuery);
+            siteRaw.includes(searchQuery) ||
+            assetLabel.includes(searchQuery);
 
           if (!matches) return false;
         }
@@ -2291,7 +2528,7 @@
 
       const woBody = document.getElementById('woTableBody');
       if (filtered.length === 0) {
-        woBody.innerHTML = `<tr><td colspan="6" class="py-4 px-3 text-center text-slate-500">${escapeHtml(t.noMatchingWo)}</td></tr>`;
+        woBody.innerHTML = `<tr><td colspan="7" class="py-4 px-3 text-center text-slate-500">${escapeHtml(t.noMatchingWo)}</td></tr>`;
         return;
       }
 
@@ -2302,6 +2539,9 @@
         const prioBadge = getPriorityBadgeClass(currentPrio);
         const safeIdArg = wo.id ? `'${escapeJsAttr(wo.id)}'` : 'null';
         const safeNumArg = `'${escapeJsAttr(wo.wo_number || '')}'`;
+        const assetBadge = wo.asset_code
+          ? `<button type="button" onclick="openAssetDetails('${escapeJsAttr(wo.asset_code)}')" class="px-2 py-0.5 rounded-lg text-xs font-bold bg-emerald-100 hover:bg-emerald-200 text-emerald-950 border border-emerald-400 transition">${escapeHtml(getAssetDisplayLabel(wo.asset_code))}</button>`
+          : `<span class="text-xs text-slate-400">—</span>`;
 
         const statusControl = canStatus
           ? `
@@ -2329,6 +2569,7 @@
           <tr class="hover:bg-sky-50 transition-colors">
             <td class="py-2.5 px-3 font-bold text-slate-900">${escapeHtml(wo.wo_number || '')}</td>
             <td class="py-2.5 px-3 font-medium text-slate-900">${escapeHtml(getLocalizedField(wo, 'title', currentLang))}</td>
+            <td class="py-2.5 px-3">${assetBadge}</td>
             <td class="py-2.5 px-3 text-slate-700">${escapeHtml(getLocalizedField(wo, 'site_name', currentLang))}</td>
             <td class="py-2.5 px-3">
               <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold border ${prioBadge}">
@@ -2420,7 +2661,8 @@
               <div class="font-bold text-slate-900">${escapeHtml(getLocalizedField(a, 'name', currentLang))} <span class="text-xs font-bold text-emerald-800">(${escapeHtml(a.asset_code || '')})</span></div>
               <div class="text-xs text-slate-600">${escapeHtml(getLocalizedField(a, 'site_name', currentLang))} • ${escapeHtml(getLocalizedField(a, 'category', currentLang))}</div>
             </div>
-            <div class="flex items-center gap-1.5">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" onclick="openAssetDetails(${safeCodeArg})" class="px-2 py-1 rounded-lg text-xs font-bold bg-emerald-200 hover:bg-emerald-300 text-emerald-950 border border-emerald-500 transition">${escapeHtml(t.btnAssetDetails)}</button>
               ${statusControl}
               ${adminButtons}
             </div>
@@ -2452,6 +2694,7 @@
           const siteRaw = String(pm.site_name || '').toLowerCase();
           const techLocalized = getLocalizedField(pm, 'assigned_technician', currentLang).toLowerCase();
           const techRaw = String(pm.assigned_technician || '').toLowerCase();
+          const assetLabel = getAssetDisplayLabel(pm.asset_code).toLowerCase();
 
           const matches =
             code.includes(searchQuery) ||
@@ -2460,7 +2703,8 @@
             siteLocalized.includes(searchQuery) ||
             siteRaw.includes(searchQuery) ||
             techLocalized.includes(searchQuery) ||
-            techRaw.includes(searchQuery);
+            techRaw.includes(searchQuery) ||
+            assetLabel.includes(searchQuery);
 
           if (!matches) return false;
         }
@@ -2484,6 +2728,9 @@
         const safeCodeArg = `'${escapeJsAttr(pm.pm_code || '')}'`;
         const dueState = getPmDueState(pm.next_due_at);
         const dueText = pm.next_due_at ? formatDisplayDate(pm.next_due_at, currentLang) : '';
+        const assetTag = pm.asset_code
+          ? `<button type="button" onclick="openAssetDetails('${escapeJsAttr(pm.asset_code)}')" class="mt-1 inline-block px-2 py-0.5 rounded-lg text-xs font-bold bg-emerald-100 hover:bg-emerald-200 text-emerald-950 border border-emerald-400 transition">${escapeHtml(getAssetDisplayLabel(pm.asset_code))}</button>`
+          : '';
 
         const cardBorderClass = dueState === 'overdue'
           ? 'bg-rose-50 border-2 border-rose-500'
@@ -2514,6 +2761,7 @@
               <div class="font-bold text-slate-900">${escapeHtml(getLocalizedField(pm, 'title', currentLang))} <span class="text-xs font-bold text-indigo-800">(${escapeHtml(pm.pm_code || '')})</span></div>
               <div class="text-xs text-slate-600">${escapeHtml(getLocalizedField(pm, 'site_name', currentLang))} • ${escapeHtml(getLocalizedField(pm, 'frequency', currentLang))} • ${escapeHtml(getLocalizedField(pm, 'assigned_technician', currentLang))}</div>
               ${dueText ? `<div class="text-xs text-indigo-900 font-bold mt-0.5">${escapeHtml(t.lblNextDueShort)}: ${escapeHtml(dueText)}</div>` : ''}
+              ${assetTag}
             </div>
             <div class="flex flex-wrap items-center gap-1.5">
               ${dueBadge}
@@ -2641,6 +2889,7 @@
         const { error } = await query;
         if (error) throw error;
         if (document.getElementById('editAssetOriginalCode').value === String(assetCode)) closeEditAsset();
+        if (activeDetailAssetCode === String(assetCode)) closeAssetDetails();
         await loadAllData();
         banner.className = 'mb-6 text-sm font-semibold rounded-xl px-4 py-3 bg-emerald-200 text-emerald-950 border-2 border-emerald-500 shadow-sm';
         banner.textContent = t.assetDeleted;
@@ -2659,6 +2908,7 @@
       document.getElementById('editPmOriginalCode').value = pm.pm_code || '';
       document.getElementById('editPmCodeInput').value = pm.pm_code || '';
       document.getElementById('editPmTitleInput').value = getLocalizedField(pm, 'title', currentLang) || pm.title || '';
+      document.getElementById('editPmAssetSelect').value = pm.asset_code || '';
       document.getElementById('editPmSiteInput').value = getLocalizedField(pm, 'site_name', currentLang) || pm.site_name || '';
       document.getElementById('editPmFrequencyInput').value = getLocalizedField(pm, 'frequency', currentLang) || pm.frequency || '';
       document.getElementById('editPmTechInput').value = getLocalizedField(pm, 'assigned_technician', currentLang) || pm.assigned_technician || '';
@@ -2688,6 +2938,7 @@
       const originalCode = sanitizeCode(document.getElementById('editPmOriginalCode').value);
       const pm_code = sanitizeCode(document.getElementById('editPmCodeInput').value);
       const title = sanitizeText(document.getElementById('editPmTitleInput').value, 200);
+      const asset_code = sanitizeCode(document.getElementById('editPmAssetSelect').value) || null;
       const site_name = sanitizeText(document.getElementById('editPmSiteInput').value, 150);
       const frequency = sanitizeText(document.getElementById('editPmFrequencyInput').value, 80);
       const assigned_technician = sanitizeText(document.getElementById('editPmTechInput').value, 120);
@@ -2704,7 +2955,7 @@
       }
 
       const updatePayload = {
-        pm_code, title, site_name, frequency, assigned_technician,
+        pm_code, title, asset_code, site_name, frequency, assigned_technician,
         title_en: titleEnVal || null, site_name_en: siteEnVal || null,
         title_ar: titleArVal || null, site_name_ar: siteArVal || null
       };
@@ -2769,6 +3020,7 @@
 
       const pm_code = sanitizeCode(document.getElementById('pmCodeInput').value);
       const title = sanitizeText(document.getElementById('pmTitleInput').value, 200);
+      const asset_code = sanitizeCode(document.getElementById('pmAssetSelect').value) || null;
       const site_name = sanitizeText(document.getElementById('pmSiteInput').value, 150);
       const frequency = sanitizeText(document.getElementById('pmFrequencyInput').value, 80);
       const assigned_technician = sanitizeText(document.getElementById('pmTechInput').value, 120);
@@ -2790,7 +3042,7 @@
         if (!Number.isNaN(parsed.getTime())) nextDueDate = parsed.toISOString();
       }
 
-      const payload = { pm_code, title, site_name, frequency, assigned_technician, next_due_at: nextDueDate };
+      const payload = { pm_code, title, asset_code, site_name, frequency, assigned_technician, next_due_at: nextDueDate };
       if (titleEnInput) payload.title_en = titleEnInput;
       else if (currentLang === 'en') payload.title_en = title;
       if (siteEnInput) payload.site_name_en = siteEnInput;
@@ -2875,6 +3127,7 @@
       document.getElementById('editWoOriginalNum').value = wo.wo_number || '';
       document.getElementById('editWoCodeInput').value = wo.wo_number || '';
       document.getElementById('editWoTitleInput').value = getLocalizedField(wo, 'title', currentLang) || wo.title || '';
+      document.getElementById('editWoAssetSelect').value = wo.asset_code || '';
       document.getElementById('editWoSiteInput').value = getLocalizedField(wo, 'site_name', currentLang) || wo.site_name || '';
       document.getElementById('editWoPrioritySelect').value = normalizePriorityKey(wo.priority);
       document.getElementById('editWoStatusSelect').value = normalizeStatusKey(wo.status);
@@ -2903,6 +3156,7 @@
       const originalNum = sanitizeCode(document.getElementById('editWoOriginalNum').value);
       const wo_number = sanitizeCode(document.getElementById('editWoCodeInput').value);
       const title = sanitizeText(document.getElementById('editWoTitleInput').value, 200);
+      const asset_code = sanitizeCode(document.getElementById('editWoAssetSelect').value) || null;
       const site_name = sanitizeText(document.getElementById('editWoSiteInput').value, 150);
       const priority = normalizePriorityKey(document.getElementById('editWoPrioritySelect').value);
       const status = normalizeStatusKey(document.getElementById('editWoStatusSelect').value);
@@ -2918,7 +3172,7 @@
       }
 
       const updatePayload = {
-        wo_number, title, site_name, priority, status,
+        wo_number, title, asset_code, site_name, priority, status,
         title_en: titleEnVal || null, site_name_en: siteEnVal || null,
         title_ar: titleArVal || null, site_name_ar: siteArVal || null
       };
@@ -2978,6 +3232,7 @@
 
       const wo_number = sanitizeCode(document.getElementById('woCodeInput').value);
       const title = sanitizeText(document.getElementById('woTitleInput').value, 200);
+      const asset_code = sanitizeCode(document.getElementById('woAssetSelect').value) || null;
       const site_name = sanitizeText(document.getElementById('woSiteInput').value, 150);
       const priority = normalizePriorityKey(document.getElementById('woPrioritySelect').value);
       const status = normalizeStatusKey(document.getElementById('woStatusSelect').value);
@@ -2992,7 +3247,7 @@
         return;
       }
 
-      const payload = { wo_number, title, site_name, priority, status };
+      const payload = { wo_number, title, asset_code, site_name, priority, status };
       if (titleEnInput) payload.title_en = titleEnInput;
       else if (currentLang === 'en') payload.title_en = title;
       if (siteEnInput) payload.site_name_en = siteEnInput;
@@ -3088,10 +3343,12 @@
         document.getElementById('count-pm').textContent = cachedPmList.length;
         updatePmAlertsSummary();
 
+        populateAssetSelects();
         populatePmFrequencyOptions();
         renderWorkOrders();
         renderAssets();
         renderPmList();
+        if (activeDetailAssetCode) openAssetDetails(activeDetailAssetCode);
 
         banner.className = 'mb-6 text-sm font-semibold rounded-xl px-4 py-3 bg-emerald-200 text-emerald-950 border-2 border-emerald-500 shadow-sm';
         banner.textContent = t.connected;
