@@ -132,6 +132,7 @@
         <div class="bg-indigo-100 border-2 border-indigo-600 rounded-2xl p-4 shadow-md">
           <div id="t-card-pm" class="text-xs uppercase tracking-wider text-indigo-900 font-extrabold">Preventive Maintenance</div>
           <div id="count-pm" class="text-3xl font-extrabold mt-1 text-indigo-950">0</div>
+          <div id="pmAlertSummary" class="text-xs font-bold mt-1 text-indigo-900"></div>
         </div>
       </section>
 
@@ -719,7 +720,7 @@
             <span id="pmFilteredCount" class="text-xs font-bold text-indigo-900 bg-indigo-200 px-3 py-1 rounded-full border border-indigo-400"></span>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-4">
             <div class="sm:col-span-2">
               <input
                 id="pmSearchInput"
@@ -727,6 +728,18 @@
                 oninput="renderPmList()"
                 class="w-full border-2 border-indigo-400 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-700"
               />
+            </div>
+            <div>
+              <select
+                id="pmFilterDue"
+                onchange="renderPmList()"
+                class="w-full border-2 border-indigo-400 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-700"
+              >
+                <option id="flt-pm-due-all" value="ALL">All Due Dates</option>
+                <option id="flt-pm-due-overdue" value="overdue">Overdue</option>
+                <option id="flt-pm-due-soon" value="soon">Due Within 48h</option>
+                <option id="flt-pm-due-ok" value="upcoming">Scheduled</option>
+              </select>
             </div>
             <div>
               <select
@@ -776,6 +789,16 @@
       return sanitizeText(value, 40).replace(/[^a-zA-Z0-9\-_./]/g, '');
     }
 
+    function getPmDueState(nextDueIso) {
+      if (!nextDueIso) return 'upcoming';
+      const dueTime = new Date(nextDueIso).getTime();
+      if (Number.isNaN(dueTime)) return 'upcoming';
+      const diffMs = dueTime - Date.now();
+      if (diffMs < 0) return 'overdue';
+      if (diffMs <= 48 * 60 * 60 * 1000) return 'soon';
+      return 'upcoming';
+    }
+
     const TRANSLATIONS = {
       en: {
         appName: 'Fixa',
@@ -795,6 +818,11 @@
         cardAssets: 'Assets',
         cardWo: 'Work Orders',
         cardPm: 'Preventive Maintenance',
+        pmAlertsSummary: '{overdue} overdue • {soon} due ≤ 48h',
+        dueAll: 'All Due Dates',
+        dueOverdue: 'Overdue',
+        dueSoon: 'Due Within 48h',
+        dueUpcoming: 'Scheduled',
         formWoTitle: 'New Work Order',
         btnWoSubmit: 'Add Work Order',
         phWoTitle: 'e.g. Replace circuit breaker',
@@ -906,6 +934,11 @@
         cardAssets: 'נכסים ומערכות',
         cardWo: 'קריאות שירות',
         cardPm: 'תחזוקה מונעת',
+        pmAlertsSummary: '{overdue} באיחור • {soon} עד 48 שעות',
+        dueAll: 'כל מועדי היעד',
+        dueOverdue: 'באיחור',
+        dueSoon: 'עד 48 שעות',
+        dueUpcoming: 'מתוכנן',
         formWoTitle: 'קריאת שירות חדשה',
         btnWoSubmit: 'הוסף קריאת שירות',
         phWoTitle: 'למשל: החלפת מפסק ראשי',
@@ -1017,6 +1050,11 @@
         cardAssets: 'الأصول والمعدات',
         cardWo: 'أوامر العمل',
         cardPm: 'الصيانة الوقائية',
+        pmAlertsSummary: '{overdue} متأخرة • {soon} خلال 48 ساعة',
+        dueAll: 'كل مواعيد الاستحقاق',
+        dueOverdue: 'متأخرة',
+        dueSoon: 'خلال 48 ساعة',
+        dueUpcoming: 'مجدولة',
         formWoTitle: 'إضافة أمر عمل جديد',
         btnWoSubmit: 'إضافة أمر العمل',
         phWoTitle: 'مثال: استبدال قاطع كهربائي',
@@ -1128,6 +1166,11 @@
         cardAssets: 'Активы',
         cardWo: 'Заявки на работы',
         cardPm: 'Плановое ТО',
+        pmAlertsSummary: '{overdue} просрочено • {soon} в ближайшие 48ч',
+        dueAll: 'Все сроки',
+        dueOverdue: 'Просрочено',
+        dueSoon: 'До 48 часов',
+        dueUpcoming: 'Запланировано',
         formWoTitle: 'Новая заявка на работы',
         btnWoSubmit: 'Добавить заявку',
         phWoTitle: 'Например: Замена автомата защиты',
@@ -1239,6 +1282,11 @@
         cardAssets: 'Activos',
         cardWo: 'Órdenes de trabajo',
         cardPm: 'Mantenimiento preventivo',
+        pmAlertsSummary: '{overdue} vencidos • {soon} en ≤ 48h',
+        dueAll: 'Todas las fechas',
+        dueOverdue: 'Vencidos',
+        dueSoon: 'En 48 horas',
+        dueUpcoming: 'Programados',
         formWoTitle: 'Nueva orden de trabajo',
         btnWoSubmit: 'Agregar orden',
         phWoTitle: 'Ej.: Reemplazar interruptor',
@@ -1350,6 +1398,11 @@
         cardAssets: 'Équipements',
         cardWo: 'Ordres de travail',
         cardPm: 'Maintenance préventive',
+        pmAlertsSummary: '{overdue} en retard • {soon} sous 48h',
+        dueAll: 'Toutes les échéances',
+        dueOverdue: 'En retard',
+        dueSoon: 'Sous 48h',
+        dueUpcoming: 'Planifiées',
         formWoTitle: 'Nouvel ordre de travail',
         btnWoSubmit: 'Ajouter un ordre',
         phWoTitle: 'Ex. : Remplacer le disjoncteur',
@@ -1461,6 +1514,11 @@
         cardAssets: 'Asset',
         cardWo: 'Ordini di lavoro',
         cardPm: 'Manutenzione preventiva',
+        pmAlertsSummary: '{overdue} in ritardo • {soon} entro 48h',
+        dueAll: 'Tutte le scadenze',
+        dueOverdue: 'In ritardo',
+        dueSoon: 'Entro 48h',
+        dueUpcoming: 'Programmate',
         formWoTitle: 'Nuovo ordine di lavoro',
         btnWoSubmit: 'Aggiungi ordine',
         phWoTitle: 'Es.: Sostituzione interruttore',
@@ -1572,6 +1630,11 @@
         cardAssets: 'Anlagen',
         cardWo: 'Arbeitsaufträge',
         cardPm: 'Vorbeugende Wartung',
+        pmAlertsSummary: '{overdue} überfällig • {soon} in ≤ 48h',
+        dueAll: 'Alle Fälligkeiten',
+        dueOverdue: 'Überfällig',
+        dueSoon: 'In 48h',
+        dueUpcoming: 'Geplant',
         formWoTitle: 'Neuer Arbeitsauftrag',
         btnWoSubmit: 'Auftrag hinzufügen',
         phWoTitle: 'Z. B.: Schutzschalter tauschen',
@@ -1746,6 +1809,15 @@
 
     function formatCountText(template, shown, total) {
       return template.replace('{shown}', shown).replace('{total}', total);
+    }
+
+    function updatePmAlertsSummary() {
+      const t = TRANSLATIONS[currentLang];
+      const overdue = cachedPmList.filter(pm => getPmDueState(pm.next_due_at) === 'overdue').length;
+      const soon = cachedPmList.filter(pm => getPmDueState(pm.next_due_at) === 'soon').length;
+      document.getElementById('pmAlertSummary').textContent = t.pmAlertsSummary
+        .replace('{overdue}', overdue)
+        .replace('{soon}', soon);
     }
 
     function toDatetimeLocalValue(isoString) {
@@ -1997,6 +2069,12 @@
       document.getElementById('t-card-assets').textContent = t.cardAssets;
       document.getElementById('t-card-wo').textContent = t.cardWo;
       document.getElementById('t-card-pm').textContent = t.cardPm;
+      updatePmAlertsSummary();
+
+      document.getElementById('flt-pm-due-all').textContent = t.dueAll;
+      document.getElementById('flt-pm-due-overdue').textContent = t.dueOverdue;
+      document.getElementById('flt-pm-due-soon').textContent = t.dueSoon;
+      document.getElementById('flt-pm-due-ok').textContent = t.dueUpcoming;
 
       document.getElementById('t-form-wo-title').textContent = t.formWoTitle;
       document.getElementById('lbl-wo-code').textContent = t.thCode;
@@ -2354,11 +2432,15 @@
     function renderPmList() {
       const t = TRANSLATIONS[currentLang];
       const searchQuery = (document.getElementById('pmSearchInput').value || '').trim().toLowerCase();
+      const dueFilter = document.getElementById('pmFilterDue').value;
       const freqFilter = document.getElementById('pmFilterFreq').value;
       const canPmDone = canUpdateStatusOrPm();
       const isAdmin = canManageAdmin();
 
       const filtered = cachedPmList.filter(pm => {
+        const dueState = getPmDueState(pm.next_due_at);
+        if (dueFilter !== 'ALL' && dueState !== dueFilter) return false;
+
         const freqLocalized = getLocalizedField(pm, 'frequency', currentLang).trim();
         if (freqFilter !== 'ALL' && freqLocalized !== freqFilter) return false;
 
@@ -2400,7 +2482,20 @@
       pmListEl.innerHTML = filtered.map(pm => {
         const safeIdArg = pm.id ? `'${escapeJsAttr(pm.id)}'` : 'null';
         const safeCodeArg = `'${escapeJsAttr(pm.pm_code || '')}'`;
+        const dueState = getPmDueState(pm.next_due_at);
         const dueText = pm.next_due_at ? formatDisplayDate(pm.next_due_at, currentLang) : '';
+
+        const cardBorderClass = dueState === 'overdue'
+          ? 'bg-rose-50 border-2 border-rose-500'
+          : dueState === 'soon'
+            ? 'bg-amber-50 border-2 border-amber-500'
+            : 'bg-white border-2 border-indigo-400';
+
+        const dueBadge = dueState === 'overdue'
+          ? `<span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-rose-200 text-rose-950 border border-rose-500">${escapeHtml(t.dueOverdue)}</span>`
+          : dueState === 'soon'
+            ? `<span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-950 border border-amber-500">${escapeHtml(t.dueSoon)}</span>`
+            : `<span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-950 border border-indigo-300">${escapeHtml(t.dueUpcoming)}</span>`;
 
         const doneBtn = canPmDone
           ? `<button type="button" onclick="markPmDone(${safeIdArg}, ${safeCodeArg})" class="px-2 py-1 rounded-lg text-xs font-bold bg-emerald-200 hover:bg-emerald-300 text-emerald-950 border border-emerald-500 transition">${escapeHtml(t.btnMarkDone)}</button>`
@@ -2414,13 +2509,14 @@
           : '';
 
         return `
-          <li class="p-3 rounded-xl bg-white border-2 border-indigo-400 flex flex-wrap items-center justify-between gap-2 shadow-sm">
+          <li class="p-3 rounded-xl ${cardBorderClass} flex flex-wrap items-center justify-between gap-2 shadow-sm">
             <div>
               <div class="font-bold text-slate-900">${escapeHtml(getLocalizedField(pm, 'title', currentLang))} <span class="text-xs font-bold text-indigo-800">(${escapeHtml(pm.pm_code || '')})</span></div>
               <div class="text-xs text-slate-600">${escapeHtml(getLocalizedField(pm, 'site_name', currentLang))} • ${escapeHtml(getLocalizedField(pm, 'frequency', currentLang))} • ${escapeHtml(getLocalizedField(pm, 'assigned_technician', currentLang))}</div>
-              ${dueText ? `<div class="text-xs text-indigo-800 font-bold mt-0.5">${escapeHtml(t.lblNextDueShort)}: ${escapeHtml(dueText)}</div>` : ''}
+              ${dueText ? `<div class="text-xs text-indigo-900 font-bold mt-0.5">${escapeHtml(t.lblNextDueShort)}: ${escapeHtml(dueText)}</div>` : ''}
             </div>
             <div class="flex flex-wrap items-center gap-1.5">
+              ${dueBadge}
               ${doneBtn}
               ${adminButtons}
             </div>
@@ -2990,6 +3086,7 @@
         document.getElementById('count-assets').textContent = cachedAssets.length;
         document.getElementById('count-wo').textContent = cachedWorkOrders.length;
         document.getElementById('count-pm').textContent = cachedPmList.length;
+        updatePmAlertsSummary();
 
         populatePmFrequencyOptions();
         renderWorkOrders();
