@@ -84,7 +84,7 @@
           <option value="it">Italiano (IT)</option>
           <option value="de">Deutsch (DE)</option>
         </select>
-        <button id="refreshBtn" onclick="loadAllData()" class="px-4 py-1.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-sm font-semibold shadow transition">
+        <button id="refreshBtn" type="button" onclick="loadAllData()" class="px-4 py-1.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-sm font-semibold shadow transition">
           <span id="t-refresh">Refresh</span>
         </button>
         <button id="printReportBtn" type="button" onclick="window.print()" class="px-4 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-sm font-semibold shadow transition">
@@ -150,9 +150,7 @@
             </div>
           </div>
           <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-            <p id="t-signup-note" class="text-xs font-medium text-slate-600">
-              New accounts automatically receive the Viewer (viewer) role without admin privileges.
-            </p>
+            <p id="t-signup-note" class="text-xs text-slate-600 font-medium">New accounts automatically receive the Viewer (viewer) role without admin privileges.</p>
             <button id="btn-signup-submit" type="submit" class="px-5 py-2 rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-sm font-semibold shadow transition">
               Create Account
             </button>
@@ -955,9 +953,9 @@
         refresh: 'Refresh',
         printReport: 'Print Report',
         btnExportCsv: 'Export CSV',
+        loginTitle: 'Sign In',
         tabSignIn: 'Sign In',
         tabSignUp: 'Sign Up',
-        loginTitle: 'Sign In',
         signupTitle: 'Create New Client Account',
         lblEmail: 'Email',
         lblPassword: 'Password',
@@ -1095,9 +1093,9 @@
         refresh: 'רענן',
         printReport: 'הדפס דו"ח',
         btnExportCsv: 'ייצוא CSV',
-        tabSignIn: 'התחברות',
-        tabSignUp: 'הרשמה',
         loginTitle: 'התחברות למערכת',
+        tabSignIn: 'התחברות',
+        tabSignUp: 'הרשמה / חשבון חדש',
         signupTitle: 'יצירת חשבון לקוח חדש',
         lblEmail: 'אימייל',
         lblPassword: 'סיסמה',
@@ -1235,9 +1233,9 @@
         refresh: 'تحديث',
         printReport: 'طباعة التقرير',
         btnExportCsv: 'تصدير CSV',
+        loginTitle: 'تسجيل الدخول',
         tabSignIn: 'تسجيل الدخول',
         tabSignUp: 'إنشاء حساب جديد',
-        loginTitle: 'تسجيل الدخول',
         signupTitle: 'إنشاء حساب عميل جديد',
         lblEmail: 'البريد الإلكتروني',
         lblPassword: 'كلمة المرور',
@@ -1375,9 +1373,9 @@
         refresh: 'Обновить',
         printReport: 'Печать отчёта',
         btnExportCsv: 'Экспорт CSV',
+        loginTitle: 'Вход в систему',
         tabSignIn: 'Вход',
         tabSignUp: 'Регистрация',
-        loginTitle: 'Вход в систему',
         signupTitle: 'Создание нового аккаунта клиента',
         lblEmail: 'Эл. почта',
         lblPassword: 'Пароль',
@@ -1515,9 +1513,9 @@
         refresh: 'Actualizar',
         printReport: 'Imprimir informe',
         btnExportCsv: 'Exportar CSV',
+        loginTitle: 'Iniciar sesión',
         tabSignIn: 'Iniciar sesión',
         tabSignUp: 'Registrarse',
-        loginTitle: 'Iniciar sesión',
         signupTitle: 'Crear nueva cuenta de cliente',
         lblEmail: 'Correo electrónico',
         lblPassword: 'Contraseña',
@@ -1655,9 +1653,9 @@
         refresh: 'Actualiser',
         printReport: 'Imprimer le rapport',
         btnExportCsv: 'Exporter CSV',
+        loginTitle: 'Connexion',
         tabSignIn: 'Connexion',
         tabSignUp: 'Inscription',
-        loginTitle: 'Connexion',
         signupTitle: 'Créer un nouveau compte client',
         lblEmail: 'E-mail',
         lblPassword: 'Mot de passe',
@@ -1795,9 +1793,9 @@
         refresh: 'Aggiorna',
         printReport: 'Stampa report',
         btnExportCsv: 'Esporta CSV',
+        loginTitle: 'Accesso',
         tabSignIn: 'Accedi',
         tabSignUp: 'Registrati',
-        loginTitle: 'Accesso',
         signupTitle: 'Crea un nuovo account cliente',
         lblEmail: 'Email',
         lblPassword: 'Password',
@@ -1935,9 +1933,9 @@
         refresh: 'Aktualisieren',
         printReport: 'Bericht drucken',
         btnExportCsv: 'CSV exportieren',
+        loginTitle: 'Anmelden',
         tabSignIn: 'Anmelden',
         tabSignUp: 'Registrieren',
-        loginTitle: 'Anmelden',
         signupTitle: 'Neues Kundenkonto erstellen',
         lblEmail: 'E-Mail',
         lblPassword: 'Passwort',
@@ -2076,4 +2074,1640 @@
       'בטיפול': { he: 'בטיפול', ar: 'قيد المعالجة', en: 'In Progress', ru: 'В работе', es: 'En curso', fr: 'En cours', it: 'In corso', de: 'In Bearbeitung' },
       'in progress': { he: 'בטיפול', ar: 'قيد المعالجة', en: 'In Progress', ru: 'В работе', es: 'En curso', fr: 'En cours', it: 'In corso', de: 'In Bearbeitung' },
       'דורש בדיקה': { he: 'דורש בדיקה', ar: 'يتطلب فحصًا', en: 'Needs Inspection', ru: 'Требует проверки', es: 'Requiere inspección', fr: 'Inspection requise', it: 'Richiede ispezione', de: 'Prüfung erforderlich' },
-      'needs inspection': {
+      'needs inspection': { he: 'דורש בדיקה', ar: 'يتطلب فحصًا', en: 'Needs Inspection', ru: 'Требует проверки', es: 'Requiere inspección', fr: 'Inspection requise', it: 'Richiede ispezione', de: 'Prüfung erforderlich' }
+    };
+
+    const PRIORITY_MAP = {
+      'גבוה': { he: 'גבוה', ar: 'عالية', en: 'High', ru: 'Высокий', es: 'Alta', fr: 'Élevée', it: 'Alta', de: 'Hoch' },
+      'high': { he: 'גבוה', ar: 'عالية', en: 'High', ru: 'Высокий', es: 'Alta', fr: 'Élevée', it: 'Alta', de: 'Hoch' },
+      'בינוני': { he: 'בינוני', ar: 'متوسطة', en: 'Medium', ru: 'Средний', es: 'Media', fr: 'Moyenne', it: 'Media', de: 'Mittel' },
+      'medium': { he: 'בינוני', ar: 'متوسطة', en: 'Medium', ru: 'Средний', es: 'Media', fr: 'Moyenne', it: 'Media', de: 'Mittel' },
+      'נמוך': { he: 'נמוך', ar: 'منخفضة', en: 'Low', ru: 'Низкий', es: 'Baja', fr: 'Faible', it: 'Bassa', de: 'Niedrig' },
+      'low': { he: 'נמוך', ar: 'منخفضة', en: 'Low', ru: 'Низкий', es: 'Baja', fr: 'Faible', it: 'Bassa', de: 'Niedrig' }
+    };
+
+    let currentLang = 'en';
+    let authMode = 'signin';
+    let currentUser = null;
+    let currentRole = 'viewer';
+    let cachedWorkOrders = [];
+    let cachedAssets = [];
+    let cachedPmList = [];
+    let activeDetailAssetCode = null;
+
+    function switchAuthTab(mode) {
+      authMode = mode === 'signup' ? 'signup' : 'signin';
+      const t = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
+      const isSignUp = authMode === 'signup';
+
+      document.getElementById('loginForm').classList.toggle('hidden', isSignUp);
+      document.getElementById('signupForm').classList.toggle('hidden', !isSignUp);
+      document.getElementById('t-login-title').textContent = isSignUp ? t.signupTitle : t.loginTitle;
+
+      const tabIn = document.getElementById('tab-signin');
+      const tabUp = document.getElementById('tab-signup');
+      tabIn.className = !isSignUp
+        ? 'px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-emerald-800 text-white shadow transition'
+        : 'px-3.5 py-1.5 rounded-lg text-xs font-extrabold text-slate-700 hover:text-slate-950 transition';
+      tabUp.className = isSignUp
+        ? 'px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-sky-700 text-white shadow transition'
+        : 'px-3.5 py-1.5 rounded-lg text-xs font-extrabold text-slate-700 hover:text-slate-950 transition';
+    }
+
+    function canManageAdmin() {
+      return currentRole === 'admin';
+    }
+
+    function canUpdateStatusOrPm() {
+      return currentRole === 'admin' || currentRole === 'technician';
+    }
+
+    function translateDbValue(value, map, lang) {
+      if (!value) return '';
+      const raw = String(value).trim();
+      const entry = map[raw] || map[raw.toLowerCase()];
+      if (!entry) return raw;
+      return entry[lang] || entry.en || raw;
+    }
+
+    function normalizeStatusKey(status) {
+      const raw = String(status || '').trim().toLowerCase();
+      if (raw === 'תקין' || raw === 'operational') return 'תקין';
+      if (raw === 'דורש בדיקה' || raw === 'needs inspection') return 'דורש בדיקה';
+      return 'בטיפול';
+    }
+
+    function normalizePriorityKey(priority) {
+      const raw = String(priority || '').trim().toLowerCase();
+      if (raw === 'גבוה' || raw === 'high') return 'גבוה';
+      if (raw === 'נמוך' || raw === 'low') return 'נמוך';
+      return 'בינוני';
+    }
+
+    function getStatusPillClass(statusKey) {
+      if (statusKey === 'תקין') return 'bg-emerald-200 text-emerald-950 border-emerald-500';
+      if (statusKey === 'דורש בדיקה') return 'bg-amber-200 text-amber-950 border-amber-500';
+      return 'bg-sky-200 text-sky-950 border-sky-500';
+    }
+
+    function getPriorityBadgeClass(priorityKey) {
+      if (priorityKey === 'גבוה') return 'bg-rose-200 text-rose-950 border-rose-500';
+      if (priorityKey === 'נמוך') return 'bg-slate-200 text-slate-900 border-slate-500';
+      return 'bg-amber-200 text-amber-950 border-amber-500';
+    }
+
+    function getLocalizedField(record, field, lang) {
+      if (!record) return '';
+      const localizedKey = `${field}_${lang}`;
+      const localizedVal = record[localizedKey];
+      if (typeof localizedVal === 'string' && localizedVal.trim() !== '') {
+        return localizedVal;
+      }
+      return record[field] || '';
+    }
+
+    function getAssetDisplayLabel(assetCode) {
+      if (!assetCode) return '';
+      const asset = cachedAssets.find(item => String(item.asset_code) === String(assetCode));
+      if (!asset) return assetCode;
+      const localizedName = getLocalizedField(asset, 'name', currentLang);
+      return `${assetCode} — ${localizedName}`;
+    }
+
+    function getFilteredWorkOrders() {
+      const searchQuery = (document.getElementById('woSearchInput').value || '').trim().toLowerCase();
+      const priorityFilter = document.getElementById('woFilterPriority').value;
+      const statusFilter = document.getElementById('woFilterStatus').value;
+
+      return cachedWorkOrders.filter(wo => {
+        const woPriorityKey = normalizePriorityKey(wo.priority);
+        const woStatusKey = normalizeStatusKey(wo.status);
+
+        if (priorityFilter !== 'ALL' && woPriorityKey !== priorityFilter) return false;
+        if (statusFilter !== 'ALL' && woStatusKey !== statusFilter) return false;
+
+        if (searchQuery) {
+          const code = String(wo.wo_number || '').toLowerCase();
+          const titleLocalized = getLocalizedField(wo, 'title', currentLang).toLowerCase();
+          const titleRaw = String(wo.title || '').toLowerCase();
+          const siteLocalized = getLocalizedField(wo, 'site_name', currentLang).toLowerCase();
+          const siteRaw = String(wo.site_name || '').toLowerCase();
+          const assetLabel = getAssetDisplayLabel(wo.asset_code).toLowerCase();
+
+          const matches =
+            code.includes(searchQuery) ||
+            titleLocalized.includes(searchQuery) ||
+            titleRaw.includes(searchQuery) ||
+            siteLocalized.includes(searchQuery) ||
+            siteRaw.includes(searchQuery) ||
+            assetLabel.includes(searchQuery);
+
+          if (!matches) return false;
+        }
+        return true;
+      });
+    }
+
+    function getFilteredAssets() {
+      const searchQuery = (document.getElementById('assetSearchInput').value || '').trim().toLowerCase();
+      const statusFilter = document.getElementById('assetFilterStatus').value;
+
+      return cachedAssets.filter(a => {
+        const assetStatusKey = normalizeStatusKey(a.status);
+        if (statusFilter !== 'ALL' && assetStatusKey !== statusFilter) return false;
+
+        if (searchQuery) {
+          const code = String(a.asset_code || '').toLowerCase();
+          const nameLocalized = getLocalizedField(a, 'name', currentLang).toLowerCase();
+          const nameRaw = String(a.name || '').toLowerCase();
+          const siteLocalized = getLocalizedField(a, 'site_name', currentLang).toLowerCase();
+          const siteRaw = String(a.site_name || '').toLowerCase();
+          const catLocalized = getLocalizedField(a, 'category', currentLang).toLowerCase();
+          const catRaw = String(a.category || '').toLowerCase();
+
+          const matches =
+            code.includes(searchQuery) ||
+            nameLocalized.includes(searchQuery) ||
+            nameRaw.includes(searchQuery) ||
+            siteLocalized.includes(searchQuery) ||
+            siteRaw.includes(searchQuery) ||
+            catLocalized.includes(searchQuery) ||
+            catRaw.includes(searchQuery);
+
+          if (!matches) return false;
+        }
+        return true;
+      });
+    }
+
+    function getFilteredPmList() {
+      const searchQuery = (document.getElementById('pmSearchInput').value || '').trim().toLowerCase();
+      const dueFilter = document.getElementById('pmFilterDue').value;
+      const freqFilter = document.getElementById('pmFilterFreq').value;
+
+      return cachedPmList.filter(pm => {
+        const dueState = getPmDueState(pm.next_due_at);
+        if (dueFilter !== 'ALL' && dueState !== dueFilter) return false;
+
+        const freqLocalized = getLocalizedField(pm, 'frequency', currentLang).trim();
+        if (freqFilter !== 'ALL' && freqLocalized !== freqFilter) return false;
+
+        if (searchQuery) {
+          const code = String(pm.pm_code || '').toLowerCase();
+          const titleLocalized = getLocalizedField(pm, 'title', currentLang).toLowerCase();
+          const titleRaw = String(pm.title || '').toLowerCase();
+          const siteLocalized = getLocalizedField(pm, 'site_name', currentLang).toLowerCase();
+          const siteRaw = String(pm.site_name || '').toLowerCase();
+          const techLocalized = getLocalizedField(pm, 'assigned_technician', currentLang).toLowerCase();
+          const techRaw = String(pm.assigned_technician || '').toLowerCase();
+          const assetLabel = getAssetDisplayLabel(pm.asset_code).toLowerCase();
+
+          const matches =
+            code.includes(searchQuery) ||
+            titleLocalized.includes(searchQuery) ||
+            titleRaw.includes(searchQuery) ||
+            siteLocalized.includes(searchQuery) ||
+            siteRaw.includes(searchQuery) ||
+            techLocalized.includes(searchQuery) ||
+            techRaw.includes(searchQuery) ||
+            assetLabel.includes(searchQuery);
+
+          if (!matches) return false;
+        }
+        return true;
+      });
+    }
+
+    function exportWorkOrdersCsv() {
+      const t = TRANSLATIONS[currentLang];
+      const list = getFilteredWorkOrders();
+      const rows = [
+        [t.thCode, t.thTitle, t.thAsset, t.thSite, t.thPriority, t.thStatus],
+        ...list.map(wo => [
+          wo.wo_number || '',
+          getLocalizedField(wo, 'title', currentLang),
+          wo.asset_code || '',
+          getLocalizedField(wo, 'site_name', currentLang),
+          translateDbValue(wo.priority, PRIORITY_MAP, currentLang),
+          translateDbValue(wo.status, STATUS_MAP, currentLang)
+        ])
+      ];
+      downloadCsv(`fixa-work-orders-${currentLang}.csv`, rows);
+    }
+
+    function exportAssetsCsv() {
+      const t = TRANSLATIONS[currentLang];
+      const list = getFilteredAssets();
+      const rows = [
+        [t.thCode, t.lblAssetName, t.thSite, t.lblAssetCategory, t.thStatus],
+        ...list.map(a => [
+          a.asset_code || '',
+          getLocalizedField(a, 'name', currentLang),
+          getLocalizedField(a, 'site_name', currentLang),
+          getLocalizedField(a, 'category', currentLang),
+          translateDbValue(a.status, STATUS_MAP, currentLang)
+        ])
+      ];
+      downloadCsv(`fixa-assets-${currentLang}.csv`, rows);
+    }
+
+    function exportPmCsv() {
+      const t = TRANSLATIONS[currentLang];
+      const list = getFilteredPmList();
+      const rows = [
+        [t.thCode, t.thTitle, t.thAsset, t.thSite, t.lblPmFrequency, t.lblPmTech, t.lblPmNextDue],
+        ...list.map(pm => [
+          pm.pm_code || '',
+          getLocalizedField(pm, 'title', currentLang),
+          pm.asset_code || '',
+          getLocalizedField(pm, 'site_name', currentLang),
+          getLocalizedField(pm, 'frequency', currentLang),
+          getLocalizedField(pm, 'assigned_technician', currentLang),
+          pm.next_due_at ? formatDisplayDate(pm.next_due_at, currentLang) : ''
+        ])
+      ];
+      downloadCsv(`fixa-preventive-maintenance-${currentLang}.csv`, rows);
+    }
+
+    function populateAssetSelects() {
+      const t = TRANSLATIONS[currentLang];
+      const selectIds = ['woAssetSelect', 'pmAssetSelect', 'editWoAssetSelect', 'editPmAssetSelect'];
+      const optionsHtml = `<option value="">${escapeHtml(t.optNoAsset)}</option>` +
+        cachedAssets.map(a => {
+          const code = a.asset_code || '';
+          const name = getLocalizedField(a, 'name', currentLang);
+          return `<option value="${escapeHtml(code)}">${escapeHtml(code)} — ${escapeHtml(name)}</option>`;
+        }).join('');
+
+      selectIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const prev = el.value;
+        el.innerHTML = optionsHtml;
+        if (prev && Array.from(el.options).some(opt => opt.value === prev)) {
+          el.value = prev;
+        }
+      });
+    }
+
+    function onAssetSelectChange(selectId, siteInputId) {
+      const code = document.getElementById(selectId).value;
+      if (!code) return;
+      const asset = cachedAssets.find(a => String(a.asset_code) === String(code));
+      if (!asset) return;
+      const siteEl = document.getElementById(siteInputId);
+      if (siteEl && !siteEl.value.trim()) {
+        siteEl.value = getLocalizedField(asset, 'site_name', currentLang) || asset.site_name || '';
+      }
+    }
+
+    function openAssetDetails(assetCode) {
+      const t = TRANSLATIONS[currentLang];
+      const asset = cachedAssets.find(a => String(a.asset_code) === String(assetCode));
+      if (!asset) return;
+
+      activeDetailAssetCode = assetCode;
+      document.getElementById('assetDetailTitle').textContent = `${getLocalizedField(asset, 'name', currentLang)} (${asset.asset_code})`;
+      document.getElementById('assetDetailMeta').textContent = `${getLocalizedField(asset, 'site_name', currentLang)} • ${getLocalizedField(asset, 'category', currentLang)} • ${translateDbValue(asset.status, STATUS_MAP, currentLang)}`;
+
+      const linkedWos = cachedWorkOrders.filter(wo => String(wo.asset_code || '') === String(assetCode));
+      const linkedPms = cachedPmList.filter(pm => String(pm.asset_code || '') === String(assetCode));
+
+      const woListEl = document.getElementById('assetLinkedWoList');
+      woListEl.innerHTML = linkedWos.length === 0
+        ? `<li class="text-slate-500">${escapeHtml(t.noLinkedWo)}</li>`
+        : linkedWos.map(wo => `
+            <li class="p-2.5 rounded-lg bg-white border border-sky-300 flex items-center justify-between gap-2">
+              <div>
+                <span class="font-bold text-slate-900">${escapeHtml(wo.wo_number)}</span> — <span>${escapeHtml(getLocalizedField(wo, 'title', currentLang))}</span>
+              </div>
+              <span class="px-2 py-0.5 rounded-full font-bold border ${getStatusPillClass(normalizeStatusKey(wo.status))}">${escapeHtml(translateDbValue(wo.status, STATUS_MAP, currentLang))}</span>
+            </li>
+          `).join('');
+
+      const pmListEl = document.getElementById('assetLinkedPmList');
+      pmListEl.innerHTML = linkedPms.length === 0
+        ? `<li class="text-slate-500">${escapeHtml(t.noLinkedPm)}</li>`
+        : linkedPms.map(pm => `
+            <li class="p-2.5 rounded-lg bg-white border border-indigo-300 flex items-center justify-between gap-2">
+              <div>
+                <span class="font-bold text-slate-900">${escapeHtml(pm.pm_code)}</span> — <span>${escapeHtml(getLocalizedField(pm, 'title', currentLang))}</span>
+                <div class="text-slate-600">${escapeHtml(getLocalizedField(pm, 'frequency', currentLang))} • ${escapeHtml(getLocalizedField(pm, 'assigned_technician', currentLang))}</div>
+              </div>
+              ${pm.next_due_at ? `<span class="font-bold text-indigo-900">${escapeHtml(formatDisplayDate(pm.next_due_at, currentLang))}</span>` : ''}
+            </li>
+          `).join('');
+
+      const section = document.getElementById('assetDetailSection');
+      section.classList.remove('hidden');
+      section.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function closeAssetDetails() {
+      activeDetailAssetCode = null;
+      document.getElementById('assetDetailSection').classList.add('hidden');
+    }
+
+    function formatCountText(template, shown, total) {
+      return template.replace('{shown}', shown).replace('{total}', total);
+    }
+
+    function updatePmAlertsSummary() {
+      const t = TRANSLATIONS[currentLang];
+      const overdue = cachedPmList.filter(pm => getPmDueState(pm.next_due_at) === 'overdue').length;
+      const soon = cachedPmList.filter(pm => getPmDueState(pm.next_due_at) === 'soon').length;
+      document.getElementById('pmAlertSummary').textContent = t.pmAlertsSummary
+        .replace('{overdue}', overdue)
+        .replace('{soon}', soon);
+    }
+
+    function toDatetimeLocalValue(isoString) {
+      if (!isoString) return '';
+      const date = new Date(isoString);
+      if (Number.isNaN(date.getTime())) return '';
+      const offsetMs = date.getTimezoneOffset() * 60000;
+      return new Date(date.getTime() - offsetMs).toISOString().slice(0, 16);
+    }
+
+    function formatDisplayDate(isoString, lang) {
+      if (!isoString) return '';
+      const date = new Date(isoString);
+      if (Number.isNaN(date.getTime())) return String(isoString);
+      try {
+        return date.toLocaleString(lang || 'en', {
+          year: 'numeric',
+          month: 'short',
+          day: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit'
+        });
+      } catch (_) {
+        return date.toISOString().slice(0, 16).replace('T', ' ');
+      }
+    }
+
+    function computeNextDueIso(frequencyText) {
+      const freq = String(frequencyText || '').trim().toLowerCase();
+      let daysToAdd = 7;
+
+      if (freq.includes('daily') || freq.includes('יומי') || freq.includes('يومي') || freq.includes('ежедневно') || freq.includes('diario') || freq.includes('quotidien') || freq.includes('giornaliero') || freq.includes('täglich')) {
+        daysToAdd = 1;
+      } else if (freq.includes('weekly') || freq.includes('שבועי') || freq.includes('أسبوعي') || freq.includes('еженедельно') || freq.includes('semanal') || freq.includes('hebdomadaire') || freq.includes('settimanale') || freq.includes('wöchentlich')) {
+        daysToAdd = 7;
+      } else if (freq.includes('monthly') || freq.includes('חודשי') || freq.includes('شهري') || freq.includes('ежемесячно') || freq.includes('mensual') || freq.includes('mensuel') || freq.includes('mensile') || freq.includes('monatlich')) {
+        daysToAdd = 30;
+      } else if (freq.includes('quarterly') || freq.includes('רבעוני') || freq.includes('ربع سنوي') || freq.includes('ежеквартально') || freq.includes('trimestral') || freq.includes('trimestriel') || freq.includes('vierteljährlich')) {
+        daysToAdd = 90;
+      } else if (freq.includes('semi') || freq.includes('half') || freq.includes('חצי') || freq.includes('نصف سنوي') || freq.includes('полугодие') || freq.includes('semestral') || freq.includes('semestriel') || freq.includes('halbjährlich')) {
+        daysToAdd = 180;
+      } else if (freq.includes('annual') || freq.includes('yearly') || freq.includes('שנתי') || freq.includes('سنوي') || freq.includes('ежегодно') || freq.includes('anual') || freq.includes('annuel') || freq.includes('annuale') || freq.includes('jährlich')) {
+        daysToAdd = 365;
+      }
+
+      return new Date(Date.now() + daysToAdd * 24 * 60 * 60 * 1000).toISOString();
+    }
+
+    function copyMainFieldsToTranslations() {
+      const title = sanitizeText(document.getElementById('woTitleInput').value, 200);
+      const site = sanitizeText(document.getElementById('woSiteInput').value, 150);
+      if (title) {
+        document.getElementById('woTitleEnInput').value = title;
+        document.getElementById('woTitleArInput').value = title;
+      }
+      if (site) {
+        document.getElementById('woSiteEnInput').value = site;
+        document.getElementById('woSiteArInput').value = site;
+      }
+    }
+
+    function copyAssetFieldsToTranslations() {
+      const name = sanitizeText(document.getElementById('assetNameInput').value, 200);
+      const site = sanitizeText(document.getElementById('assetSiteInput').value, 150);
+      if (name) {
+        document.getElementById('assetNameEnInput').value = name;
+        document.getElementById('assetNameArInput').value = name;
+      }
+      if (site) {
+        document.getElementById('assetSiteEnInput').value = site;
+        document.getElementById('assetSiteArInput').value = site;
+      }
+    }
+
+    function copyPmFieldsToTranslations() {
+      const title = sanitizeText(document.getElementById('pmTitleInput').value, 200);
+      const site = sanitizeText(document.getElementById('pmSiteInput').value, 150);
+      if (title) {
+        document.getElementById('pmTitleEnInput').value = title;
+        document.getElementById('pmTitleArInput').value = title;
+      }
+      if (site) {
+        document.getElementById('pmSiteEnInput').value = site;
+        document.getElementById('pmSiteArInput').value = site;
+      }
+    }
+
+    function copyEditWoFieldsToTranslations() {
+      const title = sanitizeText(document.getElementById('editWoTitleInput').value, 200);
+      const site = sanitizeText(document.getElementById('editWoSiteInput').value, 150);
+      if (title) {
+        document.getElementById('editWoTitleEnInput').value = title;
+        document.getElementById('editWoTitleArInput').value = title;
+      }
+      if (site) {
+        document.getElementById('editWoSiteEnInput').value = site;
+        document.getElementById('editWoSiteArInput').value = site;
+      }
+    }
+
+    function copyEditAssetFieldsToTranslations() {
+      const name = sanitizeText(document.getElementById('editAssetNameInput').value, 200);
+      const site = sanitizeText(document.getElementById('editAssetSiteInput').value, 150);
+      if (name) {
+        document.getElementById('editAssetNameEnInput').value = name;
+        document.getElementById('editAssetNameArInput').value = name;
+      }
+      if (site) {
+        document.getElementById('editAssetSiteEnInput').value = site;
+        document.getElementById('editAssetSiteArInput').value = site;
+      }
+    }
+
+    function copyEditPmFieldsToTranslations() {
+      const title = sanitizeText(document.getElementById('editPmTitleInput').value, 200);
+      const site = sanitizeText(document.getElementById('editPmSiteInput').value, 150);
+      if (title) {
+        document.getElementById('editPmTitleEnInput').value = title;
+        document.getElementById('editPmTitleArInput').value = title;
+      }
+      if (site) {
+        document.getElementById('editPmSiteEnInput').value = site;
+        document.getElementById('editPmSiteArInput').value = site;
+      }
+    }
+
+    function applyRoleVisibility() {
+      const isAdmin = canManageAdmin();
+      document.getElementById('adminCreateForms').classList.toggle('hidden', !isAdmin);
+      document.getElementById('adminEditForms').classList.toggle('hidden', !isAdmin);
+      if (!isAdmin) {
+        closeEditWorkOrder();
+        closeEditAsset();
+        closeEditPm();
+      }
+      document.getElementById('sessionRoleBadge').textContent = currentRole;
+    }
+
+    async function fetchUserRole(userId) {
+      if (!userId) return 'viewer';
+      try {
+        const { data, error } = await supabaseClient
+          .from('profiles')
+          .select('role')
+          .eq('id', userId)
+          .single();
+        if (error || !data || !data.role) return 'viewer';
+        const role = String(data.role).toLowerCase();
+        if (role === 'admin' || role === 'technician' || role === 'viewer') return role;
+        return 'viewer';
+      } catch (_) {
+        return 'viewer';
+      }
+    }
+
+    async function signInUser(event) {
+      event.preventDefault();
+      const t = TRANSLATIONS[currentLang];
+      const banner = document.getElementById('statusBanner');
+      const email = sanitizeText(document.getElementById('loginEmailInput').value, 150);
+      const password = document.getElementById('loginPasswordInput').value;
+
+      if (!email || !password) return;
+
+      const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
+      if (error) {
+        banner.className = 'mb-6 text-sm font-semibold rounded-xl px-4 py-3 bg-rose-200 text-rose-950 border-2 border-rose-500 shadow-sm no-print';
+        banner.textContent = t.signInError + error.message;
+      }
+    }
+
+    async function signUpUser(event) {
+      event.preventDefault();
+      const t = TRANSLATIONS[currentLang];
+      const banner = document.getElementById('statusBanner');
+      const email = sanitizeText(document.getElementById('signupEmailInput').value, 150);
+      const password = document.getElementById('signupPasswordInput').value;
+      const confirmPassword = document.getElementById('signupConfirmInput').value;
+
+      if (!email || !password) return;
+
+      if (password.length < 6) {
+        banner.className = 'mb-6 text-sm font-semibold rounded-xl px-4 py-3 bg-rose-200 text-rose-950 border-2 border-rose-500 shadow-sm no-print';
+        banner.textContent = t.passwordTooShort;
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        banner.className = 'mb-6 text-sm font-semibold rounded-xl px-4 py-3 bg-rose-200 text-rose-950 border-2 border-rose-500 shadow-sm no-print';
+        banner.textContent = t.passwordMismatch;
+        return;
+      }
+
+      const { data, error } = await supabaseClient.auth.signUp({ email, password });
+      if (error) {
+        banner.className = 'mb-6 text-sm font-semibold rounded-xl px-4 py-3 bg-rose-200 text-rose-950 border-2 border-rose-500 shadow-sm no-print';
+        banner.textContent = t.signUpError + error.message;
+        return;
+      }
+
+      document.getElementById('signupForm').reset();
+
+      if (data && data.session) {
+        banner.className = 'mb-6 text-sm font-semibold rounded-xl px-4 py-3 bg-emerald-200 text-emerald-950 border-2 border-emerald-500 shadow-sm no-print';
+        banner.textContent = t.signUpSuccessLoggedIn;
+      } else {
+        switchAuthTab('signin');
+        document.getElementById('loginEmailInput').value = email;
+        banner.className = 'mb-6 text-sm font-semibold rounded-xl px-4 py-3 bg-emerald-200 text-emerald-950 border-2 border-emerald-500 shadow-sm no-print';
+        banner.textContent = t.signUpSuccessConfirm;
+      }
+    }
+
+    async function signOutUser() {
+      await supabaseClient.auth.signOut();
+    }
+
+    async function syncSessionState(session) {
+      const t = TRANSLATIONS[currentLang];
+      const banner = document.getElementById('statusBanner');
+      const loginBox = document.getElementById('loginBox');
+      const sessionBox = document.getElementById('sessionBox');
+      const workspace = document.getElementById('workspaceContent');
+
+      if (!session || !session.user) {
+        currentUser = null;
+        currentRole = 'viewer';
+        loginBox.classList.remove('hidden');
+        sessionBox.classList.add('hidden');
+        workspace.classList.add('hidden');
+        banner.className = 'mb-6 text-sm font-semibold rounded-xl px-4 py-3 bg-amber-100 text-amber-950 border-2 border-amber-500 shadow-sm no-print';
+        banner.textContent = t.authRequired;
+        return;
+      }
+
+      currentUser = session.user;
+      currentRole = await fetchUserRole(currentUser.id);
+      document.getElementById('sessionEmailText').textContent = currentUser.email || '';
+      loginBox.classList.add('hidden');
+      sessionBox.classList.remove('hidden');
+      workspace.classList.remove('hidden');
+      applyRoleVisibility();
+      await loadAllData();
+    }
+
+    function populatePmFrequencyOptions() {
+      const t = TRANSLATIONS[currentLang];
+      const selectEl = document.getElementById('pmFilterFreq');
+      const previousValue = selectEl.value;
+
+      const freqs = Array.from(
+        new Set(
+          cachedPmList
+            .map(pm => getLocalizedField(pm, 'frequency', currentLang).trim())
+            .filter(Boolean)
+        )
+      ).sort((a, b) => a.localeCompare(b));
+
+      selectEl.innerHTML = `<option value="ALL">${escapeHtml(t.allFrequencies)}</option>` +
+        freqs.map(freq => `<option value="${escapeHtml(freq)}">${escapeHtml(freq)}</option>`).join('');
+
+      if (previousValue && Array.from(selectEl.options).some(opt => opt.value === previousValue)) {
+        selectEl.value = previousValue;
+      } else {
+        selectEl.value = 'ALL';
+      }
+    }
+
+    function applyLanguage(lang) {
+      currentLang = TRANSLATIONS[lang] ? lang : 'en';
+      const t = TRANSLATIONS[currentLang];
+      const isRtl = RTL_LANGS.includes(currentLang);
+
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = isRtl ? 'rtl' : 'ltr';
+      document.getElementById('langSelect').value = currentLang;
+
+      document.getElementById('t-app-name').textContent = t.appName;
+      document.getElementById('t-subtitle').textContent = t.subtitle;
+      document.getElementById('t-lang-label').textContent = t.langLabel;
+      document.getElementById('t-refresh').textContent = t.refresh;
+      document.getElementById('t-print-report').textContent = t.printReport;
+      document.getElementById('btn-export-wo').textContent = t.btnExportCsv;
+      document.getElementById('btn-export-assets').textContent = t.btnExportCsv;
+      document.getElementById('btn-export-pm').textContent = t.btnExportCsv;
+
+      document.getElementById('tab-signin').textContent = t.tabSignIn;
+      document.getElementById('tab-signup').textContent = t.tabSignUp;
+      document.getElementById('t-login-title').textContent = authMode === 'signup' ? t.signupTitle : t.loginTitle;
+      document.getElementById('lbl-login-email').textContent = t.lblEmail;
+      document.getElementById('lbl-login-pass').textContent = t.lblPassword;
+      document.getElementById('btn-login-submit').textContent = t.btnSignIn;
+      document.getElementById('lbl-signup-email').textContent = t.lblEmail;
+      document.getElementById('lbl-signup-pass').textContent = t.lblNewPassword;
+      document.getElementById('lbl-signup-confirm').textContent = t.lblConfirmPassword;
+      document.getElementById('btn-signup-submit').textContent = t.btnSignUp;
+      document.getElementById('t-signup-note').textContent = t.signupNote;
+      document.getElementById('btn-logout').textContent = t.btnSignOut;
+      document.getElementById('t-signed-in-as').textContent = t.signedInAs;
+      document.getElementById('t-role-label').textContent = t.roleLabel;
+
+      document.getElementById('t-card-assets').textContent = t.cardAssets;
+      document.getElementById('t-card-wo').textContent = t.cardWo;
+      document.getElementById('t-card-pm').textContent = t.cardPm;
+      updatePmAlertsSummary();
+
+      document.getElementById('t-asset-detail-heading').textContent = t.assetDetailHeading;
+      document.getElementById('btn-close-asset-detail').textContent = t.btnClose;
+      document.getElementById('t-asset-linked-wo').textContent = t.assetLinkedWo;
+      document.getElementById('t-asset-linked-pm').textContent = t.assetLinkedPm;
+
+      document.getElementById('lbl-wo-asset').textContent = t.lblLinkedAsset;
+      document.getElementById('lbl-pm-asset').textContent = t.lblLinkedAsset;
+      document.getElementById('edit-lbl-wo-asset').textContent = t.lblLinkedAsset;
+      document.getElementById('edit-pm-lbl-asset').textContent = t.lblLinkedAsset;
+      populateAssetSelects();
+
+      document.getElementById('flt-pm-due-all').textContent = t.dueAll;
+      document.getElementById('flt-pm-due-overdue').textContent = t.dueOverdue;
+      document.getElementById('flt-pm-due-soon').textContent = t.dueSoon;
+      document.getElementById('flt-pm-due-ok').textContent = t.dueUpcoming;
+
+      document.getElementById('t-form-wo-title').textContent = t.formWoTitle;
+      document.getElementById('lbl-wo-code').textContent = t.thCode;
+      document.getElementById('lbl-wo-title').textContent = t.thTitle;
+      document.getElementById('lbl-wo-site').textContent = t.thSite;
+      document.getElementById('lbl-wo-prio').textContent = t.thPriority;
+      document.getElementById('lbl-wo-status').textContent = t.thStatus;
+      document.getElementById('btn-wo-submit').textContent = t.btnWoSubmit;
+      document.getElementById('woTitleInput').placeholder = t.phWoTitle;
+      document.getElementById('woSiteInput').placeholder = t.phWoSite;
+
+      document.getElementById('t-optional-trans-hint').textContent = t.optionalTransHint;
+      document.getElementById('btn-copy-to-langs').textContent = t.btnCopyToLangs;
+      document.getElementById('lbl-wo-title-en').textContent = t.lblTitleEn;
+      document.getElementById('lbl-wo-site-en').textContent = t.lblSiteEn;
+      document.getElementById('lbl-wo-title-ar').textContent = t.lblTitleAr;
+      document.getElementById('lbl-wo-site-ar').textContent = t.lblSiteAr;
+
+      document.getElementById('t-form-asset-title').textContent = t.formAssetTitle;
+      document.getElementById('lbl-ast-code').textContent = t.thCode;
+      document.getElementById('lbl-ast-name').textContent = t.lblAssetName;
+      document.getElementById('lbl-ast-site').textContent = t.thSite;
+      document.getElementById('lbl-ast-cat').textContent = t.lblAssetCategory;
+      document.getElementById('lbl-ast-status').textContent = t.thStatus;
+      document.getElementById('btn-ast-submit').textContent = t.btnAssetSubmit;
+      document.getElementById('assetNameInput').placeholder = t.phAssetName;
+      document.getElementById('assetSiteInput').placeholder = t.phAssetSite;
+      document.getElementById('assetCategoryInput').placeholder = t.phAssetCategory;
+
+      document.getElementById('ast-opt-st-ok').textContent = translateDbValue('תקין', STATUS_MAP, currentLang);
+      document.getElementById('ast-opt-st-insp').textContent = translateDbValue('דורש בדיקה', STATUS_MAP, currentLang);
+      document.getElementById('ast-opt-st-prog').textContent = translateDbValue('בטיפול', STATUS_MAP, currentLang);
+
+      document.getElementById('t-ast-trans-hint').textContent = t.astTransHint;
+      document.getElementById('btn-ast-copy-to-langs').textContent = t.btnCopyToLangs;
+      document.getElementById('lbl-ast-name-en').textContent = t.lblNameEn;
+      document.getElementById('lbl-ast-site-en').textContent = t.lblSiteEn;
+      document.getElementById('lbl-ast-name-ar').textContent = t.lblNameAr;
+      document.getElementById('lbl-ast-site-ar').textContent = t.lblSiteAr;
+
+      document.getElementById('t-form-pm-title').textContent = t.formPmTitle;
+      document.getElementById('lbl-pm-code').textContent = t.thCode;
+      document.getElementById('lbl-pm-title').textContent = t.thTitle;
+      document.getElementById('lbl-pm-site').textContent = t.thSite;
+      document.getElementById('lbl-pm-freq').textContent = t.lblPmFrequency;
+      document.getElementById('lbl-pm-tech').textContent = t.lblPmTech;
+      document.getElementById('lbl-pm-due').textContent = t.lblPmNextDue;
+      document.getElementById('btn-pm-submit').textContent = t.btnPmSubmit;
+      document.getElementById('pmTitleInput').placeholder = t.phPmTitle;
+      document.getElementById('pmSiteInput').placeholder = t.phPmSite;
+      document.getElementById('pmFrequencyInput').placeholder = t.phPmFrequency;
+      document.getElementById('pmTechInput').placeholder = t.phPmTech;
+
+      document.getElementById('t-pm-trans-hint').textContent = t.pmTransHint;
+      document.getElementById('btn-pm-copy-to-langs').textContent = t.btnCopyToLangs;
+      document.getElementById('lbl-pm-title-en').textContent = t.lblTitleEn;
+      document.getElementById('lbl-pm-site-en').textContent = t.lblSiteEn;
+      document.getElementById('lbl-pm-title-ar').textContent = t.lblTitleAr;
+      document.getElementById('lbl-pm-site-ar').textContent = t.lblSiteAr;
+
+      document.getElementById('opt-prio-low').textContent = translateDbValue('נמוך', PRIORITY_MAP, currentLang);
+      document.getElementById('opt-prio-med').textContent = translateDbValue('בינוני', PRIORITY_MAP, currentLang);
+      document.getElementById('opt-prio-high').textContent = translateDbValue('גבוה', PRIORITY_MAP, currentLang);
+
+      document.getElementById('opt-st-prog').textContent = translateDbValue('בטיפול', STATUS_MAP, currentLang);
+      document.getElementById('opt-st-insp').textContent = translateDbValue('דורש בדיקה', STATUS_MAP, currentLang);
+      document.getElementById('opt-st-ok').textContent = translateDbValue('תקין', STATUS_MAP, currentLang);
+
+      document.getElementById('t-edit-wo-title').textContent = t.editWoTitle;
+      document.getElementById('edit-lbl-code').textContent = t.thCode;
+      document.getElementById('edit-lbl-title').textContent = t.thTitle;
+      document.getElementById('edit-lbl-site').textContent = t.thSite;
+      document.getElementById('edit-lbl-prio').textContent = t.thPriority;
+      document.getElementById('edit-lbl-status').textContent = t.thStatus;
+      document.getElementById('edit-wo-trans-hint').textContent = t.directTransHint;
+      document.getElementById('edit-wo-copy-btn').textContent = t.btnCopyToLangs;
+      document.getElementById('edit-wo-lbl-title-en').textContent = t.lblTitleEn;
+      document.getElementById('edit-wo-lbl-site-en').textContent = t.lblSiteEn;
+      document.getElementById('edit-wo-lbl-title-ar').textContent = t.lblTitleAr;
+      document.getElementById('edit-wo-lbl-site-ar').textContent = t.lblSiteAr;
+      document.getElementById('btn-wo-save').textContent = t.btnWoSave;
+      document.getElementById('btn-wo-cancel').textContent = t.btnWoCancel;
+
+      document.getElementById('edit-opt-prio-low').textContent = translateDbValue('נמוך', PRIORITY_MAP, currentLang);
+      document.getElementById('edit-opt-prio-med').textContent = translateDbValue('בינוני', PRIORITY_MAP, currentLang);
+      document.getElementById('edit-opt-prio-high').textContent = translateDbValue('גבוה', PRIORITY_MAP, currentLang);
+
+      document.getElementById('edit-opt-st-prog').textContent = translateDbValue('בטיפול', STATUS_MAP, currentLang);
+      document.getElementById('edit-opt-st-insp').textContent = translateDbValue('דורש בדיקה', STATUS_MAP, currentLang);
+      document.getElementById('edit-opt-st-ok').textContent = translateDbValue('תקין', STATUS_MAP, currentLang);
+
+      document.getElementById('t-edit-asset-title').textContent = t.editAssetTitle;
+      document.getElementById('edit-ast-lbl-code').textContent = t.thCode;
+      document.getElementById('edit-ast-lbl-name').textContent = t.lblAssetName;
+      document.getElementById('edit-ast-lbl-site').textContent = t.thSite;
+      document.getElementById('edit-ast-lbl-cat').textContent = t.lblAssetCategory;
+      document.getElementById('edit-ast-lbl-status').textContent = t.thStatus;
+      document.getElementById('edit-ast-trans-hint').textContent = t.directAssetTransHint;
+      document.getElementById('edit-ast-copy-btn').textContent = t.btnCopyToLangs;
+      document.getElementById('edit-ast-lbl-name-en').textContent = t.lblNameEn;
+      document.getElementById('edit-ast-lbl-site-en').textContent = t.lblSiteEn;
+      document.getElementById('edit-ast-lbl-name-ar').textContent = t.lblNameAr;
+      document.getElementById('edit-ast-lbl-site-ar').textContent = t.lblSiteAr;
+      document.getElementById('btn-ast-save').textContent = t.btnWoSave;
+      document.getElementById('btn-ast-cancel').textContent = t.btnWoCancel;
+
+      document.getElementById('edit-ast-opt-ok').textContent = translateDbValue('תקין', STATUS_MAP, currentLang);
+      document.getElementById('edit-ast-opt-insp').textContent = translateDbValue('דורש בדיקה', STATUS_MAP, currentLang);
+      document.getElementById('edit-ast-opt-prog').textContent = translateDbValue('בטיפול', STATUS_MAP, currentLang);
+
+      document.getElementById('t-edit-pm-title').textContent = t.editPmTitle;
+      document.getElementById('edit-pm-lbl-code').textContent = t.thCode;
+      document.getElementById('edit-pm-lbl-title').textContent = t.thTitle;
+      document.getElementById('edit-pm-lbl-site').textContent = t.thSite;
+      document.getElementById('edit-pm-lbl-freq').textContent = t.lblPmFrequency;
+      document.getElementById('edit-pm-lbl-tech').textContent = t.lblPmTech;
+      document.getElementById('edit-pm-lbl-due').textContent = t.lblPmNextDue;
+      document.getElementById('edit-pm-trans-hint').textContent = t.directPmTransHint;
+      document.getElementById('edit-pm-copy-btn').textContent = t.btnCopyToLangs;
+      document.getElementById('edit-pm-lbl-title-en').textContent = t.lblTitleEn;
+      document.getElementById('edit-pm-lbl-site-en').textContent = t.lblSiteEn;
+      document.getElementById('edit-pm-lbl-title-ar').textContent = t.lblTitleAr;
+      document.getElementById('edit-pm-lbl-site-ar').textContent = t.lblSiteAr;
+      document.getElementById('btn-pm-save').textContent = t.btnWoSave;
+      document.getElementById('btn-pm-cancel').textContent = t.btnWoCancel;
+
+      document.getElementById('woSearchInput').placeholder = t.phWoSearch;
+      document.getElementById('flt-wo-prio-all').textContent = t.allPriorities;
+      document.getElementById('flt-wo-prio-high').textContent = translateDbValue('גבוה', PRIORITY_MAP, currentLang);
+      document.getElementById('flt-wo-prio-med').textContent = translateDbValue('בינוני', PRIORITY_MAP, currentLang);
+      document.getElementById('flt-wo-prio-low').textContent = translateDbValue('נמוך', PRIORITY_MAP, currentLang);
+
+      document.getElementById('flt-wo-st-all').textContent = t.allStatuses;
+      document.getElementById('flt-wo-st-prog').textContent = translateDbValue('בטיפול', STATUS_MAP, currentLang);
+      document.getElementById('flt-wo-st-insp').textContent = translateDbValue('דורש בדיקה', STATUS_MAP, currentLang);
+      document.getElementById('flt-wo-st-ok').textContent = translateDbValue('תקין', STATUS_MAP, currentLang);
+      document.getElementById('btn-wo-reset-filters').textContent = t.resetFilters;
+
+      document.getElementById('assetSearchInput').placeholder = t.phAssetSearch;
+      document.getElementById('flt-ast-st-all').textContent = t.allStatuses;
+      document.getElementById('flt-ast-st-ok').textContent = translateDbValue('תקין', STATUS_MAP, currentLang);
+      document.getElementById('flt-ast-st-insp').textContent = translateDbValue('דורש בדיקה', STATUS_MAP, currentLang);
+      document.getElementById('flt-ast-st-prog').textContent = translateDbValue('בטיפול', STATUS_MAP, currentLang);
+
+      document.getElementById('pmSearchInput').placeholder = t.phPmSearch;
+      populatePmFrequencyOptions();
+
+      document.getElementById('t-sec-wo').textContent = t.secWo;
+      document.getElementById('t-sec-assets').textContent = t.secAssets;
+      document.getElementById('t-sec-pm').textContent = t.secPm;
+      document.getElementById('th-wo-num').textContent = t.thCode;
+      document.getElementById('th-wo-title').textContent = t.thTitle;
+      document.getElementById('th-wo-asset').textContent = t.thAsset;
+      document.getElementById('th-wo-site').textContent = t.thSite;
+      document.getElementById('th-wo-prio').textContent = t.thPriority;
+      document.getElementById('th-wo-status').textContent = t.thStatus;
+      document.getElementById('th-wo-actions').textContent = t.thActions;
+    }
+
+    document.getElementById('langSelect').addEventListener('change', (e) => {
+      applyLanguage(e.target.value);
+      if (currentUser) {
+        renderWorkOrders();
+        renderAssets();
+        renderPmList();
+        if (activeDetailAssetCode) openAssetDetails(activeDetailAssetCode);
+      }
+    });
+
+    function resetWorkOrderFilters() {
+      document.getElementById('woSearchInput').value = '';
+      document.getElementById('woFilterPriority').value = 'ALL';
+      document.getElementById('woFilterStatus').value = 'ALL';
+      renderWorkOrders();
+    }
+
+    function renderWorkOrders() {
+      const t = TRANSLATIONS[currentLang];
+      const filtered = getFilteredWorkOrders();
+      const canStatus = canUpdateStatusOrPm();
+      const isAdmin = canManageAdmin();
+
+      document.getElementById('woFilteredCount').textContent = formatCountText(
+        t.showingCount,
+        filtered.length,
+        cachedWorkOrders.length
+      );
+
+      const woBody = document.getElementById('woTableBody');
+      if (filtered.length === 0) {
+        woBody.innerHTML = `<tr><td colspan="7" class="py-4 px-3 text-center text-slate-500">${escapeHtml(t.noMatchingWo)}</td></tr>`;
+        return;
+      }
+
+      woBody.innerHTML = filtered.map(wo => {
+        const currentStatus = normalizeStatusKey(wo.status);
+        const currentPrio = normalizePriorityKey(wo.priority);
+        const statusPill = getStatusPillClass(currentStatus);
+        const prioBadge = getPriorityBadgeClass(currentPrio);
+        const safeIdArg = wo.id ? `'${escapeJsAttr(wo.id)}'` : 'null';
+        const safeNumArg = `'${escapeJsAttr(wo.wo_number || '')}'`;
+        const assetBadge = wo.asset_code
+          ? `<button type="button" onclick="openAssetDetails('${escapeJsAttr(wo.asset_code)}')" class="px-2 py-0.5 rounded-lg text-xs font-bold bg-emerald-100 hover:bg-emerald-200 text-emerald-950 border border-emerald-400 transition">${escapeHtml(getAssetDisplayLabel(wo.asset_code))}</button>`
+          : `<span class="text-xs text-slate-400">—</span>`;
+
+        const statusControl = canStatus
+          ? `
+            <select
+              onchange="updateWorkOrderStatus(${safeIdArg}, ${safeNumArg}, this.value)"
+              class="px-2.5 py-1 rounded-full text-xs font-bold border focus:outline-none focus:ring-2 focus:ring-sky-700 cursor-pointer ${statusPill}"
+            >
+              <option value="בטיפול" ${currentStatus === 'בטיפול' ? 'selected' : ''}>${escapeHtml(translateDbValue('בטיפול', STATUS_MAP, currentLang))}</option>
+              <option value="דורש בדיקה" ${currentStatus === 'דורש בדיקה' ? 'selected' : ''}>${escapeHtml(translateDbValue('דורש בדיקה', STATUS_MAP, currentLang))}</option>
+              <option value="תקין" ${currentStatus === 'תקין' ? 'selected' : ''}>${escapeHtml(translateDbValue('תקין', STATUS_MAP, currentLang))}</option>
+            </select>
+          `
+          : `<span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold border ${statusPill}">${escapeHtml(translateDbValue(wo.status, STATUS_MAP, currentLang))}</span>`;
+
+        const actionButtons = isAdmin
+          ? `
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="openEditWorkOrder(${safeNumArg})" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-200 hover:bg-amber-300 text-amber-950 border border-amber-500 transition">${escapeHtml(t.btnEdit)}</button>
+              <button type="button" onclick="deleteWorkOrder(${safeIdArg}, ${safeNumArg})" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-200 hover:bg-rose-300 text-rose-950 border border-rose-500 transition">${escapeHtml(t.btnDelete)}</button>
+            </div>
+          `
+          : `<span class="text-xs text-slate-400">—</span>`;
+
+        return `
+          <tr class="hover:bg-sky-50 transition-colors">
+            <td class="py-2.5 px-3 font-bold text-slate-900">${escapeHtml(wo.wo_number || '')}</td>
+            <td class="py-2.5 px-3 font-medium text-slate-900">${escapeHtml(getLocalizedField(wo, 'title', currentLang))}</td>
+            <td class="py-2.5 px-3">${assetBadge}</td>
+            <td class="py-2.5 px-3 text-slate-700">${escapeHtml(getLocalizedField(wo, 'site_name', currentLang))}</td>
+            <td class="py-2.5 px-3">
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold border ${prioBadge}">
+                ${escapeHtml(translateDbValue(wo.priority, PRIORITY_MAP, currentLang))}
+              </span>
+            </td>
+            <td class="py-2.5 px-3">${statusControl}</td>
+            <td class="py-2.5 px-3 no-print">${actionButtons}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderAssets() {
+      const t = TRANSLATIONS[currentLang];
+      const filtered = getFilteredAssets();
+      const canStatus = canUpdateStatusOrPm();
+      const isAdmin = canManageAdmin();
+
+      document.getElementById('assetsFilteredCount').textContent = formatCountText(
+        t.showingCount,
+        filtered.length,
+        cachedAssets.length
+      );
+
+      const assetsListEl = document.getElementById('assetsList');
+      if (filtered.length === 0) {
+        assetsListEl.innerHTML = `<li class="p-4 rounded-xl bg-white border-2 border-emerald-400 text-center text-slate-500">${escapeHtml(t.noMatchingAssets)}</li>`;
+        return;
+      }
+
+      assetsListEl.innerHTML = filtered.map(a => {
+        const currentStatus = normalizeStatusKey(a.status);
+        const safeIdArg = a.id ? `'${escapeJsAttr(a.id)}'` : 'null';
+        const safeCodeArg = `'${escapeJsAttr(a.asset_code || '')}'`;
+        const badgeClass = getStatusPillClass(currentStatus);
+
+        const statusControl = canStatus
+          ? `
+            <select
+              onchange="updateAssetStatus(${safeIdArg}, ${safeCodeArg}, this.value)"
+              class="text-xs font-bold px-2.5 py-1 rounded-full border cursor-pointer focus:outline-none focus:ring-2 focus:ring-emerald-700 ${badgeClass}"
+            >
+              <option value="תקין" ${currentStatus === 'תקין' ? 'selected' : ''}>${escapeHtml(translateDbValue('תקין', STATUS_MAP, currentLang))}</option>
+              <option value="דורש בדיקה" ${currentStatus === 'דורש בדיקה' ? 'selected' : ''}>${escapeHtml(translateDbValue('דורש בדיקה', STATUS_MAP, currentLang))}</option>
+              <option value="בטיפול" ${currentStatus === 'בטיפול' ? 'selected' : ''}>${escapeHtml(translateDbValue('בטיפול', STATUS_MAP, currentLang))}</option>
+            </select>
+          `
+          : `<span class="text-xs font-bold px-2.5 py-0.5 rounded-full border ${badgeClass}">${escapeHtml(translateDbValue(a.status, STATUS_MAP, currentLang))}</span>`;
+
+        const adminButtons = isAdmin
+          ? `
+            <button type="button" onclick="openEditAsset(${safeCodeArg})" class="px-2 py-1 rounded-lg text-xs font-bold bg-amber-200 hover:bg-amber-300 text-amber-950 border border-amber-500 transition">${escapeHtml(t.btnEdit)}</button>
+            <button type="button" onclick="deleteAsset(${safeIdArg}, ${safeCodeArg})" class="px-2 py-1 rounded-lg text-xs font-bold bg-rose-200 hover:bg-rose-300 text-rose-950 border border-rose-500 transition">${escapeHtml(t.btnDelete)}</button>
+          `
+          : '';
+
+        return `
+          <li class="p-3 rounded-xl bg-white border-2 border-emerald-400 flex flex-wrap items-center justify-between gap-2 shadow-sm">
+            <div>
+              <div class="font-bold text-slate-900">${escapeHtml(getLocalizedField(a, 'name', currentLang))} <span class="text-xs font-bold text-emerald-800">(${escapeHtml(a.asset_code || '')})</span></div>
+              <div class="text-xs text-slate-600">${escapeHtml(getLocalizedField(a, 'site_name', currentLang))} • ${escapeHtml(getLocalizedField(a, 'category', currentLang))}</div>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 no-print">
+              <button type="button" onclick="openAssetDetails(${safeCodeArg})" class="px-2 py-1 rounded-lg text-xs font-bold bg-emerald-200 hover:bg-emerald-300 text-emerald-950 border border-emerald-500 transition">${escapeHtml(t.btnAssetDetails)}</button>
+              ${statusControl}
+              ${adminButtons}
+            </div>
+          </li>
+        `;
+      }).join('');
+    }
+
+    function renderPmList() {
+      const t = TRANSLATIONS[currentLang];
+      const filtered = getFilteredPmList();
+      const canPmDone = canUpdateStatusOrPm();
+      const isAdmin = canManageAdmin();
+
+      document.getElementById('pmFilteredCount').textContent = formatCountText(
+        t.showingCount,
+        filtered.length,
+        cachedPmList.length
+      );
+
+      const pmListEl = document.getElementById('pmList');
+      if (filtered.length === 0) {
+        pmListEl.innerHTML = `<li class="p-4 rounded-xl bg-white border-2 border-indigo-400 text-center text-slate-500">${escapeHtml(t.noMatchingPm)}</li>`;
+        return;
+      }
+
+      pmListEl.innerHTML = filtered.map(pm => {
+        const safeIdArg = pm.id ? `'${escapeJsAttr(pm.id)}'` : 'null';
+        const safeCodeArg = `'${escapeJsAttr(pm.pm_code || '')}'`;
+        const dueState = getPmDueState(pm.next_due_at);
+        const dueText = pm.next_due_at ? formatDisplayDate(pm.next_due_at, currentLang) : '';
+        const assetTag = pm.asset_code
+          ? `<button type="button" onclick="openAssetDetails('${escapeJsAttr(pm.asset_code)}')" class="mt-1 inline-block px-2 py-0.5 rounded-lg text-xs font-bold bg-emerald-100 hover:bg-emerald-200 text-emerald-950 border border-emerald-400 transition">${escapeHtml(getAssetDisplayLabel(pm.asset_code))}</button>`
+          : '';
+
+        const cardBorderClass = dueState === 'overdue'
+          ? 'bg-rose-50 border-2 border-rose-500'
+          : dueState === 'soon'
+            ? 'bg-amber-50 border-2 border-amber-500'
+            : 'bg-white border-2 border-indigo-400';
+
+        const dueBadge = dueState === 'overdue'
+          ? `<span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-rose-200 text-rose-950 border border-rose-500">${escapeHtml(t.dueOverdue)}</span>`
+          : dueState === 'soon'
+            ? `<span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-950 border border-amber-500">${escapeHtml(t.dueSoon)}</span>`
+            : `<span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-950 border border-indigo-300">${escapeHtml(t.dueUpcoming)}</span>`;
+
+        const doneBtn = canPmDone
+          ? `<button type="button" onclick="markPmDone(${safeIdArg}, ${safeCodeArg})" class="px-2 py-1 rounded-lg text-xs font-bold bg-emerald-200 hover:bg-emerald-300 text-emerald-950 border border-emerald-500 transition">${escapeHtml(t.btnMarkDone)}</button>`
+          : '';
+
+        const adminButtons = isAdmin
+          ? `
+            <button type="button" onclick="openEditPm(${safeCodeArg})" class="px-2 py-1 rounded-lg text-xs font-bold bg-amber-200 hover:bg-amber-300 text-amber-950 border border-amber-500 transition">${escapeHtml(t.btnEdit)}</button>
+            <button type="button" onclick="deletePm(${safeIdArg}, ${safeCodeArg})" class="px-2 py-1 rounded-lg text-xs font-bold bg-rose-200 hover:bg-rose-300 text-rose-950 border border-rose-500 transition">${escapeHtml(t.btnDelete)}</button>
+          `
+          : '';
+
+        return `
+          <li class="p-3 rounded-xl ${cardBorderClass} flex flex-wrap items-center justify-between gap-2 shadow-sm">
+            <div>
+              <div class="font-bold text-slate-900">${escapeHtml(getLocalizedField(pm, 'title', currentLang))} <span class="text-xs font-bold text-indigo-800">(${escapeHtml(pm.pm_code || '')})</span></div>
+              <div class="text-xs text-slate-600">${escapeHtml(getLocalizedField(pm, 'site_name', currentLang))} • ${escapeHtml(getLocalizedField(pm, 'frequency', currentLang))} • ${escapeHtml(getLocalizedField(pm, 'assigned_technician', currentLang))}</div>
+              ${dueText ? `<div class="text-xs text-indigo-900 font-bold mt-0.5">${escapeHtml(t.lblNextDueShort)}: ${escapeHtml(dueText)}</div>` : ''}
+              ${assetTag}
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 no-print">
+              ${dueBadge}
+              ${doneBtn}
+              ${adminButtons}
+            </div>
+          </li>
+        `;
+      }).join('');
+    }
+
+    async function markPmDone(pmId, pmCode) {
+      if (!canUpdateStatusOrPm()) return;
+      const t = TRANSLATIONS[currentLang];
+      const banner = document.getElementById('statusBanner');
+      const pm = cachedPmList.find(item => (pmId && String(item.id) === String(pmId)) || String(item.pm_code) === String(pmCode));
+      const nextDueIso = computeNextDueIso(pm ? pm.frequency : '');
+
+      try {
+        let query = supabaseClient.from('preventive_maintenance').update({ next_due_at: nextDueIso });
+        query = pmId ? query.eq('id', pmId) : query.eq('pm_code', pmCode);
+        const { error } = await query;
+        if (error) throw error;
+        await loadAllData();
+        banner.className = 'mb-6 text-sm font-semibold rounded-xl px-4 py-3 bg-emerald-200 text-emerald-950 border-2 border-emerald-500 shadow-sm no-print';
+        banner.textContent = t.pmMarkedDone;
+      } catch (err) {
+        banner.className = 'mb-6 text-sm font-semibold rounded-xl px-4 py-3 bg-rose-200 text-rose-950 border-2 border-rose-500 shadow-sm no-print';
+        banner.textContent = t.pmMarkDoneError + (err.message || err);
+      }
+    }
+
+    function openEditAsset(assetCode) {
+      if (!canManageAdmin()) return;
+      const asset = cachedAssets.find(item => String(item.asset_code) === String(assetCode));
+      if (!asset) return;
+
+      document.getElementById('editAssetId').value = asset.id || '';
+      document.getElementById('editAssetOriginalCode').value = asset.asset_code || '';
+      document.getElementById('editAssetCodeInput').value = asset.asset_code || '';
+      document.getElementById('editAssetNameInput').value = getLocalizedField(asset, 'name', currentLang) || asset.name || '';
+      document.getElementById('editAssetSiteInput').value = getLocalizedField(asset, 'site_name', currentLang) || asset.site_name || '';
+      document.getElementById('editAssetCategoryInput').value = getLocalizedField(asset, 'category', currentLang) || asset.category || '';
+      document.getElementById('editAssetStatusSelect').value = normalizeStatusKey(asset.status);
+      document.getElementById('editAssetNameEnInput').value = asset.name_en || '';
+      document.getElementById('editAssetSiteEnInput').value = asset.site_name_en || '';
+      document.getElementById('editAssetNameArInput').value = asset.name_ar || '';
+      document.getElementById('editAssetSiteArInput').value = asset.site_name_ar || '';
+
+      const section = document.getElementById('editAssetSection');
+      section.classList.remove('hidden');
+      section.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function closeEditAsset() {
+      document.getElementById('editAssetSection').classList.add('hidden');
+      document.getElementById('editAssetForm').reset();
+    }
+
+    async function saveAssetEdit(event) {
+      event.preventDefault();
+      if (!canManageAdmin()) return;
+      const t = TRANSLATIONS[currentLang];
+      const banner = document.getElementById('statusBanner');
+
+      const assetId = sanitizeText(document.getElementById('editAssetId').value, 80);
+      const originalCode = sanitizeCode(document.getElementById('editAssetOriginalCode').value);
+      const asset_code = sanitizeCode(document.getElementById('editAssetCodeInput').value);
+      const name = sanitizeText(document.getElementById('editAssetNameInput').value, 200);
+      const site_name = sanitizeText(document.getElementById('editAssetSiteInput').value, 150);
+      const category = sanitizeText(document.getElementById('editAssetCategoryInput').value, 120);
+      const status = normalizeStatusKey(document.getElementById('editAssetStatusSelect').value);
+      const nameEnVal = sanitizeText(document.getElementById('editAssetNameEnInput').value, 200);
+      const siteEnVal = sanitizeText(document.getElementById('editAssetSiteEnInput').value, 150);
+      const nameArVal = sanitizeText(document.getElementById('editAssetNameArInput').value, 200);
+      const siteArVal = sanitizeText(document.getElementById('editAssetSiteArInput').value, 150);
+
+      if (!asset_code || !name || !site_name || !category) {
+        banner.className = 'mb-6 text-sm font-semibold rounded-xl px-4 py-3 bg-rose-200 text-rose-950 border-2 border-rose-500 shadow-sm no-print';
+        banner.textContent = t.invalidInputError;
+        return;
+      }
+
+      const updatePayload = {
+        asset_code, name, site_name, category, status,
+        name_en: nameEnVal || null, site_name_en: siteEnVal || null,
+        name_ar: nameArVal || null, site_name_ar: siteArVal || null
+      };
+
+      if (currentLang === 'en') {
+        updatePayload.name_en = nameEnVal || name;
+        updatePayload.site_name_en = siteEnVal || site_name;
+      } else if (currentLang === 'ar') {
+        updatePayload.name_ar = nameArVal || name;
+        updatePayload.site_name_ar = siteArVal || site_name;
+      } else if (currentLang !== 'he' && TRANSLATIONS[currentLang]) {
+        updatePayload[`name_${currentLang}`] = name;
+        updatePayload[`site_name_${currentLang}`] = site_name;
+      }
+
+      try {
+        let query = supabaseClient.from('assets').update(updatePayload);
+        query = assetId ? query.eq('id', assetId) : query.eq('asset_code', originalCode);
+        const { error } = await query;
+        if (error) throw error;
+        closeEditAsset();
+        await loadAllData();
+        banner.className = 'mb-6 text-sm font-semibold rounded-xl px-4 py-3 bg-emerald-200 text-emerald-950 border-2 border-emerald-500 shadow-sm no-print';
+        banner.textContent = t.assetUpdated;
+      } catch (err) {
+        banner.className = 'mb-6 text-sm font-semibold rounded-xl px-4 py-3 bg-rose-200 text-rose-950 border-2 border-rose-500 shadow-sm no-print';
+        banner.textContent = t.assetUpdateError + (err.message || err);
+      }
+    }
+
+    async function deleteAsset(assetId, assetCode) {
+      if (!canManageAdmin()) return;
+      const t = TRANSLATIONS[currentLang];
+      const banner = document.getElementById('statusBanner');
+      if (!window.confirm(t.confirmDeleteAsset)) return;
+
+      try {
+        let query = supabaseClient.from('assets').delete();
+        query = assetId ? query.eq('id', assetId) : query.eq('asset_code', assetCode);
+        const { error } = await query;
+        if (error) throw error;
+        if (document.getElementById('editAssetOriginalCode').value === String(assetCode)) closeEditAsset();
+        if (activeDetailAssetCode === String(assetCode)) closeAssetDetails();
+        await loadAllData();
+        banner.className = 'mb-6 text-sm font-semibold rounded-xl px-4 py-3 bg-emerald-200 text-emerald-950 border-2 border-emerald-500 shadow-sm no-print';
+        banner.textContent = t.assetDeleted;
+      } catch (err) {
+        banner.className = 'mb-6 text-sm font-semibold rounded-xl px-4 py-3 bg-rose-200 text-rose-950 border-2 border-rose-500 shadow-sm no-print';
+        banner.textContent = t.assetDeleteError + (err.message || err);
+      }
+    }
+
+    function openEditPm(pmCode) {
+      if (!canManageAdmin()) return;
+      const pm = cachedPmList.find(item => String(item.pm_code) === String(pmCode));
+      if (!pm) return;
+
+      document.getElementById('editPmId').value = pm.id || '';
+      document.getElementById('editPmOriginalCode').value = pm.pm_code || '';
+      document.getElementById('editPmCodeInput').value = pm.pm_code || '';
+      document.getElementById('editPmTitleInput').value = getLocalizedField(pm, 'title', currentLang) || pm.title || '';
+      document.getElementById('editPmAssetSelect').value = pm.asset_code || '';
+      document.getElementById('editPmSiteInput').value = getLocalizedField(pm, 'site_name', currentLang) || pm.site_name || '';
+      document.getElementById('editPmFrequencyInput').value = getLocalizedField(pm, 'frequency', currentLang) || pm.frequency || '';
+      document.getElementById('editPmTechInput').value = getLocalizedField(pm, 'assigned_technician', currentLang) || pm.assigned_technician || '';
+      document.getElementById('editPmNextDueInput').value = toDatetimeLocalValue(pm.next_due_at);
+      document.getElementById('editPmTitleEnInput').value = pm.title_en || '';
+      document.getElementById('editPmSiteEnInput').value = pm.site_name_en || '';
+      document.getElementById('editPmTitleArInput').value = pm.title_ar || '';
+      document.getElementById('editPmSiteArInput').value = pm.site_name_ar || '';
+
+      const section = document.getElementById('editPmSection');
+      section.classList.remove('hidden');
+      section.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function closeEditPm() {
+      document.getElementById('editPmSection').classList.add('hidden');
+      document.getElementById('editPmForm').reset();
+    }
+
+    async function savePmEdit(event) {
+      event.preventDefault();
+      if (!canManageAdmin()) return;
+      const t = TRANSLATIONS[currentLang];
+      const banner = document.getElementById('statusBanner');
+
+      const pmId = sanitizeText(document.getElementById('editPmId').value, 80);
+      const originalCode = sanitizeCode(document.getElementById('editPmOriginalCode').value);
+      const pm_code = sanitizeCode(document.getElementById('editPmCodeInput').value);
+      const title = sanitizeText(document.getElementById('editPmTitleInput').value, 200);
+      const asset_code = sanitizeCode(document.getElementById('editPmAssetSelect').value) || null;
+      const site_name = sanitizeText(document.getElementById('editPmSiteInput').value, 150);
+      const frequency = sanitizeText(document.getElementById('editPmFrequencyInput').value, 80);
+      const assigned_technician = sanitizeText(document.getElementById('editPmTechInput').value, 120);
+      const nextDueLocal = document.getElementById('editPmNextDueInput').value;
+      const titleEnVal = sanitizeText(document.getElementById('editPmTitleEnInput').value, 200);
+      const siteEnVal = sanitizeText(document.getElementById('editPmSiteEnInput').value, 150);
+      const titleArVal = sanitizeText(document.getElementById('editPmTitleArInput').value, 200);
+      const siteArVal = sanitizeText(document.getElementById('editPmSiteArInput').value, 150);
+
+      if (!pm_code || !title || !site_name || !frequency || !assigned_technician) {
+        banner.className = 'mb-6 text-sm font-semibold rounded-xl px-4 py-3 bg-rose-200 text-rose-950 border-2 border-rose-500 shadow-sm no-print';
+        banner.textContent = t.invalidInputError;
+        return;
+      }
+
+      const updatePayload = {
+        pm_code, title, asset_code, site_name, frequency, assigned_technician,
+        title_en: titleEnVal || null, site_name_en: siteEnVal || null,
+        title_ar: titleArVal || null, site_name_ar: siteArVal || null
+      };
+
+      if (nextDueLocal) {
+        const parsed = new Date(nextDueLocal);
+        if (!Number.isNaN(parsed.getTime())) updatePayload.next_due_at = parsed.toISOString();
+      }
+
+      if (currentLang === 'en') {
+        updatePayload.title_en = titleEnVal || title;
+        updatePayload.site_name_en = siteEnVal || site_name;
+      } else if (currentLang === 'ar') {
+        updatePayload.title_ar = titleArVal || title;
+        updatePayload.site_name_ar = siteArVal || site_name;
+      } else if (currentLang !== 'he' && TRANSLATIONS[currentLang]) {
+        updatePayload[`title_${currentLang}`] = title;
+        updatePayload[`site_name_${currentLang}`] = site_name;
+      }
+
+      try {
+        let query = supabaseClient.from('preventive_maintenance').update(updatePayload);
+        query = pmId ? query.eq('id', pmId) : query.eq('pm_code', originalCode);
+        const { error } = await query;
+        if (error) throw error;
+        closeEditPm();
+        await loadAllData();
+        banner.className = 'mb-6 text-sm font-semibold rounded-xl px-4 py-3 bg-emerald-200 text-emerald-950 border-2 border-emerald-500 shadow-sm no-print';
+        banner.textContent = t.pmUpdated;
+      } catch (err) {
+        banner.className = 'mb-6 text-sm font-semibold rounded-xl px-4 py-3 bg-rose-200 text-rose-950 border-2 border-rose-500 shadow-sm no-print';
+        banner.textContent = t.pmUpdateError + (err.message || err);
+      }
+    }
+
+    async function deletePm(pmId, pmCode) {
+      if (!canManageAdmin()) return;
+      const t = TRANSLATIONS[currentLang];
+      const banner = document.getElementById('statusBanner');
+      if (!window.confirm(t.confirmDeletePm)) return;
+
+      try {
+        let query = supabaseClient.from('preventive_maintenance').delete();
+        query = pmId ? query.eq('id', pmId) : query.eq('pm_code', pmCode);
+        const { error } = await query;
+        if (error) throw error;
+        if (document.getElementById('editPmOriginalCode').value === String(pmCode)) closeEditPm();
+        await loadAllData();
+        banner.className = 'mb-6 text-sm font-semibold rounded-xl px-4 py-3 bg-emerald-200 text-emerald-950 border-2 border-emerald-500 shadow-sm no-print';
+        banner.textContent = t.pmDeleted;
+      } catch (err) {
+        banner.className = 'mb-6 text-sm font-semibold rounded-xl px-4 py-3 bg-rose-200 text-rose-950 border-2 border-rose-500 shadow-sm no-print';
+        banner.textContent = t.pmDeleteError + (err.message || err);
+      }
+    }
+
+    async function createPm(event) {
+      event.preventDefault();
+      if (!canManageAdmin()) return;
+      const t = TRANSLATIONS[currentLang];
+      const banner = document.getElementById('statusBanner');
+
+      const pm_code = sanitizeCode(document.getElementById('pmCodeInput').value);
+      const title = sanitizeText(document.getElementById('pmTitleInput').value, 200);
+      const asset_code = sanitizeCode(document.getElementById('pmAssetSelect').value) || null;
+      const site_name = sanitizeText(document.getElementById('pmSiteInput').value, 150);
+      const frequency = sanitizeText(document.getElementById('pmFrequencyInput').value, 80);
+      const assigned_technician = sanitizeText(document.getElementById('pmTechInput').value, 120);
+      const nextDueLocal = document.getElementById('pmNextDueInput').value;
+      const titleEnInput = sanitizeText(document.getElementById('pmTitleEnInput').value, 200);
+      const siteEnInput = sanitizeText(document.getElementById('pmSiteEnInput').value, 150);
+      const titleArInput = sanitizeText(document.getElementById('pmTitleArInput').value, 200);
+      const siteArInput = sanitizeText(document.getElementById('pmSiteArInput').value, 150);
+
+      if (!pm_code || !title || !site_name || !frequency || !assigned_technician) {
+        banner.className = 'mb-6 text-sm font-semibold rounded-xl px-4 py-3 bg-rose-200 text-rose-950 border-2 border-rose-500 shadow-sm no-print';
+        banner.textContent = t.invalidInputError;
+        return;
+      }
+
+      let nextDueDate = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString();
+      if (nextDueLocal) {
+        const parsed = new Date(nextDueLocal);
+        if (!Number.isNaN(parsed.getTime())) nextDueDate = parsed.toISOString();
+      }
+
+      const payload = { pm_code, title, asset_code, site_name, frequency, assigned_technician, next_due_at: nextDueDate };
+      if (titleEnInput) payload.title_en = titleEnInput;
+      else if (currentLang === 'en') payload.title_en = title;
+      if (siteEnInput) payload.site_name_en = siteEnInput;
+      else if (currentLang === 'en') payload.site_name_en = site_name;
+      if (titleArInput) payload.title_ar = titleArInput;
+      else if (currentLang === 'ar') payload.title_ar = title;
+      if (siteArInput) payload.site_name_ar = siteArInput;
+      else if (currentLang === 'ar') payload.site_name_ar = site_name;
+      if (currentLang !== 'he' && currentLang !== 'en' && currentLang !== 'ar' && TRANSLATIONS[currentLang]) {
+        payload[`title_${currentLang}`] = title;
+        payload[`site_name_${currentLang}`] = site_name;
+      }
+
+      try {
+        const { error } = await supabaseClient.from('preventive_maintenance').insert([payload]);
+        if (error) throw error;
+        document.getElementById('pmForm').reset();
+        await loadAllData();
+        banner.className = 'mb-6 text-sm font-semibold rounded-xl px-4 py-3 bg-emerald-200 text-emerald-950 border-2 border-emerald-500 shadow-sm no-print';
+        banner.textContent = t.pmCreated;
+      } catch (err) {
+        banner.className = 'mb-6 text-sm font-semibold rounded-xl px-4 py-3 bg-rose-200 text-rose-950 border-2 border-rose-500 shadow-sm no-print';
+        banner.textContent = t.pmCreateError + (err.message || err);
+      }
+    }
+
+    async function createAsset(event) {
+      event.preventDefault();
+      if (!canManageAdmin()) return;
+      const t = TRANSLATIONS[currentLang];
+      const banner = document.getElementById('statusBanner');
+
+      const asset_code = sanitizeCode(document.getElementById('assetCodeInput').value);
+      const name = sanitizeText(document.getElementById('assetNameInput').value, 200);
+      const site_name = sanitizeText(document.getElementById('assetSiteInput').value, 150);
+      const category = sanitizeText(document.getElementById('assetCategoryInput').value, 120);
+      const status = normalizeStatusKey(document.getElementById('assetStatusSelect').value);
+      const nameEnInput = sanitizeText(document.getElementById('assetNameEnInput').value, 200);
+      const siteEnInput = sanitizeText(document.getElementById('assetSiteEnInput').value, 150);
+      const nameArInput = sanitizeText(document.getElementById('assetNameArInput').value, 200);
+      const siteArInput = sanitizeText(document.getElementById('assetSiteArInput').value, 150);
+
+      if (!asset_code || !name || !site_name || !category) {
+        banner.className = 'mb-6 text-sm font-semibold rounded-xl px-4 py-3 bg-rose-200 text-rose-950 border-2 border-rose-500 shadow-sm no-print';
+        banner.textContent = t.invalidInputError;
+        return;
+      }
+
+      const payload = { asset_code, name, site_name, category, status };
+      if (nameEnInput) payload.name_en = nameEnInput;
+      else if (currentLang === 'en') payload.name_en = name;
+      if (siteEnInput) payload.site_name_en = siteEnInput;
+      else if (currentLang === 'en') payload.site_name_en = site_name;
+      if (nameArInput) payload.name_ar = nameArInput;
+      else if (currentLang === 'ar') payload.name_ar = name;
+      if (siteArInput) payload.site_name_ar = siteArInput;
+      else if (currentLang === 'ar') payload.site_name_ar = site_name;
+      if (currentLang !== 'he' && currentLang !== 'en' && currentLang !== 'ar' && TRANSLATIONS[currentLang]) {
+        payload[`name_${currentLang}`] = name;
+        payload[`site_name_${currentLang}`] = site_name;
+      }
+
+      try {
+        const { error } = await supabaseClient.from('assets').insert([payload]);
+        if (error) throw error;
+        document.getElementById('assetForm').reset();
+        await loadAllData();
+        banner.className = 'mb-6 text-sm font-semibold rounded-xl px-4 py-3 bg-emerald-200 text-emerald-950 border-2 border-emerald-500 shadow-sm no-print';
+        banner.textContent = t.assetCreated;
+      } catch (err) {
+        banner.className = 'mb-6 text-sm font-semibold rounded-xl px-4 py-3 bg-rose-200 text-rose-950 border-2 border-rose-500 shadow-sm no-print';
+        banner.textContent = t.assetCreateError + (err.message || err);
+      }
+    }
+
+    function openEditWorkOrder(woNumber) {
+      if (!canManageAdmin()) return;
+      const wo = cachedWorkOrders.find(item => String(item.wo_number) === String(woNumber));
+      if (!wo) return;
+
+      document.getElementById('editWoId').value = wo.id || '';
+      document.getElementById('editWoOriginalNum').value = wo.wo_number || '';
+      document.getElementById('editWoCodeInput').value = wo.wo_number || '';
+      document.getElementById('editWoTitleInput').value = getLocalizedField(wo, 'title', currentLang) || wo.title || '';
+      document.getElementById('editWoAssetSelect').value = wo.asset_code || '';
+      document.getElementById('editWoSiteInput').value = getLocalizedField(wo, 'site_name', currentLang) || wo.site_name || '';
+      document.getElementById('editWoPrioritySelect').value = normalizePriorityKey(wo.priority);
+      document.getElementById('editWoStatusSelect').value = normalizeStatusKey(wo.status);
+      document.getElementById('editWoTitleEnInput').value = wo.title_en || '';
+      document.getElementById('editWoSiteEnInput').value = wo.site_name_en || '';
+      document.getElementById('editWoTitleArInput').value = wo.title_ar || '';
+      document.getElementById('editWoSiteArInput').value = wo.site_name_ar || '';
+
+      const section = document.getElementById('editWoSection');
+      section.classList.remove('hidden');
+      section.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function closeEditWorkOrder() {
+      document.getElementById('editWoSection').classList.add('hidden');
+      document.getElementById('editWoForm').reset();
+    }
+
+    async function saveWorkOrderEdit(event) {
+      event.preventDefault();
+      if (!canManageAdmin()) return;
+      const t = TRANSLATIONS[currentLang];
+      const banner = document.getElementById('statusBanner');
+
+      const woId = sanitizeText(document.getElementById('editWoId').value, 80);
+      const originalNum = sanitizeCode(document.getElementById('editWoOriginalNum').value);
+      const wo_number = sanitizeCode(document.getElementById('editWoCodeInput').value);
+      const title = sanitizeText(document.getElementById('editWoTitleInput').value, 200);
+      const asset_code = sanitizeCode(document.getElementById('editWoAssetSelect').value) || null;
+      const site_name = sanitizeText(document.getElementById('editWoSiteInput').value, 150);
+      const priority = normalizePriorityKey(document.getElementById('editWoPrioritySelect').value);
+      const status = normalizeStatusKey(document.getElementById('editWoStatusSelect').value);
+      const titleEnVal = sanitizeText(document.getElementById('editWoTitleEnInput').value, 200);
+      const siteEnVal = sanitizeText(document.getElementById('editWoSiteEnInput').value, 150);
+      const titleArVal = sanitizeText(document.getElementById('editWoTitleArInput').value, 200);
+      const siteArVal = sanitizeText(document.getElementById('editWoSiteArInput').value, 150);
+
+      if (!wo_number || !title || !site_name) {
+        banner.className = 'mb-6 text-sm font-semibold rounded-xl px-4 py-3 bg-rose-200 text-rose-950 border-2 border-rose-500 shadow-sm no-print';
+        banner.textContent = t.invalidInputError;
+        return;
+      }
+
+      const updatePayload = {
+        wo_number, title, asset_code, site_name, priority, status,
+        title_en: titleEnVal || null, site_name_en: siteEnVal || null,
+        title_ar: titleArVal || null, site_name_ar: siteArVal || null
+      };
+
+      if (currentLang === 'en') {
+        updatePayload.title_en = titleEnVal || title;
+        updatePayload.site_name_en = siteEnVal || site_name;
+      } else if (currentLang === 'ar') {
+        updatePayload.title_ar = titleArVal || title;
+        updatePayload.site_name_ar = siteArVal || site_name;
+      } else if (currentLang !== 'he' && TRANSLATIONS[currentLang]) {
+        updatePayload[`title_${currentLang}`] = title;
+        updatePayload[`site_name_${currentLang}`] = site_name;
+      }
+
+      try {
+        let query = supabaseClient.from('work_orders').update(updatePayload);
+        query = woId ? query.eq('id', woId) : query.eq('wo_number', originalNum);
+        const { error } = await query;
+        if (error) throw error;
+        closeEditWorkOrder();
+        await loadAllData();
+        banner.className = 'mb-6 text-sm font-semibold rounded-xl px-4 py-3 bg-emerald-200 text-emerald-950 border-2 border-emerald-500 shadow-sm no-print';
+        banner.textContent = t.woUpdated;
+      } catch (err) {
+        banner.className = 'mb-6 text-sm font-semibold rounded-xl px-4 py-3 bg-rose-200 text-rose-950 border-2 border-rose-500 shadow-sm no-print';
+        banner.textContent = t.woUpdateError + (err.message || err);
+      }
+    }
+
+    async function deleteWorkOrder(woId, woNumber) {
+      if (!canManageAdmin()) return;
+      const t = TRANSLATIONS[currentLang];
+      const banner = document.getElementById('statusBanner');
+      if (!window.confirm(t.confirmDeleteWo)) return;
+
+      try {
+        let query = supabaseClient.from('work_orders').delete();
+        query = woId ? query.eq('id', woId) : query.eq('wo_number', woNumber);
+        const { error } = await query;
+        if (error) throw error;
+        if (document.getElementById('editWoOriginalNum').value === String(woNumber)) closeEditWorkOrder();
+        await loadAllData();
+        banner.className = 'mb-6 text-sm font-semibold rounded-xl px-4 py-3 bg-emerald-200 text-emerald-950 border-2 border-emerald-500 shadow-sm no-print';
+        banner.textContent = t.woDeleted;
+      } catch (err) {
+        banner.className = 'mb-6 text-sm font-semibold rounded-xl px-4 py-3 bg-rose-200 text-rose-950 border-2 border-rose-500 shadow-sm no-print';
+        banner.textContent = t.woDeleteError + (err.message || err);
+      }
+    }
+
+    async function createWorkOrder(event) {
+      event.preventDefault();
+      if (!canManageAdmin()) return;
+      const t = TRANSLATIONS[currentLang];
+      const banner = document.getElementById('statusBanner');
+
+      const wo_number = sanitizeCode(document.getElementById('woCodeInput').value);
+      const title = sanitizeText(document.getElementById('woTitleInput').value, 200);
+      const asset_code = sanitizeCode(document.getElementById('woAssetSelect').value) || null;
+      const site_name = sanitizeText(document.getElementById('woSiteInput').value, 150);
+      const priority = normalizePriorityKey(document.getElementById('woPrioritySelect').value);
+      const status = normalizeStatusKey(document.getElementById('woStatusSelect').value);
+      const titleEnInput = sanitizeText(document.getElementById('woTitleEnInput').value, 200);
+      const siteEnInput = sanitizeText(document.getElementById('woSiteEnInput').value, 150);
+      const titleArInput = sanitizeText(document.getElementById('woTitleArInput').value, 200);
+      const siteArInput = sanitizeText(document.getElementById('woSiteArInput').value, 150);
+
+      if (!wo_number || !title || !site_name) {
+        banner.className = 'mb-6 text-sm font-semibold rounded-xl px-4 py-3 bg-rose-200 text-rose-950 border-2 border-rose-500 shadow-sm no-print';
+        banner.textContent = t.invalidInputError;
+        return;
+      }
+
+      const payload = { wo_number, title, asset_code, site_name, priority, status };
+      if (titleEnInput) payload.title_en = titleEnInput;
+      else if (currentLang === 'en') payload.title_en = title;
+      if (siteEnInput) payload.site_name_en = siteEnInput;
+      else if (currentLang === 'en') payload.site_name_en = site_name;
+      if (titleArInput) payload.title_ar = titleArInput;
+      else if (currentLang === 'ar') payload.title_ar = title;
+      if (siteArInput) payload.site_name_ar = siteArInput;
+      else if (currentLang === 'ar') payload.site_name_ar = site_name;
+      if (currentLang !== 'he' && currentLang !== 'en' && currentLang !== 'ar' && TRANSLATIONS[currentLang]) {
+        payload[`title_${currentLang}`] = title;
+        payload[`site_name_${currentLang}`] = site_name;
+      }
+
+      try {
+        const { error } = await supabaseClient.from('work_orders').insert([payload]);
+        if (error) throw error;
+        document.getElementById('woForm').reset();
+        await loadAllData();
+        banner.className = 'mb-6 text-sm font-semibold rounded-xl px-4 py-3 bg-emerald-200 text-emerald-950 border-2 border-emerald-500 shadow-sm no-print';
+        banner.textContent = t.woCreated;
+      } catch (err) {
+        banner.className = 'mb-6 text-sm font-semibold rounded-xl px-4 py-3 bg-rose-200 text-rose-950 border-2 border-rose-500 shadow-sm no-print';
+        banner.textContent = t.woCreateError + (err.message || err);
+      }
+    }
+
+    async function updateWorkOrderStatus(woId, woNumber, newStatus) {
+      if (!canUpdateStatusOrPm()) return;
+      const t = TRANSLATIONS[currentLang];
+      const banner = document.getElementById('statusBanner');
+      const validStatus = normalizeStatusKey(newStatus);
+
+      try {
+        let query = supabaseClient.from('work_orders').update({ status: validStatus });
+        query = woId ? query.eq('id', woId) : query.eq('wo_number', woNumber);
+        const { error } = await query;
+        if (error) throw error;
+        await loadAllData();
+        banner.className = 'mb-6 text-sm font-semibold rounded-xl px-4 py-3 bg-emerald-200 text-emerald-950 border-2 border-emerald-500 shadow-sm no-print';
+        banner.textContent = t.woStatusUpdated;
+      } catch (err) {
+        banner.className = 'mb-6 text-sm font-semibold rounded-xl px-4 py-3 bg-rose-200 text-rose-950 border-2 border-rose-500 shadow-sm no-print';
+        banner.textContent = t.woStatusError + (err.message || err);
+      }
+    }
+
+    async function updateAssetStatus(assetId, assetCode, newStatus) {
+      if (!canUpdateStatusOrPm()) return;
+      const t = TRANSLATIONS[currentLang];
+      const banner = document.getElementById('statusBanner');
+      const validStatus = normalizeStatusKey(newStatus);
+
+      try {
+        let query = supabaseClient.from('assets').update({ status: validStatus });
+        query = assetId ? query.eq('id', assetId) : query.eq('asset_code', assetCode);
+        const { error } = await query;
+        if (error) throw error;
+        await loadAllData();
+        banner.className = 'mb-6 text-sm font-semibold rounded-xl px-4 py-3 bg-emerald-200 text-emerald-950 border-2 border-emerald-500 shadow-sm no-print';
+        banner.textContent = t.assetStatusUpdated;
+      } catch (err) {
+        banner.className = 'mb-6 text-sm font-semibold rounded-xl px-4 py-3 bg-rose-200 text-rose-950 border-2 border-rose-500 shadow-sm no-print';
+        banner.textContent = t.assetStatusError + (err.message || err);
+      }
+    }
+
+    async function loadAllData() {
+      const t = TRANSLATIONS[currentLang];
+      const banner = document.getElementById('statusBanner');
+      if (!currentUser) {
+        banner.className = 'mb-6 text-sm font-semibold rounded-xl px-4 py-3 bg-amber-100 text-amber-950 border-2 border-amber-500 shadow-sm no-print';
+        banner.textContent = t.authRequired;
+        return;
+      }
+
+      try {
+        const [assetsRes, woRes, pmRes] = await Promise.all([
+          supabaseClient.from('assets').select('*').order('asset_code', { ascending: true }),
+          supabaseClient.from('work_orders').select('*').order('created_at', { ascending: false }),
+          supabaseClient.from('preventive_maintenance').select('*').order('next_due_at', { ascending: true })
+        ]);
+
+        if (assetsRes.error) throw assetsRes.error;
+        if (woRes.error) throw woRes.error;
+        if (pmRes.error) throw pmRes.error;
+
+        cachedAssets = assetsRes.data || [];
+        cachedWorkOrders = woRes.data || [];
+        cachedPmList = pmRes.data || [];
+
+        document.getElementById('count-assets').textContent = cachedAssets.length;
+        document.getElementById('count-wo').textContent = cachedWorkOrders.length;
+        document.getElementById('count-pm').textContent = cachedPmList.length;
+        updatePmAlertsSummary();
+
+        populateAssetSelects();
+        populatePmFrequencyOptions();
+        renderWorkOrders();
+        renderAssets();
+        renderPmList();
+        if (activeDetailAssetCode) openAssetDetails(activeDetailAssetCode);
+
+        banner.className = 'mb-6 text-sm font-semibold rounded-xl px-4 py-3 bg-emerald-200 text-emerald-950 border-2 border-emerald-500 shadow-sm no-print';
+        banner.textContent = t.connected;
+      } catch (err) {
+        banner.className = 'mb-6 text-sm font-semibold rounded-xl px-4 py-3 bg-rose-200 text-rose-950 border-2 border-rose-500 shadow-sm no-print';
+        banner.textContent = t.loadError + (err.message || err);
+      }
+    }
+
+    applyLanguage('en');
+    switchAuthTab('signin');
+
+    supabaseClient.auth.onAuthStateChange((_event, session) => {
+      syncSessionState(session);
+    });
+
+    supabaseClient.auth.getSession().then(({ data }) => {
+      syncSessionState(data.session);
+    });
+  </script>
+</body>
+</html>
