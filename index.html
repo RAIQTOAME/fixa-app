@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fixa — Open Maintenance & Contractor Dispatch Platform</title>
+  <title>Fixa — Maintenance & Service Provider Platform</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
@@ -33,63 +33,148 @@
     }
   </style>
 </head>
-<body class="bg-[#eff9ff] text-slate-900 min-h-screen">
-  <div id="app" class="max-w-6xl mx-auto p-4 md:p-6">
+<body class="bg-[#eff9ff] text-slate-900 min-h-screen flex flex-col">
+  <div id="app" class="max-w-6xl w-full mx-auto p-4 md:p-6 flex-1">
     <!-- Top Header -->
-    <header class="bg-lime-100 border-2 border-emerald-700 rounded-2xl p-4 md:p-5 shadow-md flex flex-wrap items-center justify-between gap-4 mb-5">
-      <div class="flex items-center gap-3">
+    <header class="bg-lime-100 border-2 border-emerald-700 rounded-2xl p-4 md:p-5 shadow-md flex flex-wrap items-center justify-between gap-4 mb-6">
+      <div class="flex items-center gap-3 cursor-pointer" onclick="navigateTo('home')">
         <span class="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-emerald-800 text-white font-extrabold text-xl shadow">F</span>
         <div>
           <h1 id="t-app-name" class="text-xl md:text-2xl font-extrabold text-emerald-950">Fixa</h1>
-          <p id="t-subtitle" class="text-sm font-medium text-emerald-900">Open Maintenance Portal & Contractor Dispatch</p>
+          <p id="t-subtitle" class="text-sm font-medium text-emerald-900">Smart Maintenance & Contractor Dispatch Platform</p>
         </div>
       </div>
 
       <div class="flex flex-wrap items-center gap-2.5 no-print">
+        <button type="button" id="btn-home-top" onclick="navigateTo('home')" class="px-3.5 py-1.5 rounded-xl bg-white hover:bg-emerald-50 text-emerald-950 border-2 border-emerald-600 text-sm font-bold transition">
+          Home
+        </button>
+
         <label id="t-lang-label" for="langSelect" class="text-sm font-bold text-emerald-950">Language:</label>
         <select id="langSelect" class="border-2 border-emerald-600 rounded-xl px-3 py-1.5 text-sm bg-white text-slate-900 font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-700">
           <option value="en" selected>English (EN)</option>
           <option value="he">עברית (HE)</option>
           <option value="ar">العربية (AR)</option>
         </select>
-        <button type="button" onclick="window.print()" class="px-4 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-sm font-semibold shadow transition">
-          <span id="t-print-btn">Print</span>
+
+        <button type="button" id="btn-admin-top" onclick="navigateTo('admin')" class="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold shadow transition">
+          Admin
         </button>
       </div>
     </header>
-
-    <!-- Primary Navigation Tabs -->
-    <nav class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 mb-5 no-print" role="tablist">
-      <button type="button" id="nav-request" onclick="switchMainTab('request')" class="px-4 py-3 rounded-xl font-extrabold text-sm border-2 transition shadow-sm">
-        1. Submit Service Request
-      </button>
-      <button type="button" id="nav-track" onclick="switchMainTab('track')" class="px-4 py-3 rounded-xl font-extrabold text-sm border-2 transition shadow-sm">
-        2. Track My Request
-      </button>
-      <button type="button" id="nav-contractor" onclick="switchMainTab('contractor')" class="px-4 py-3 rounded-xl font-extrabold text-sm border-2 transition shadow-sm">
-        3. Contractor Registration
-      </button>
-      <button type="button" id="nav-admin" onclick="switchMainTab('admin')" class="px-4 py-3 rounded-xl font-extrabold text-sm border-2 transition shadow-sm">
-        4. Admin & Fee Collection
-      </button>
-    </nav>
 
     <!-- Global Status Banner -->
     <div id="statusBanner" class="hidden mb-5 text-sm font-semibold rounded-xl px-4 py-3 border-2 shadow-sm no-print"></div>
 
     <!-- ===================================================================== -->
-    <!-- TAB 1: PUBLIC CUSTOMER SERVICE REQUEST (NO SUBSCRIPTION / NO LOGIN)   -->
+    <!-- PAGE 1: GENERAL HOME PAGE (DEFAULT LANDING VIEW WITH 3 MAIN BUTTONS)  -->
     <!-- ===================================================================== -->
-    <section id="view-request" class="bg-white border-2 border-sky-600 rounded-2xl p-5 md:p-6 shadow-md">
-      <div class="mb-5">
-        <span id="t-req-badge" class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-sky-100 text-sky-900 border border-sky-400 mb-2">
-          No Registration or Password Required
+    <section id="view-home" class="space-y-6">
+      <!-- Hero Welcome Banner -->
+      <div class="bg-white border-2 border-emerald-700 rounded-2xl p-6 md:p-8 shadow-md">
+        <span id="t-hero-badge" class="inline-block px-3.5 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-950 border border-emerald-500 mb-3">
+          Open Access • No Subscription or Login Required
         </span>
-        <h2 id="t-req-heading" class="text-xl font-extrabold text-slate-950">Open a Maintenance Service Request</h2>
-        <p id="t-req-desc" class="text-sm text-slate-600 mt-1">
-          Submit your maintenance issue directly. Enter your email and contact details to receive a private tracking code and direct tracking link.
+        <h2 id="t-hero-title" class="text-2xl md:text-3xl font-extrabold text-slate-950 mb-3">
+          Fast, Direct Maintenance & Verified Service Providers
+        </h2>
+        <p id="t-hero-desc" class="text-base text-slate-700 max-w-3xl mb-6">
+          Welcome to Fixa. Report any maintenance issue in seconds without creating an account, track your repair progress live with a private tracking code, or register as a licensed contractor to receive dispatched jobs.
         </p>
+
+        <!-- THE 3 PRIMARY ACTION BUTTONS -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Button 1: Open Service Request -->
+          <button type="button" onclick="navigateTo('request')" class="text-start group bg-sky-600 hover:bg-sky-700 text-white rounded-2xl p-5 shadow-md border-2 border-sky-800 transition flex flex-col justify-between">
+            <div>
+              <div class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white/20 text-white font-extrabold text-lg mb-3">1</div>
+              <h3 id="btn-card1-title" class="text-lg font-extrabold mb-1.5">Open Service Request</h3>
+              <p id="btn-card1-desc" class="text-xs text-sky-100 leading-relaxed">
+                Enter your contact details, location, and issue description to submit a new request immediately.
+              </p>
+            </div>
+            <div id="btn-card1-cta" class="mt-4 text-xs font-extrabold uppercase tracking-wider bg-white text-sky-900 px-3 py-1.5 rounded-lg inline-block w-fit">
+              Start Request →
+            </div>
+          </button>
+
+          <!-- Button 2: Service Provider Registration -->
+          <button type="button" onclick="navigateTo('contractor')" class="text-start group bg-teal-600 hover:bg-teal-700 text-white rounded-2xl p-5 shadow-md border-2 border-teal-800 transition flex flex-col justify-between">
+            <div>
+              <div class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white/20 text-white font-extrabold text-lg mb-3">2</div>
+              <h3 id="btn-card2-title" class="text-lg font-extrabold mb-1.5">Service Provider Registration</h3>
+              <p id="btn-card2-desc" class="text-xs text-teal-100 leading-relaxed">
+                Technicians and contractors: submit your full professional profile and specialty to join our network.
+              </p>
+            </div>
+            <div id="btn-card2-cta" class="mt-4 text-xs font-extrabold uppercase tracking-wider bg-white text-teal-900 px-3 py-1.5 rounded-lg inline-block w-fit">
+              Register Profile →
+            </div>
+          </button>
+
+          <!-- Button 3: Track Request Status -->
+          <button type="button" onclick="navigateTo('track')" class="text-start group bg-indigo-600 hover:bg-indigo-700 text-white rounded-2xl p-5 shadow-md border-2 border-indigo-800 transition flex flex-col justify-between">
+            <div>
+              <div class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white/20 text-white font-extrabold text-lg mb-3">3</div>
+              <h3 id="btn-card3-title" class="text-lg font-extrabold mb-1.5">Track Issue & Next Steps</h3>
+              <p id="btn-card3-desc" class="text-xs text-indigo-100 leading-relaxed">
+                Check real-time repair progress and assigned technician details using your private tracking code and email.
+              </p>
+            </div>
+            <div id="btn-card3-cta" class="mt-4 text-xs font-extrabold uppercase tracking-wider bg-white text-indigo-900 px-3 py-1.5 rounded-lg inline-block w-fit">
+              Track Now →
+            </div>
+          </button>
+        </div>
       </div>
+
+      <!-- Platform Features & How It Works Guide Inside Home Page -->
+      <div class="bg-white border-2 border-slate-300 rounded-2xl p-6 shadow-sm">
+        <h3 id="t-features-heading" class="text-lg font-extrabold text-slate-950 mb-4">
+          How Fixa Works — Platform Features & Workflow
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+          <div class="bg-sky-50 border border-sky-300 rounded-xl p-4">
+            <div class="font-extrabold text-sky-950 mb-1" id="t-feat1-title">Step 1: Instant Ticket Creation</div>
+            <p class="text-xs text-slate-700" id="t-feat1-desc">
+              Customers submit electrical, plumbing, HVAC, gate, or general maintenance issues without passwords. A unique tracking code and direct URL are generated on the spot.
+            </p>
+          </div>
+          <div class="bg-teal-50 border border-teal-300 rounded-xl p-4">
+            <div class="font-extrabold text-teal-950 mb-1" id="t-feat2-title">Step 2: Verified Contractor Dispatch</div>
+            <p class="text-xs text-slate-700" id="t-feat2-desc">
+              Service providers register their credentials, trade specialty, and coverage area. Approved professionals are matched and dispatched by platform administrators.
+            </p>
+          </div>
+          <div class="bg-indigo-50 border border-indigo-300 rounded-xl p-4">
+            <div class="font-extrabold text-indigo-950 mb-1" id="t-feat3-title">Step 3: Private Live Tracking</div>
+            <p class="text-xs text-slate-700" id="t-feat3-desc">
+              Use your tracking code and registered email anytime to see current job status (New, Assigned, In Progress, Completed) and your assigned contractor's contact info.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 2: BUTTON 1 DESTINATION — OPEN SERVICE REQUEST                   -->
+    <!-- ===================================================================== -->
+    <section id="view-request" class="hidden bg-white border-2 border-sky-600 rounded-2xl p-5 md:p-6 shadow-md">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-5 pb-3 border-b border-slate-200">
+        <div>
+          <span id="t-req-badge" class="inline-block px-3 py-0.5 rounded-full text-xs font-extrabold bg-sky-100 text-sky-900 border border-sky-400 mb-1">
+            No Registration or Password Required
+          </span>
+          <h2 id="t-req-heading" class="text-xl font-extrabold text-slate-950">Open a Maintenance Service Request</h2>
+        </div>
+        <button type="button" onclick="navigateTo('home')" class="btn-back-home px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-xs font-bold transition">
+          ← Back to Home
+        </button>
+      </div>
+
+      <p id="t-req-desc" class="text-sm text-slate-600 mb-4">
+        Enter your contact details, location, and the nature of the issue. You will immediately receive a private tracking code and direct tracking link.
+      </p>
 
       <form id="publicRequestForm" onsubmit="submitPublicRequest(event)" class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
@@ -124,7 +209,7 @@
         </div>
 
         <div class="md:col-span-2">
-          <label id="lbl-req-details" for="reqDescription" class="block text-xs font-bold text-slate-800 mb-1">Issue Description & Additional Details *</label>
+          <label id="lbl-req-details" for="reqDescription" class="block text-xs font-bold text-slate-800 mb-1">Nature of the Issue & Additional Details *</label>
           <textarea id="reqDescription" rows="4" required maxlength="1500" class="w-full border-2 border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-700"></textarea>
         </div>
 
@@ -169,78 +254,24 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- TAB 2: PRIVATE CUSTOMER REQUEST TRACKING (CODE + EMAIL ONLY)          -->
-    <!-- ===================================================================== -->
-    <section id="view-track" class="hidden bg-white border-2 border-indigo-600 rounded-2xl p-5 md:p-6 shadow-md">
-      <div class="mb-5">
-        <h2 id="t-track-heading" class="text-xl font-extrabold text-slate-950">Track Your Service Request</h2>
-        <p id="t-track-desc" class="text-sm text-slate-600 mt-1">
-          Enter your tracking code and the email address used when submitting your request. Only your own request details will be displayed.
-        </p>
-      </div>
-
-      <form id="trackRequestForm" onsubmit="lookupServiceRequest(event)" class="grid grid-cols-1 md:grid-cols-3 gap-3 items-end mb-6">
-        <div>
-          <label id="lbl-trk-code" for="trackCodeInput" class="block text-xs font-bold text-slate-800 mb-1">Tracking Code *</label>
-          <input id="trackCodeInput" type="text" required placeholder="REQ-123456" class="w-full border-2 border-slate-300 rounded-xl px-3.5 py-2 text-sm uppercase font-mono focus:outline-none focus:ring-2 focus:ring-indigo-700" />
-        </div>
-        <div>
-          <label id="lbl-trk-email" for="trackEmailInput" class="block text-xs font-bold text-slate-800 mb-1">Email Address *</label>
-          <input id="trackEmailInput" type="email" required class="w-full border-2 border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-700" />
-        </div>
-        <button id="btn-trk-submit" type="submit" class="w-full px-5 py-2.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white font-extrabold text-sm shadow transition">
-          Check Status
-        </button>
-      </form>
-
-      <div id="trackResultCard" class="hidden bg-indigo-50 border-2 border-indigo-500 rounded-2xl p-5">
-        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-indigo-200">
-          <div>
-            <span id="trkResCode" class="text-lg font-extrabold text-indigo-950 font-mono"></span>
-            <span class="text-xs text-slate-600 mx-2">•</span>
-            <span id="trkResDate" class="text-xs font-semibold text-slate-600"></span>
-          </div>
-          <span id="trkResStatusBadge" class="px-3 py-1 rounded-full text-xs font-extrabold border"></span>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
-          <div>
-            <div id="lbl-trk-res-cust" class="text-xs font-bold text-slate-500">Customer</div>
-            <div id="trkResCustomer" class="font-bold text-slate-900"></div>
-          </div>
-          <div>
-            <div id="lbl-trk-res-cat" class="text-xs font-bold text-slate-500">Category</div>
-            <div id="trkResCategory" class="font-bold text-slate-900"></div>
-          </div>
-          <div class="md:col-span-2">
-            <div id="lbl-trk-res-loc" class="text-xs font-bold text-slate-500">Location</div>
-            <div id="trkResLocation" class="font-bold text-slate-900"></div>
-          </div>
-          <div class="md:col-span-2">
-            <div id="lbl-trk-res-desc" class="text-xs font-bold text-slate-500">Issue Details</div>
-            <div id="trkResDescription" class="text-slate-800 bg-white border border-indigo-200 rounded-xl p-3 mt-1"></div>
-          </div>
-          <div class="md:col-span-2 bg-white border border-indigo-300 rounded-xl p-3">
-            <div id="lbl-trk-res-contractor" class="text-xs font-bold text-indigo-900">Assigned Service Provider</div>
-            <div id="trkResContractor" class="font-extrabold text-slate-900 mt-0.5"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- TAB 3: SERVICE PROVIDER / CONTRACTOR REGISTRATION (PENDING APPROVAL)  -->
+    <!-- PAGE 3: BUTTON 2 DESTINATION — SERVICE PROVIDER REGISTRATION          -->
     <!-- ===================================================================== -->
     <section id="view-contractor" class="hidden bg-white border-2 border-teal-600 rounded-2xl p-5 md:p-6 shadow-md">
-      <div class="mb-5">
-        <span id="t-ctr-badge" class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-teal-100 text-teal-900 border border-teal-400 mb-2">
-          Contractor & Technician Directory
-        </span>
-        <h2 id="t-ctr-heading" class="text-xl font-extrabold text-slate-950">Register as a Service Provider / Contractor</h2>
-        <p id="t-ctr-desc" class="text-sm text-slate-600 mt-1">
-          Submit your professional profile to join our verified contractor network. New profiles undergo admin review and approval before jobs are assigned.
-        </p>
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-5 pb-3 border-b border-slate-200">
+        <div>
+          <span id="t-ctr-badge" class="inline-block px-3 py-0.5 rounded-full text-xs font-extrabold bg-teal-100 text-teal-900 border border-teal-400 mb-1">
+            Contractor & Technician Directory
+          </span>
+          <h2 id="t-ctr-heading" class="text-xl font-extrabold text-slate-950">Service Provider / Contractor Details</h2>
+        </div>
+        <button type="button" onclick="navigateTo('home')" class="btn-back-home px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-xs font-bold transition">
+          ← Back to Home
+        </button>
       </div>
+
+      <p id="t-ctr-desc" class="text-sm text-slate-600 mb-4">
+        Provide your full professional details to register in our database. Profiles are saved as "Pending Review" until approved by platform management.
+      </p>
 
       <form id="contractorRegForm" onsubmit="registerContractor(event)" class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
@@ -293,9 +324,81 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- TAB 4: ADMIN PORTAL (APPROVE CONTRACTORS, ASSIGN JOBS & COLLECT FEES) -->
+    <!-- PAGE 4: BUTTON 3 DESTINATION — PRIVATE TRACKING & NEXT STEPS          -->
+    <!-- ===================================================================== -->
+    <section id="view-track" class="hidden bg-white border-2 border-indigo-600 rounded-2xl p-5 md:p-6 shadow-md">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-5 pb-3 border-b border-slate-200">
+        <div>
+          <h2 id="t-track-heading" class="text-xl font-extrabold text-slate-950">Track Your Service Request</h2>
+        </div>
+        <button type="button" onclick="navigateTo('home')" class="btn-back-home px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-xs font-bold transition">
+          ← Back to Home
+        </button>
+      </div>
+
+      <p id="t-track-desc" class="text-sm text-slate-600 mb-4">
+        Enter your tracking code and the email address used when submitting your request. Only your own request details and next steps will be displayed.
+      </p>
+
+      <form id="trackRequestForm" onsubmit="lookupServiceRequest(event)" class="grid grid-cols-1 md:grid-cols-3 gap-3 items-end mb-6">
+        <div>
+          <label id="lbl-trk-code" for="trackCodeInput" class="block text-xs font-bold text-slate-800 mb-1">Tracking Code *</label>
+          <input id="trackCodeInput" type="text" required placeholder="REQ-123456" class="w-full border-2 border-slate-300 rounded-xl px-3.5 py-2 text-sm uppercase font-mono focus:outline-none focus:ring-2 focus:ring-indigo-700" />
+        </div>
+        <div>
+          <label id="lbl-trk-email" for="trackEmailInput" class="block text-xs font-bold text-slate-800 mb-1">Email Address *</label>
+          <input id="trackEmailInput" type="email" required class="w-full border-2 border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-700" />
+        </div>
+        <button id="btn-trk-submit" type="submit" class="w-full px-5 py-2.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white font-extrabold text-sm shadow transition">
+          Check Status
+        </button>
+      </form>
+
+      <div id="trackResultCard" class="hidden bg-indigo-50 border-2 border-indigo-500 rounded-2xl p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-indigo-200">
+          <div>
+            <span id="trkResCode" class="text-lg font-extrabold text-indigo-950 font-mono"></span>
+            <span class="text-xs text-slate-600 mx-2">•</span>
+            <span id="trkResDate" class="text-xs font-semibold text-slate-600"></span>
+          </div>
+          <span id="trkResStatusBadge" class="px-3 py-1 rounded-full text-xs font-extrabold border"></span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+          <div>
+            <div id="lbl-trk-res-cust" class="text-xs font-bold text-slate-500">Customer</div>
+            <div id="trkResCustomer" class="font-bold text-slate-900"></div>
+          </div>
+          <div>
+            <div id="lbl-trk-res-cat" class="text-xs font-bold text-slate-500">Category</div>
+            <div id="trkResCategory" class="font-bold text-slate-900"></div>
+          </div>
+          <div class="md:col-span-2">
+            <div id="lbl-trk-res-loc" class="text-xs font-bold text-slate-500">Location</div>
+            <div id="trkResLocation" class="font-bold text-slate-900"></div>
+          </div>
+          <div class="md:col-span-2">
+            <div id="lbl-trk-res-desc" class="text-xs font-bold text-slate-500">Issue Details</div>
+            <div id="trkResDescription" class="text-slate-800 bg-white border border-indigo-200 rounded-xl p-3 mt-1"></div>
+          </div>
+          <div class="md:col-span-2 bg-white border border-indigo-300 rounded-xl p-3">
+            <div id="lbl-trk-res-contractor" class="text-xs font-bold text-indigo-900">Assigned Service Provider & Next Step</div>
+            <div id="trkResContractor" class="font-extrabold text-slate-900 mt-0.5"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 5: ADMIN PORTAL (APPROVE CONTRACTORS, ASSIGN JOBS & COLLECT FEES) -->
     <!-- ===================================================================== -->
     <section id="view-admin" class="hidden">
+      <div class="flex justify-end mb-3 no-print">
+        <button type="button" onclick="navigateTo('home')" class="btn-back-home px-3.5 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-xs font-bold shadow-sm transition">
+          ← Back to Home
+        </button>
+      </div>
+
       <!-- Admin Sign-In Box -->
       <div id="adminLoginBox" class="bg-white border-2 border-slate-400 rounded-2xl p-5 shadow-md mb-6 no-print">
         <h2 id="t-adm-login-title" class="text-lg font-extrabold text-slate-900 mb-1">Admin Portal Sign In</h2>
@@ -319,7 +422,6 @@
 
       <!-- Authenticated Admin Workspace -->
       <div id="adminWorkspace" class="hidden space-y-6">
-        <!-- Session Bar -->
         <div class="bg-white border-2 border-emerald-600 rounded-2xl p-4 shadow-sm flex flex-wrap items-center justify-between gap-3 no-print">
           <div class="flex flex-wrap items-center gap-2 text-sm">
             <span id="t-adm-signed-in" class="font-bold text-slate-700">Admin:</span>
@@ -416,7 +518,6 @@
 
     const RTL_LANGS = ['he', 'ar'];
     let currentLang = 'en';
-    let activeMainTab = 'request';
     let adminUser = null;
     let adminRole = 'viewer';
     let cachedContractors = [];
@@ -426,22 +527,39 @@
     const TRANSLATIONS = {
       en: {
         appName: 'Fixa',
-        subtitle: 'Open Maintenance Portal & Contractor Dispatch',
+        subtitle: 'Smart Maintenance & Contractor Dispatch Platform',
+        homeTop: 'Home',
         langLabel: 'Language:',
-        printBtn: 'Print',
-        navRequest: '1. Submit Service Request',
-        navTrack: '2. Track My Request',
-        navContractor: '3. Contractor Registration',
-        navAdmin: '4. Admin & Fee Collection',
+        adminTop: 'Admin',
+        backHome: '← Back to Home',
+        heroBadge: 'Open Access • No Subscription or Login Required',
+        heroTitle: 'Fast, Direct Maintenance & Verified Service Providers',
+        heroDesc: 'Welcome to Fixa. Report any maintenance issue in seconds without creating an account, register your professional services in our directory, or track your repair progress step by step.',
+        card1Title: 'Open Service Request',
+        card1Desc: 'Enter your contact details, location, and the nature of the issue to submit a new request immediately.',
+        card1Cta: 'Start Request →',
+        card2Title: 'Service Provider Registration',
+        card2Desc: 'Technicians and contractors: submit your full professional profile and specialty to join our network.',
+        card2Cta: 'Register Profile →',
+        card3Title: 'Track Issue & Next Steps',
+        card3Desc: 'Check real-time repair progress and assigned technician details using your private tracking code and email.',
+        card3Cta: 'Track Now →',
+        featuresHeading: 'How Fixa Works — Platform Features & Workflow',
+        feat1Title: 'Step 1: Instant Ticket Creation',
+        feat1Desc: 'Customers submit electrical, plumbing, HVAC, gate, or general maintenance issues without passwords. A unique tracking code and direct URL are generated on the spot.',
+        feat2Title: 'Step 2: Verified Contractor Dispatch',
+        feat2Desc: 'Service providers register their credentials, trade specialty, and coverage area. Approved professionals are matched and dispatched by platform administrators.',
+        feat3Title: 'Step 3: Private Live Tracking',
+        feat3Desc: 'Use your tracking code and registered email anytime to see current job status (New, Assigned, In Progress, Completed) and your assigned contractor contact info.',
         reqBadge: 'No Registration or Password Required',
         reqHeading: 'Open a Maintenance Service Request',
-        reqDesc: 'Submit your maintenance issue directly. Enter your email and contact details to receive a private tracking code and direct tracking link.',
+        reqDesc: 'Enter your contact details, location, and the nature of the issue. You will immediately receive a private tracking code and direct tracking link.',
         lblReqName: 'Full Name *',
         lblReqEmail: 'Email Address (for tracking) *',
         lblReqPhone: 'Phone Number *',
         lblReqCat: 'Service Category *',
         lblReqLocation: 'Building / Site Location *',
-        lblReqDetails: 'Issue Description & Additional Details *',
+        lblReqDetails: 'Nature of the Issue & Additional Details *',
         btnReqSubmit: 'Submit Service Request',
         receiptTitle: 'Service Request Submitted Successfully',
         receiptSub: 'Save your private tracking code or copy the direct link below to follow your request status anytime.',
@@ -452,7 +570,7 @@
         btnCopied: 'Copied!',
         btnOpenTracker: 'View Status Now',
         trackHeading: 'Track Your Service Request',
-        trackDesc: 'Enter your tracking code and the email address used when submitting your request. Only your own request details will be displayed.',
+        trackDesc: 'Enter your tracking code and the email address used when submitting your request. Only your own request details and next steps will be displayed.',
         lblTrkCode: 'Tracking Code *',
         lblTrkEmail: 'Email Address *',
         btnTrkSubmit: 'Check Status',
@@ -460,12 +578,12 @@
         lblTrkResCat: 'Category',
         lblTrkResLoc: 'Location',
         lblTrkResDesc: 'Issue Details',
-        lblTrkResContractor: 'Assigned Service Provider',
-        unassignedText: 'Pending assignment to an approved contractor',
+        lblTrkResContractor: 'Assigned Service Provider & Next Step',
+        unassignedText: 'Next Step: Pending assignment to an approved contractor',
         trackNotFound: 'No matching service request found. Please verify your tracking code and email address.',
         ctrBadge: 'Contractor & Technician Directory',
-        ctrHeading: 'Register as a Service Provider / Contractor',
-        ctrDesc: 'Submit your professional profile to join our verified contractor network. New profiles undergo admin review and approval before jobs are assigned.',
+        ctrHeading: 'Service Provider / Contractor Details',
+        ctrDesc: 'Provide your full professional details to register in our database. Profiles are saved as "Pending Review" until approved by platform management.',
         lblCtrName: 'Full Name *',
         lblCtrCompany: 'Company / Business Name',
         lblCtrSpec: 'Primary Specialty *',
@@ -530,22 +648,39 @@
       },
       he: {
         appName: 'Fixa',
-        subtitle: 'פורטל פתוח לקריאות שירות וניהול קבלנים',
+        subtitle: 'פלטפורמת שירותי אחזקה וניהול בעלי מקצוע',
+        homeTop: 'דף הבית',
         langLabel: 'שפה:',
-        printBtn: 'הדפסה',
-        navRequest: '1. פתיחת קריאת שירות',
-        navTrack: '2. מעקב אחרי קריאה',
-        navContractor: '3. הרשמת קבלן / בעל מקצוע',
-        navAdmin: '4. ניהול אתר וגבייה מקבלנים',
+        adminTop: 'ניהול',
+        backHome: '→ חזרה לדף הראשי',
+        heroBadge: 'גישה פתוחה • ללא מנוי וללא שם משתמש וסיסמה',
+        heroTitle: 'פתיחת קריאות שירות, רישום ספקים ומעקב בזמן אמת',
+        heroDesc: 'ברוכים הבאים ל-Fixa. בחרו בפעולה הרצויה: פתיחת קריאת שירות חדשה ללא הרשמה, רישום פרטי נותן שירות למאגר, או מעקב אחר סטטוס הטיפול והשלבים הבאים.',
+        card1Title: 'פתיחת קריאת שירות',
+        card1Desc: 'הזן את פרטיך האישיים, המיקום ומהות התקלה כדי לפתוח קריאה ולקבל קוד מעקב מיידי.',
+        card1Cta: 'לפתיחת קריאה ←',
+        card2Title: 'נותן שירות / קבלן',
+        card2Desc: 'בעלי מקצוע וקבלנים: מלאו את כל פרטיכם המקצועיים להצטרפות למאגר הקבלנים.',
+        card2Cta: 'לרישום ספק ←',
+        card3Title: 'מעקב אחר תקלה',
+        card3Desc: 'בדוק את סטטוס הקריאה, השלבים הבאים ופרטי הקבלן המשויך באמצעות קוד המעקב והאימייל.',
+        card3Cta: 'למעקב אחר קריאה ←',
+        featuresHeading: 'איך המערכת עובדת — כל הפיצ׳רים והשלבים',
+        feat1Title: 'שלב 1: פתיחת קריאה מיידית',
+        feat1Desc: 'כל לקוח מזין פרטי קשר ותיאור תקלה ללא צורך בסיסמה. בסיום מתקבל קוד מעקב ייחודי וקישור ישיר.',
+        feat2Title: 'שלב 2: רישום ואישור נותני שירות',
+        feat2Desc: 'קבלנים וטכנאים מזינים את פרטיהם למאגר. לאחר בדיקה ואישור מנהל האתר ניתן לשייך להם עבודות.',
+        feat3Title: 'שלב 3: מעקב אישי ושלבי טיפול',
+        feat3Desc: 'באמצעות קוד המעקב והאימייל ניתן לצפות בסטטוס העדכני ובפרטי הקבלן המטפל בקריאה שלך בלבד.',
         reqBadge: 'ללא מנוי וללא שם משתמש וסיסמה',
         reqHeading: 'פתיחת קריאת שירות חדשה',
-        reqDesc: 'הזן את פרטי התקלה, כתובת אימייל ופרטי קשר כדי לקבל קוד מעקב אישי וקישור ישיר לבדיקת סטטוס הקריאה.',
+        reqDesc: 'הזן את פרטיך, מיקום התקלה ומהות התקלה. מיד לאחר השליחה תקבל קוד מעקב אישי וקישור ישיר.',
         lblReqName: 'שם מלא *',
         lblReqEmail: 'כתובת אימייל (לצורך מעקב) *',
         lblReqPhone: 'טלפון ליצירת קשר *',
         lblReqCat: 'תחום השירות *',
         lblReqLocation: 'כתובת / מיקום המבנה *',
-        lblReqDetails: 'תיאור התקלה ופרטים נוספים *',
+        lblReqDetails: 'מהות התקלה ופרטים נוספים *',
         btnReqSubmit: 'שלח קריאת שירות',
         receiptTitle: 'קריאת השירות נפתחה בהצלחה',
         receiptSub: 'שמור את קוד המעקב האישי או העתק את הקישור הישיר כדי לעקוב אחר הטיפול בקריאה שלך בלבד.',
@@ -555,7 +690,7 @@
         btnCopyLink: 'העתק קישור',
         btnCopied: 'הועתק!',
         btnOpenTracker: 'צפה בסטטוס כעת',
-        trackHeading: 'מעקב אחרי קריאת השירות שלך',
+        trackHeading: 'מעקב אחר תקלה ושלבים הבאים',
         trackDesc: 'הזן את קוד המעקב ואת כתובת האימייל שאיתה פתחת את הקריאה. יוצגו פרטי הקריאה שלך בלבד.',
         lblTrkCode: 'קוד מעקב *',
         lblTrkEmail: 'כתובת אימייל *',
@@ -564,12 +699,12 @@
         lblTrkResCat: 'תחום',
         lblTrkResLoc: 'מיקום',
         lblTrkResDesc: 'פרטי התקלה',
-        lblTrkResContractor: 'ספק שירות / קבלן משויך',
-        unassignedText: 'ממתין לשיוך לקבלן מאושר',
+        lblTrkResContractor: 'נותן השירות המשויך והשלב הבא',
+        unassignedText: 'השלב הבא: ממתין לשיוך לקבלן מאושר',
         trackNotFound: 'לא נמצאה קריאת שירות תואמת. בדוק את קוד המעקב וכתובת האימייל.',
-        ctrBadge: 'מאגר ספקי שירות ובעלי מקצוע',
-        ctrHeading: 'רישום ספק שירות / קבלן למאגר',
-        ctrDesc: 'הזן את פרטיך המקצועיים להצטרפות למאגר. כל רישום עובר בדיקה ואישור מנהל לפני שיוך עבודות.',
+        ctrBadge: 'מאגר נותני שירות ובעלי מקצוע',
+        ctrHeading: 'פרטי נותן השירות / קבלן',
+        ctrDesc: 'הזן את כל פרטיך המקצועיים לרישום במאגר. הרישום נשמר בסטטוס "ממתין לאישור" עד לאישור מנהל האתר.',
         lblCtrName: 'שם מלא *',
         lblCtrCompany: 'שם חברה / עסק',
         lblCtrSpec: 'תחום התמחות *',
@@ -634,22 +769,39 @@
       },
       ar: {
         appName: 'Fixa',
-        subtitle: 'بوابة الصيانة المفتوحة وإدارة المقاولين والتحصيل',
+        subtitle: 'منصة الصيانة وإدارة مزوّدي الخدمة',
+        homeTop: 'الرئيسية',
         langLabel: 'اللغة:',
-        printBtn: 'طباعة',
-        navRequest: '1. فتح طلب صيانة',
-        navTrack: '2. متابعة طلبي',
-        navContractor: '3. تسجيل مقاول / صاحب مهنة',
-        navAdmin: '4. الإدارة وتحصيل الرسوم',
+        adminTop: 'الإدارة',
+        backHome: '→ العودة للصفحة الرئيسية',
+        heroBadge: 'دخول مفتوح • بدون اشتراك وبدون كلمة مرور',
+        heroTitle: 'خدمات الصيانة السريعة وتسجيل مزوّدي الخدمة',
+        heroDesc: 'مرحبًا بك في Fixa. اختر الخدمة المطلوبة من الصفحة الرئيسية: فتح بلاغ صيانة جديد مباشرة، تسجيل بياناتك كمزوّد خدمة أو مقاول، أو متابعة حالة بلاغك والخطوات القادمة.',
+        card1Title: '1. فتح بلاغ صيانة',
+        card1Desc: 'أدخل بياناتك الشخصية، الموقع، وماهية العطل لإرسال طلب صيانة جديد والحصول على رمز متابعة فوري.',
+        card1Cta: 'افتح بلاغًا الآن ←',
+        card2Title: '2. مزوّد الخدمة / المقاول',
+        card2Desc: 'أصحاب المهن والمقاولون: أدخلوا جميع بياناتكم المهنية للتسجيل في قاعدة بيانات الموقع.',
+        card2Cta: 'سجّل كمزوّد خدمة ←',
+        card3Title: '3. متابعة عطل والخطوات القادمة',
+        card3Desc: 'تتبّع حالة طلبك، المقاول المعيّن، والخطوات القادمة باستخدام رمز المتابعة وبريدك الإلكتروني.',
+        card3Cta: 'تابع طلبك ←',
+        featuresHeading: 'كيف تعمل المنصة — جميع الميزات والخطوات',
+        feat1Title: 'الخطوة 1: فتح بلاغ صيانة بدون تسجيل',
+        feat1Desc: 'يدخل العميل مباشرة دون كلمة مرور ويملأ بياناته وتفاصيل العطل، ويحصل فورًا على رمز متابعة خاص ورابط مباشر.',
+        feat2Title: 'الخطوة 2: تسجيل واعتماد مزوّدي الخدمة',
+        feat2Desc: 'يسجّل المقاولون وأصحاب المهن بياناتهم في قاعدة البيانات بحالة (قيد المراجعة) لاعتمادهم وإسناد المهام إليهم.',
+        feat3Title: 'الخطوة 3: متابعة خاصة لحالة الطلب',
+        feat3Desc: 'يتابع العميل حالة طلبه هو فقط عبر رمز المتابعة والبريد الإلكتروني لمعرفة مرحلة التنفيذ والمقاول المعيّن.',
         reqBadge: 'بدون اشتراك وبدون اسم مستخدم أو كلمة مرور',
-        reqHeading: 'فتح طلب صيانة جديد',
-        reqDesc: 'أدخل تفاصيل العطل وبريدك الإلكتروني وبيانات التواصل للحصول على رمز متابعة خاص ورابط مباشر لمتابعة حالة طلبك.',
+        reqHeading: 'فتح بلاغ صيانة جديد',
+        reqDesc: 'أدخل جميع بياناتك وموقع العطل وماهية العطل. ستحصل فور الإرسال على رمز متابعة خاص ورابط مباشر.',
         lblReqName: 'الاسم الكامل *',
         lblReqEmail: 'البريد الإلكتروني (للمتابعة) *',
         lblReqPhone: 'رقم الهاتف *',
         lblReqCat: 'فئة الخدمة *',
         lblReqLocation: 'الموقع / عنوان المبنى *',
-        lblReqDetails: 'وصف العطل وتفاصيل إضافية *',
+        lblReqDetails: 'ماهية العطل وتفاصيل إضافية *',
         btnReqSubmit: 'إرسال طلب الصيانة',
         receiptTitle: 'تم إرسال طلب الصيانة بنجاح',
         receiptSub: 'احتفظ برمز المتابعة الخاص بك أو انسخ الرابط المباشر أدناه لمتابعة حالة طلبك في أي وقت.',
@@ -659,8 +811,8 @@
         btnCopyLink: 'نسخ الرابط',
         btnCopied: 'تم النسخ!',
         btnOpenTracker: 'عرض الحالة الآن',
-        trackHeading: 'متابعة طلب الصيانة الخاص بك',
-        trackDesc: 'أدخل رمز المتابعة والبريد الإلكتروني المستخدم عند فتح الطلب. ستظهر تفاصيل طلبك أنت فقط.',
+        trackHeading: 'متابعة عطل والخطوات القادمة',
+        trackDesc: 'أدخل رمز المتابعة والبريد الإلكتروني المستخدم عند فتح الطلب. ستظهر تفاصيل طلبك أنت فقط والخطوة القادمة.',
         lblTrkCode: 'رمز المتابعة *',
         lblTrkEmail: 'البريد الإلكتروني *',
         btnTrkSubmit: 'فحص الحالة',
@@ -668,12 +820,12 @@
         lblTrkResCat: 'الفئة',
         lblTrkResLoc: 'الموقع',
         lblTrkResDesc: 'تفاصيل العطل',
-        lblTrkResContractor: 'مزوّد الخدمة / المقاول المعيّن',
-        unassignedText: 'بانتظار الإسناد إلى مقاول معتمد',
+        lblTrkResContractor: 'مزوّد الخدمة المعيّن والخطوة القادمة',
+        unassignedText: 'الخطوة القادمة: بانتظار الإسناد إلى مقاول معتمد',
         trackNotFound: 'لم يتم العثور على طلب مطابق. يرجى التأكد من رمز المتابعة والبريد الإلكتروني.',
         ctrBadge: 'سجل مزوّدي الخدمة وأصحاب المهن',
-        ctrHeading: 'تسجيل مقاول / صاحب مهنة في قاعدة البيانات',
-        ctrDesc: 'أدخل بياناتك المهنية للانضمام إلى شبكة المقاولين. يخضع كل طلب تسجيل لمراجعة واعتماد الإدارة قبل إسناد المهام.',
+        ctrHeading: 'بيانات مزوّد الخدمة / المقاول',
+        ctrDesc: 'أدخل جميع بياناتك المهنية لتسجيلها في قاعدة البيانات. يُحفظ الطلب بحالة "قيد المراجعة" لحين اعتماده من الإدارة.',
         lblCtrName: 'الاسم الكامل *',
         lblCtrCompany: 'اسم الشركة / المصلحة',
         lblCtrSpec: 'التخصص الرئيسي *',
@@ -780,19 +932,14 @@
       return url.toString();
     }
 
-    function switchMainTab(tab) {
-      activeMainTab = tab;
+    function navigateTo(viewName) {
       hideBanner();
-      const views = ['request', 'track', 'contractor', 'admin'];
+      const views = ['home', 'request', 'contractor', 'track', 'admin'];
       views.forEach(v => {
-        const section = document.getElementById(`view-${v}`);
-        const navBtn = document.getElementById(`nav-${v}`);
-        const isActive = v === tab;
-        section.classList.toggle('hidden', !isActive);
-        navBtn.className = isActive
-          ? 'px-4 py-3 rounded-xl font-extrabold text-sm border-2 border-emerald-900 bg-emerald-800 text-white shadow transition'
-          : 'px-4 py-3 rounded-xl font-extrabold text-sm border-2 border-slate-300 bg-white text-slate-800 hover:border-emerald-600 transition';
+        const el = document.getElementById(`view-${v}`);
+        if (el) el.classList.toggle('hidden', v !== viewName);
       });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function applyLanguage(lang) {
@@ -806,14 +953,37 @@
 
       document.getElementById('t-app-name').textContent = t.appName;
       document.getElementById('t-subtitle').textContent = t.subtitle;
+      document.getElementById('btn-home-top').textContent = t.homeTop;
       document.getElementById('t-lang-label').textContent = t.langLabel;
-      document.getElementById('t-print-btn').textContent = t.printBtn;
+      document.getElementById('btn-admin-top').textContent = t.adminTop;
 
-      document.getElementById('nav-request').textContent = t.navRequest;
-      document.getElementById('nav-track').textContent = t.navTrack;
-      document.getElementById('nav-contractor').textContent = t.navContractor;
-      document.getElementById('nav-admin').textContent = t.navAdmin;
+      document.querySelectorAll('.btn-back-home').forEach(btn => {
+        btn.textContent = t.backHome;
+      });
 
+      // Home Page
+      document.getElementById('t-hero-badge').textContent = t.heroBadge;
+      document.getElementById('t-hero-title').textContent = t.heroTitle;
+      document.getElementById('t-hero-desc').textContent = t.heroDesc;
+      document.getElementById('btn-card1-title').textContent = t.card1Title;
+      document.getElementById('btn-card1-desc').textContent = t.card1Desc;
+      document.getElementById('btn-card1-cta').textContent = t.card1Cta;
+      document.getElementById('btn-card2-title').textContent = t.card2Title;
+      document.getElementById('btn-card2-desc').textContent = t.card2Desc;
+      document.getElementById('btn-card2-cta').textContent = t.card2Cta;
+      document.getElementById('btn-card3-title').textContent = t.card3Title;
+      document.getElementById('btn-card3-desc').textContent = t.card3Desc;
+      document.getElementById('btn-card3-cta').textContent = t.card3Cta;
+
+      document.getElementById('t-features-heading').textContent = t.featuresHeading;
+      document.getElementById('t-feat1-title').textContent = t.feat1Title;
+      document.getElementById('t-feat1-desc').textContent = t.feat1Desc;
+      document.getElementById('t-feat2-title').textContent = t.feat2Title;
+      document.getElementById('t-feat2-desc').textContent = t.feat2Desc;
+      document.getElementById('t-feat3-title').textContent = t.feat3Title;
+      document.getElementById('t-feat3-desc').textContent = t.feat3Desc;
+
+      // Request Page
       document.getElementById('t-req-badge').textContent = t.reqBadge;
       document.getElementById('t-req-heading').textContent = t.reqHeading;
       document.getElementById('t-req-desc').textContent = t.reqDesc;
@@ -833,6 +1003,7 @@
       document.getElementById('btn-copy-link').textContent = t.btnCopyLink;
       document.getElementById('btn-open-tracker').textContent = t.btnOpenTracker;
 
+      // Track Page
       document.getElementById('t-track-heading').textContent = t.trackHeading;
       document.getElementById('t-track-desc').textContent = t.trackDesc;
       document.getElementById('lbl-trk-code').textContent = t.lblTrkCode;
@@ -844,6 +1015,7 @@
       document.getElementById('lbl-trk-res-desc').textContent = t.lblTrkResDesc;
       document.getElementById('lbl-trk-res-contractor').textContent = t.lblTrkResContractor;
 
+      // Contractor Page
       document.getElementById('t-ctr-badge').textContent = t.ctrBadge;
       document.getElementById('t-ctr-heading').textContent = t.ctrHeading;
       document.getElementById('t-ctr-desc').textContent = t.ctrDesc;
@@ -856,6 +1028,7 @@
       document.getElementById('lbl-ctr-license').textContent = t.lblCtrLicense;
       document.getElementById('btn-ctr-submit').textContent = t.btnCtrSubmit;
 
+      // Admin Page
       document.getElementById('t-adm-login-title').textContent = t.admLoginTitle;
       document.getElementById('t-adm-login-sub').textContent = t.admLoginSub;
       document.getElementById('lbl-adm-email').textContent = t.lblAdmEmail;
@@ -956,7 +1129,7 @@
       if (!lastSubmittedReceipt) return;
       document.getElementById('trackCodeInput').value = lastSubmittedReceipt.code;
       document.getElementById('trackEmailInput').value = lastSubmittedReceipt.email;
-      switchMainTab('track');
+      navigateTo('track');
       executeTrackingLookup(lastSubmittedReceipt.code, lastSubmittedReceipt.email);
     }
 
@@ -1332,7 +1505,7 @@
     }
 
     // =========================================================================
-    // INITIALIZATION & URL DIRECT TRACKING HANDLER
+    // INITIALIZATION — DEFAULT TO GENERAL HOME PAGE
     // =========================================================================
     applyLanguage('en');
 
@@ -1343,10 +1516,10 @@
     if (paramTrack && paramEmail) {
       document.getElementById('trackCodeInput').value = paramTrack;
       document.getElementById('trackEmailInput').value = paramEmail;
-      switchMainTab('track');
+      navigateTo('track');
       executeTrackingLookup(paramTrack, paramEmail);
     } else {
-      switchMainTab('request');
+      navigateTo('home');
     }
 
     supabaseClient.auth.onAuthStateChange((_event, session) => {
