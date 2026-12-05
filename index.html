@@ -70,6 +70,16 @@
       font-weight: 700;
       cursor: pointer;
     }
+    .disclaimer-box {
+      background: #fef3c7;
+      border: 2px solid #d97706;
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-top: 18px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #78350f;
+    }
     table { width: 100%; border-collapse: collapse; background: #ffffff; }
     th, td { border: 1px solid #cbd5e1; padding: 10px; text-align: start; font-size: 14px; }
     th { background: #e0f2fe; font-weight: 800; }
@@ -145,6 +155,12 @@
             </div>
             <span style="display:inline-block;background:#ffffff;color:#312e81;padding:5px 10px;border-radius:8px;font-size:12px;font-weight:800;" id="btn-card3-cta">Track Now →</span>
           </button>
+        </div>
+
+        <div class="disclaimer-box">
+          <span id="t-disclaimer">
+            Disclaimer: Our company is not responsible for the behavior of customers toward contractors or the behavior of contractors toward customers; we are a brokerage/intermediary company connecting service providers and service recipients.
+          </span>
         </div>
       </div>
 
@@ -512,6 +528,7 @@
         card3Title: '3. Track Issue & Next Steps',
         card3Desc: 'Check repair status, assigned technician details, and next steps using your tracking code and email.',
         card3Cta: 'Track Now →',
+        disclaimer: 'Disclaimer: Our company is not responsible for the behavior of customers toward contractors or the behavior of contractors toward customers; we are a brokerage/intermediary company connecting service providers and service recipients.',
         featuresHeading: 'How Fixa Works — Platform Features & Workflow',
         feat1Title: 'Step 1: Instant Ticket Creation',
         feat1Desc: 'Submit electrical, plumbing, HVAC, gate, or general maintenance requests without passwords and get an instant tracking code and link.',
@@ -617,6 +634,7 @@
         card3Title: '3. מעקב אחר תקלה והשלבים הבאים',
         card3Desc: 'בדוק סטטוס טיפול, קבלן משויך והשלבים הבאים באמצעות קוד המעקב והאימייל.',
         card3Cta: 'למעקב אחר קריאה ←',
+        disclaimer: 'חברתנו אינה אחראית להתנהגותם של לקוחות לקבלנים והתנהגותם של קבלנים ללקוחות; הננו חברת תיווך בין נותני שירות ומקבלי השירות.',
         featuresHeading: 'איך המערכת עובדת — כל הפיצ׳רים והשלבים',
         feat1Title: 'שלב 1: פתיחת קריאה מיידית',
         feat1Desc: 'פתיחת קריאה ללא סיסמה וקבלת קוד מעקב וקישור ישיר מיידית.',
@@ -722,6 +740,7 @@
         card3Title: '3. متابعة عطل والخطوات القادمة',
         card3Desc: 'تتبّع حالة طلبك، المقاول المعيّن، والخطوات القادمة عبر رمز المتابعة والبريد الإلكتروني.',
         card3Cta: 'تابع طلبك ←',
+        disclaimer: 'إخلاء مسؤولية: شركتنا غير مسؤولة عن سلوك العملاء تجاه المقاولين أو سلوك المقاولين تجاه العملاء؛ فنحن شركة وساطة بين مزوّدي الخدمة ومتلقّي الخدمة.',
         featuresHeading: 'كيف تعمل المنصة — الميزات والخطوات',
         feat1Title: 'الخطوة 1: فتح بلاغ بدون تسجيل',
         feat1Desc: 'إرسال طلب الصيانة مباشرة والحصول على رمز متابعة ورابط مباشر.',
@@ -862,9 +881,9 @@
         't-hero-title': t.heroTitle, 't-hero-desc': t.heroDesc, 'btn-card1-title': t.card1Title,
         'btn-card1-desc': t.card1Desc, 'btn-card1-cta': t.card1Cta, 'btn-card2-title': t.card2Title,
         'btn-card2-desc': t.card2Desc, 'btn-card2-cta': t.card2Cta, 'btn-card3-title': t.card3Title,
-        'btn-card3-desc': t.card3Desc, 'btn-card3-cta': t.card3Cta, 't-features-heading': t.featuresHeading,
-        't-feat1-title': t.feat1Title, 't-feat1-desc': t.feat1Desc, 't-feat2-title': t.feat2Title,
-        't-feat2-desc': t.feat2Desc, 't-feat3-title': t.feat3Title, 't-feat3-desc': t.feat3Desc,
+        'btn-card3-desc': t.card3Desc, 'btn-card3-cta': t.card3Cta, 't-disclaimer': t.disclaimer,
+        't-features-heading': t.featuresHeading, 't-feat1-title': t.feat1Title, 't-feat1-desc': t.feat1Desc,
+        't-feat2-title': t.feat2Title, 't-feat2-desc': t.feat2Desc, 't-feat3-title': t.feat3Title, 't-feat3-desc': t.feat3Desc,
         't-req-badge': t.reqBadge, 't-req-heading': t.reqHeading, 't-req-desc': t.reqDesc,
         'lbl-req-name': t.lblReqName, 'lbl-req-email': t.lblReqEmail, 'lbl-req-phone': t.lblReqPhone,
         'lbl-req-cat': t.lblReqCat, 'lbl-req-location': t.lblReqLocation, 'lbl-req-details': t.lblReqDetails,
