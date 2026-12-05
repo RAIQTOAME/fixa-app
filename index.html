@@ -10,6 +10,10 @@
     * { box-sizing: border-box; }
     html { font-size: 18px; }
     @media (min-width: 768px) { html { font-size: 19px; } }
+    html, body {
+      overflow-x: hidden;
+      max-width: 100%;
+    }
     body {
       margin: 0;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -19,7 +23,7 @@
       min-height: 100vh;
     }
     .hidden { display: none !important; }
-    .container-wrap { max-width: 1152px; margin: 0 auto; padding: 16px; }
+    .container-wrap { max-width: 1152px; width: 100%; margin: 0 auto; padding: 16px; min-width: 0; }
     .card-box {
       background: #ffffff;
       border: 2px solid #0284c7;
@@ -27,6 +31,8 @@
       padding: 20px;
       box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
       margin-bottom: 20px;
+      min-width: 0;
+      max-width: 100%;
     }
     .header-box {
       background: #ecfccb;
@@ -39,11 +45,14 @@
       justify-content: space-between;
       gap: 12px;
       margin-bottom: 20px;
+      min-width: 0;
+      max-width: 100%;
     }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; min-width: 0; max-width: 100%; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; min-width: 0; max-width: 100%; }
     .field-input, .field-select, .field-textarea {
       width: 100%;
+      max-width: 100%;
       border: 2px solid #cbd5e1;
       border-radius: 10px;
       padding: 9px 12px;
@@ -80,7 +89,13 @@
       font-weight: 700;
       color: #78350f;
     }
-    table { width: 100%; border-collapse: collapse; background: #ffffff; }
+    .table-scroll {
+      overflow-x: auto;
+      max-width: 100%;
+      width: 100%;
+      -webkit-overflow-scrolling: touch;
+    }
+    table { width: 100%; min-width: 720px; border-collapse: collapse; background: #ffffff; }
     th, td { border: 1px solid #cbd5e1; padding: 10px; text-align: start; font-size: 14px; }
     th { background: #e0f2fe; font-weight: 800; }
     @media print {
@@ -93,15 +108,15 @@
   <div id="app" class="container-wrap">
     <!-- Top Header -->
     <header class="header-box">
-      <div style="display:flex;align-items:center;gap:12px;cursor:pointer;" onclick="navigateTo('home')">
-        <span style="display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:12px;background:#065f46;color:#ffffff;font-weight:800;font-size:20px;">F</span>
-        <div>
+      <div style="display:flex;align-items:center;gap:12px;cursor:pointer;min-width:0;" onclick="navigateTo('home')">
+        <span style="display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:12px;background:#065f46;color:#ffffff;font-weight:800;font-size:20px;flex-shrink:0;">F</span>
+        <div style="min-width:0;">
           <h1 id="t-app-name" style="margin:0;font-size:22px;font-weight:800;color:#064e3b;">Fixa</h1>
           <p id="t-subtitle" style="margin:0;font-size:13px;color:#065f46;">Smart Maintenance & Contractor Dispatch Platform</p>
         </div>
       </div>
 
-      <div class="no-print" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+      <div class="no-print" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0;">
         <button type="button" id="btn-home-top" onclick="navigateTo('home')" class="btn-secondary">Home</button>
         <label id="t-lang-label" for="langSelect" style="font-size:13px;font-weight:700;color:#064e3b;">Language:</label>
         <select id="langSelect" class="field-select" style="width:auto;padding:6px 10px;font-size:13px;">
@@ -394,7 +409,7 @@
     <!-- ===================================================================== -->
     <!-- PAGE 5: ADMIN PORTAL                                                  -->
     <!-- ===================================================================== -->
-    <section id="view-admin" class="hidden">
+    <section id="view-admin" class="hidden" style="min-width:0;max-width:100%;">
       <div class="no-print" style="display:flex;justify-content:flex-end;margin-bottom:10px;">
         <button type="button" onclick="navigateTo('home')" class="btn-secondary btn-back-home">← Back to Home</button>
       </div>
@@ -419,14 +434,14 @@
         </form>
       </div>
 
-      <div id="adminWorkspace" class="hidden">
+      <div id="adminWorkspace" class="hidden" style="min-width:0;max-width:100%;">
         <div class="card-box no-print" style="border-color:#059669;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
-          <div style="font-size:14px;">
-            <strong id="t-adm-signed-in">Admin:</strong>
-            <span id="adminSessionEmail" style="font-weight:800;"></span>
-            <span id="adminRoleBadge" style="background:#d1fae5;color:#064e3b;border:1px solid #34d399;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:800;margin-inline-start:6px;"></span>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:14px;min-width:0;">
+            <strong id="t-adm-signed-in" style="flex-shrink:0;">Admin:</strong>
+            <span id="adminSessionEmail" style="font-weight:800;overflow-wrap:anywhere;"></span>
+            <span id="adminRoleBadge" style="background:#d1fae5;color:#064e3b;border:1px solid #34d399;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:800;flex-shrink:0;"></span>
           </div>
-          <div style="display:flex;gap:8px;">
+          <div style="display:flex;flex-wrap:wrap;gap:8px;flex-shrink:0;">
             <button type="button" onclick="loadAdminDashboard()" class="btn-primary" style="padding:7px 12px;font-size:12px;"><span id="t-adm-refresh">Refresh Data</span></button>
             <button type="button" onclick="signOutAdmin()" style="background:#be123c;color:#ffffff;border:none;border-radius:10px;padding:7px 12px;font-size:12px;font-weight:700;cursor:pointer;"><span id="t-adm-signout">Sign Out</span></button>
           </div>
@@ -449,7 +464,7 @@
 
         <div class="card-box" style="border-color:#0d9488;background:#f0fdfa;">
           <h3 id="t-adm-ctr-title" style="margin:0 0 12px;font-size:18px;font-weight:800;">Contractor Applications & Approvals</h3>
-          <div style="overflow-x:auto;">
+          <div class="table-scroll">
             <table>
               <thead>
                 <tr>
@@ -472,7 +487,7 @@
               <span id="t-adm-export">Export Billing CSV</span>
             </button>
           </div>
-          <div style="overflow-x:auto;">
+          <div class="table-scroll">
             <table>
               <thead>
                 <tr>
