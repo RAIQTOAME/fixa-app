@@ -535,7 +535,6 @@
           </div>
         </div>
 
-        <!-- Opened Disputes List in Admin -->
         <div class="card-box" style="border-color:#d97706;background:#fffbeb;">
           <h3 id="t-adm-dsp-title" style="margin:0 0 12px;font-size:18px;font-weight:800;color:#78350f;">Opened Disputes</h3>
           <div class="table-scroll">
@@ -652,6 +651,13 @@
         lblReqEmail: 'Email Address (for tracking) *',
         lblReqPhone: 'Phone Number *',
         lblReqCat: 'Service Category *',
+        categories: {
+          'Electrical': 'Electrical & Power',
+          'Plumbing': 'Plumbing & Water',
+          'HVAC': 'HVAC & Air Conditioning',
+          'Elevators & Gates': 'Elevators, Doors & Gates',
+          'General Maintenance': 'General Building Maintenance'
+        },
         lblReqLocation: 'Building / Site Location *',
         lblReqDetails: 'Nature of the Issue & Additional Details *',
         btnReqSubmit: 'Submit Service Request',
@@ -781,6 +787,13 @@
         lblReqEmail: 'כתובת אימייל (לצורך מעקב) *',
         lblReqPhone: 'טלפון ליצירת קשר *',
         lblReqCat: 'תחום השירות *',
+        categories: {
+          'Electrical': 'חשמל וכוח',
+          'Plumbing': 'אינסטלציה ומים',
+          'HVAC': 'מיזוג אוויר ו-HVAC',
+          'Elevators & Gates': 'מעליות, דלתות ושערים',
+          'General Maintenance': 'אחזקה כללית למבנה'
+        },
         lblReqLocation: 'כתובת / מיקום המבנה *',
         lblReqDetails: 'מהות התקלה ופרטים נוספים *',
         btnReqSubmit: 'שלח קריאת שירות',
@@ -910,6 +923,13 @@
         lblReqEmail: 'البريد الإلكتروني (للمتابعة) *',
         lblReqPhone: 'رقم الهاتف *',
         lblReqCat: 'فئة الخدمة *',
+        categories: {
+          'Electrical': 'كهرباء وطاقة',
+          'Plumbing': 'سباكة ومياه',
+          'HVAC': 'تكييف وتبريد HVAC',
+          'Elevators & Gates': 'مصاعد وأبواب وبوابات',
+          'General Maintenance': 'صيانة عامة للمباني'
+        },
         lblReqLocation: 'الموقع / عنوان المبنى *',
         lblReqDetails: 'ماهية العطل وتفاصيل إضافية *',
         btnReqSubmit: 'إرسال طلب الصيانة',
@@ -1046,6 +1066,14 @@
       });
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+    function applyCategoryOptions(selectEl, categoriesMap) {
+      if (!selectEl || !categoriesMap) return;
+      Array.from(selectEl.options).forEach(opt => {
+        if (categoriesMap[opt.value]) {
+          opt.textContent = categoriesMap[opt.value];
+        }
+      });
+    }
     function applyLanguage(lang) {
       currentLang = TRANSLATIONS[lang] ? lang : 'en';
       const t = TRANSLATIONS[currentLang];
@@ -1097,6 +1125,8 @@
         const el = document.getElementById(id);
         if (el) el.textContent = text;
       });
+      applyCategoryOptions(document.getElementById('reqCategory'), t.categories);
+      applyCategoryOptions(document.getElementById('ctrSpecialty'), t.categories);
       const roleSelect = document.getElementById('dspRole');
       if (roleSelect && roleSelect.options.length >= 2) {
         roleSelect.options[0].textContent = t.optDspCustomer;
@@ -1173,7 +1203,7 @@
         document.getElementById('trkResCode').textContent = row.tracking_code;
         document.getElementById('trkResDate').textContent = new Date(row.created_at).toLocaleString(currentLang);
         document.getElementById('trkResCustomer').textContent = row.customer_name;
-        document.getElementById('trkResCategory').textContent = row.category;
+        document.getElementById('trkResCategory').textContent = (t.categories && t.categories[row.category]) || row.category;
         document.getElementById('trkResLocation').textContent = row.site_location;
         document.getElementById('trkResDescription').textContent = row.description;
         document.getElementById('trkResStatusBadge').textContent = t.statusLabels[row.status] || row.status;
@@ -1338,7 +1368,7 @@
       tbody.innerHTML = cachedContractors.map(c => `
         <tr>
           <td><strong>${escapeHtml(c.full_name)}</strong>${c.company_name ? `<br><small>${escapeHtml(c.company_name)}</small>` : ''}</td>
-          <td>${escapeHtml(c.specialty)}<br><small>${escapeHtml(c.service_area)}</small></td>
+          <td>${escapeHtml((t.categories && t.categories[c.specialty]) || c.specialty)}<br><small>${escapeHtml(c.service_area)}</small></td>
           <td>${escapeHtml(c.phone)}<br><small>${escapeHtml(c.email)}</small>${c.license_number ? `<br><small>ID: ${escapeHtml(c.license_number)}</small>` : ''}</td>
           <td><strong>${escapeHtml(t.approvalLabels[c.approval_status] || c.approval_status)}</strong></td>
           <td class="no-print">
@@ -1367,12 +1397,12 @@
       const approved = cachedContractors.filter(c => c.approval_status === 'approved');
       tbody.innerHTML = cachedRequests.map(r => {
         const opts = `<option value="">${escapeHtml(t.optUnassigned)}</option>` + approved.map(c =>
-          `<option value="${c.id}" ${String(r.contractor_id || '') === String(c.id) ? 'selected' : ''}>${escapeHtml(c.full_name)} (${escapeHtml(c.specialty)})</option>`
+          `<option value="${c.id}" ${String(r.contractor_id || '') === String(c.id) ? 'selected' : ''}>${escapeHtml(c.full_name)} (${escapeHtml((t.categories && t.categories[c.specialty]) || c.specialty)})</option>`
         ).join('');
         return `
           <tr>
             <td><strong>${escapeHtml(r.tracking_code)}</strong><br><small>${escapeHtml(r.customer_name)} • ${escapeHtml(r.customer_email)}</small></td>
-            <td><strong>${escapeHtml(r.site_location)}</strong> (${escapeHtml(r.category)})<br><small>${escapeHtml(r.description)}</small></td>
+            <td><strong>${escapeHtml(r.site_location)}</strong> (${escapeHtml((t.categories && t.categories[r.category]) || r.category)})<br><small>${escapeHtml(r.description)}</small></td>
             <td>
               <select id="req-status-${r.id}" class="field-select" style="padding:5px;font-size:12px;">
                 ${['new','assigned','in_progress','completed','cancelled'].map(st => `<option value="${st}" ${r.status===st?'selected':''}>${escapeHtml(t.statusLabels[st])}</option>`).join('')}
