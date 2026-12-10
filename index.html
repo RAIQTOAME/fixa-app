@@ -225,15 +225,15 @@
       <form id="publicRequestForm" onsubmit="submitPublicRequest(event)" class="grid-2">
         <div>
           <label id="lbl-req-name" for="reqCustomerName" style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">Full Name *</label>
-          <input id="reqCustomerName" type="text" required maxlength="120" class="field-input" />
+          <input id="reqCustomerName" type="text" required maxlength="120" autocomplete="name" class="field-input" />
         </div>
         <div>
           <label id="lbl-req-email" for="reqCustomerEmail" style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">Email Address (for tracking) *</label>
-          <input id="reqCustomerEmail" type="email" required maxlength="150" class="field-input" />
+          <input id="reqCustomerEmail" type="email" required maxlength="150" autocomplete="email" class="field-input" />
         </div>
         <div>
           <label id="lbl-req-phone" for="reqCustomerPhone" style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">Phone Number *</label>
-          <input id="reqCustomerPhone" type="tel" required maxlength="40" class="field-input" />
+          <input id="reqCustomerPhone" type="tel" required maxlength="40" autocomplete="tel" class="field-input" />
         </div>
         <div>
           <label id="lbl-req-cat" for="reqCategory" style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">Service Category *</label>
@@ -247,7 +247,7 @@
         </div>
         <div style="grid-column:1 / -1;">
           <label id="lbl-req-location" for="reqLocation" style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">Building / Site Location *</label>
-          <input id="reqLocation" type="text" required maxlength="200" class="field-input" />
+          <input id="reqLocation" type="text" required maxlength="200" autocomplete="street-address" class="field-input" />
         </div>
         <div style="grid-column:1 / -1;">
           <label id="lbl-req-details" for="reqDescription" style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">Nature of the Issue & Additional Details *</label>
@@ -305,11 +305,11 @@
       <form id="contractorRegForm" onsubmit="registerContractor(event)" class="grid-2">
         <div>
           <label id="lbl-ctr-name" for="ctrFullName" style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">Full Name *</label>
-          <input id="ctrFullName" type="text" required maxlength="120" class="field-input" />
+          <input id="ctrFullName" type="text" required maxlength="120" autocomplete="name" class="field-input" />
         </div>
         <div>
           <label id="lbl-ctr-company" for="ctrCompany" style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">Company / Business Name</label>
-          <input id="ctrCompany" type="text" maxlength="150" class="field-input" />
+          <input id="ctrCompany" type="text" maxlength="150" autocomplete="organization" class="field-input" />
         </div>
         <div>
           <label id="lbl-ctr-spec" for="ctrSpecialty" style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">Primary Specialty *</label>
@@ -323,19 +323,19 @@
         </div>
         <div>
           <label id="lbl-ctr-area" for="ctrArea" style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">Service Area / City *</label>
-          <input id="ctrArea" type="text" required maxlength="120" class="field-input" />
+          <input id="ctrArea" type="text" required maxlength="120" autocomplete="address-level2" class="field-input" />
         </div>
         <div>
           <label id="lbl-ctr-phone" for="ctrPhone" style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">Phone Number *</label>
-          <input id="ctrPhone" type="tel" required maxlength="40" class="field-input" />
+          <input id="ctrPhone" type="tel" required maxlength="40" autocomplete="tel" class="field-input" />
         </div>
         <div>
           <label id="lbl-ctr-email" for="ctrEmail" style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">Email Address *</label>
-          <input id="ctrEmail" type="email" required maxlength="150" class="field-input" />
+          <input id="ctrEmail" type="email" required maxlength="150" autocomplete="email" class="field-input" />
         </div>
         <div style="grid-column:1 / -1;">
           <label id="lbl-ctr-license" for="ctrLicense" style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">License / Business Registration ID</label>
-          <input id="ctrLicense" type="text" maxlength="80" class="field-input" />
+          <input id="ctrLicense" type="text" maxlength="80" autocomplete="off" class="field-input" />
         </div>
         <div style="grid-column:1 / -1;display:flex;justify-content:flex-end;">
           <button id="btn-ctr-submit" type="submit" style="background:#0f766e;color:#ffffff;border:none;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer;">
@@ -365,7 +365,7 @@
         </div>
         <div>
           <label id="lbl-trk-email" for="trackEmailInput" style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">Email Address *</label>
-          <input id="trackEmailInput" type="email" required class="field-input" />
+          <input id="trackEmailInput" type="email" required autocomplete="email" class="field-input" />
         </div>
         <button id="btn-trk-submit" type="submit" style="background:#4338ca;color:#ffffff;border:none;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer;">
           Check Status
