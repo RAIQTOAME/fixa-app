@@ -424,7 +424,7 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- PAGE 5: DISPUTE INQUIRY                                               -->
+    <!-- PAGE 5: DISPUTE INQUIRY (FOR CUSTOMERS & CONTRACTORS)                 -->
     <!-- ===================================================================== -->
     <section id="view-dispute" class="hidden card-box" style="border-color:#b45309;">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid #e2e8f0;">
@@ -480,7 +480,7 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- PAGE 6: ADMIN PORTAL                                                  -->
+    <!-- PAGE 6: ADMIN PORTAL (VIEW CONTRACTORS, REQUESTS & OPEN DISPUTES)     -->
     <!-- ===================================================================== -->
     <section id="view-admin" class="hidden" style="min-width:0;max-width:100%;">
       <div class="no-print" style="display:flex;justify-content:flex-end;margin-bottom:10px;">
@@ -490,7 +490,7 @@
       <div id="adminLoginBox" class="card-box no-print" style="border-color:#64748b;">
         <h2 id="t-adm-login-title" style="margin:0 0 4px;font-size:18px;font-weight:800;">Admin Portal Sign In</h2>
         <p id="t-adm-login-sub" style="margin:0 0 14px;font-size:13px;color:#475569;">
-          Restricted to platform administrators for reviewing contractors, assigning jobs, and collecting fees.
+          Restricted to platform administrators for reviewing contractors, assigning jobs, viewing disputes, and collecting fees.
         </p>
         <form onsubmit="signInAdmin(event)" class="grid-3" style="align-items:end;">
           <div>
@@ -529,9 +529,28 @@
             <div id="t-kpi-contractors" style="font-size:12px;font-weight:800;color:#134e4a;">Approved / Pending Contractors</div>
             <div id="kpiContractorsCount" style="font-size:28px;font-weight:800;color:#042f2e;">0 / 0</div>
           </div>
-          <div class="card-box" style="background:#d1fae5;border-color:#059669;margin-bottom:0;">
-            <div id="t-kpi-collected" style="font-size:12px;font-weight:800;color:#064e3b;">Collected / Unpaid Fees</div>
-            <div id="kpiCollectedFees" style="font-size:24px;font-weight:800;color:#022c22;">0.00 / 0.00</div>
+          <div class="card-box" style="background:#fef3c7;border-color:#d97706;margin-bottom:0;">
+            <div id="t-kpi-disputes" style="font-size:12px;font-weight:800;color:#78350f;">Open Disputes</div>
+            <div id="kpiDisputesCount" style="font-size:28px;font-weight:800;color:#451a03;">0</div>
+          </div>
+        </div>
+
+        <!-- Opened Disputes List in Admin -->
+        <div class="card-box" style="border-color:#d97706;background:#fffbeb;">
+          <h3 id="t-adm-dsp-title" style="margin:0 0 12px;font-size:18px;font-weight:800;color:#78350f;">Opened Disputes</h3>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th id="th-dsp-reporter">Reporter & Role</th>
+                  <th id="th-dsp-code">Tracking Code</th>
+                  <th id="th-dsp-subject">Subject & Details</th>
+                  <th id="th-dsp-status">Status</th>
+                  <th id="th-dsp-save" class="no-print">Save</th>
+                </tr>
+              </thead>
+              <tbody id="adminDisputesBody"></tbody>
+            </table>
           </div>
         </div>
 
@@ -594,6 +613,7 @@
     let adminRole = 'viewer';
     let cachedContractors = [];
     let cachedRequests = [];
+    let cachedDisputes = [];
     let lastSubmittedReceipt = null;
 
     const TRANSLATIONS = {
@@ -682,7 +702,7 @@
         btnDspSubmit: 'Submit Dispute',
         dspSuccess: 'Your dispute inquiry has been recorded and will be reviewed.',
         admLoginTitle: 'Admin Portal Sign In',
-        admLoginSub: 'Restricted to platform administrators for reviewing contractors, assigning jobs, and collecting fees.',
+        admLoginSub: 'Restricted to platform administrators for reviewing contractors, assigning jobs, viewing disputes, and collecting fees.',
         lblAdmEmail: 'Admin Email',
         lblAdmPass: 'Password',
         btnAdmSignin: 'Sign In as Admin',
@@ -692,7 +712,15 @@
         notAdminError: 'Access denied: this account does not have admin privileges.',
         kpiRequests: 'Total Requests',
         kpiContractors: 'Approved / Pending Contractors',
-        kpiCollected: 'Collected / Unpaid Fees',
+        kpiDisputes: 'Open Disputes',
+        admDspTitle: 'Opened Disputes',
+        thDspReporter: 'Reporter & Role',
+        thDspCode: 'Tracking Code',
+        thDspSubject: 'Subject & Details',
+        thDspStatus: 'Status',
+        thDspSave: 'Save',
+        dspSaved: 'Dispute status updated.',
+        disputeStatusLabels: { open: 'Open', in_review: 'In Review', resolved: 'Resolved', closed: 'Closed' },
         admCtrTitle: 'Contractor Applications & Approvals',
         thCtrName: 'Contractor / Company',
         thCtrSpec: 'Specialty & Area',
@@ -803,7 +831,7 @@
         btnDspSubmit: 'שלח פניית מחלוקת',
         dspSuccess: 'פניית המחלוקת נשלחה ותיבדק בהקדם.',
         admLoginTitle: 'כניסת מנהל מערכת',
-        admLoginSub: 'כניסה למנהלי האתר לאישור קבלנים, שיוך קריאות וגביית כספים.',
+        admLoginSub: 'כניסה למנהלי האתר לאישור קבלנים, שיוך קריאות, צפייה במחלוקות וגביית כספים.',
         lblAdmEmail: 'אימייל מנהל',
         lblAdmPass: 'סיסמה',
         btnAdmSignin: 'התחבר כמנהל',
@@ -813,7 +841,15 @@
         notAdminError: 'הגישה נדחתה: אין הרשאת מנהל (admin).',
         kpiRequests: 'סה"כ קריאות',
         kpiContractors: 'קבלנים מאושרים / ממתינים',
-        kpiCollected: 'נגבה / ממתין לגבייה',
+        kpiDisputes: 'מחלוקות פתוחות',
+        admDspTitle: 'מחלוקות שנפתחו',
+        thDspReporter: 'פונה ותפקיד',
+        thDspCode: 'קוד מעקב',
+        thDspSubject: 'נושא ופירוט',
+        thDspStatus: 'סטטוס',
+        thDspSave: 'שמירה',
+        dspSaved: 'סטטוס המחלוקת עודכן.',
+        disputeStatusLabels: { open: 'פתוח', in_review: 'בבדיקה', resolved: 'טופל', closed: 'סגור' },
         admCtrTitle: 'אישור וניהול קבלנים במאגר',
         thCtrName: 'קבלן / חברה',
         thCtrSpec: 'התמחות ואזור',
@@ -924,7 +960,7 @@
         btnDspSubmit: 'إرسال طلب النزاع',
         dspSuccess: 'تم تسجيل طلب النزاع وسيتم فحصه قريبًا.',
         admLoginTitle: 'دخول إدارة المنصة',
-        admLoginSub: 'مخصص للإدارة لاعتماد المقاولين، إسناد الطلبات، وتحصيل الرسوم.',
+        admLoginSub: 'مخصص للإدارة لاعتماد المقاولين، إسناد الطلبات، عرض النزاعات، وتحصيل الرسوم.',
         lblAdmEmail: 'بريد المدير',
         lblAdmPass: 'كلمة المرور',
         btnAdmSignin: 'دخول كمدير',
@@ -934,7 +970,15 @@
         notAdminError: 'تم رفض الوصول: هذا الحساب لا يملك صلاحيات مدير (admin).',
         kpiRequests: 'إجمالي الطلبات',
         kpiContractors: 'مقاولون معتمدون / بانتظار الاعتماد',
-        kpiCollected: 'المحصّل / بانتظار التحصيل',
+        kpiDisputes: 'النزاعات المفتوحة',
+        admDspTitle: 'النزاعات المفتوحة',
+        thDspReporter: 'مقدّم الطلب والصفة',
+        thDspCode: 'رمز المتابعة',
+        thDspSubject: 'الموضوع والتفاصيل',
+        thDspStatus: 'الحالة',
+        thDspSave: 'حفظ',
+        dspSaved: 'تم تحديث حالة النزاع.',
+        disputeStatusLabels: { open: 'مفتوح', in_review: 'قيد الفحص', resolved: 'تم الحل', closed: 'مغلق' },
         admCtrTitle: 'مراجعة واعتماد المقاولين',
         thCtrName: 'المقاول / الشركة',
         thCtrSpec: 'التخصص والمنطقة',
@@ -1039,7 +1083,10 @@
         't-adm-login-sub': t.admLoginSub, 'lbl-adm-email': t.lblAdmEmail, 'lbl-adm-pass': t.lblAdmPass,
         'btn-adm-signin': t.btnAdmSignin, 't-adm-signed-in': t.admSignedIn, 't-adm-refresh': t.admRefresh,
         't-adm-signout': t.admSignout, 't-kpi-requests': t.kpiRequests, 't-kpi-contractors': t.kpiContractors,
-        't-kpi-collected': t.kpiCollected, 't-adm-ctr-title': t.admCtrTitle, 'th-ctr-name': t.thCtrName,
+        't-kpi-disputes': t.kpiDisputes,
+        't-adm-dsp-title': t.admDspTitle, 'th-dsp-reporter': t.thDspReporter, 'th-dsp-code': t.thDspCode,
+        'th-dsp-subject': t.thDspSubject, 'th-dsp-status': t.thDspStatus, 'th-dsp-save': t.thDspSave,
+        't-adm-ctr-title': t.admCtrTitle, 'th-ctr-name': t.thCtrName,
         'th-ctr-spec': t.thCtrSpec, 'th-ctr-contact': t.thCtrContact, 'th-ctr-status': t.thCtrStatus,
         'th-ctr-actions': t.thCtrActions, 't-adm-req-title': t.admReqTitle, 't-adm-export': t.admExport,
         'th-req-code': t.thReqCode, 'th-req-issue': t.thReqIssue, 'th-req-status': t.thReqStatus,
@@ -1056,7 +1103,11 @@
         roleSelect.options[1].textContent = t.optDspContractor;
       }
       document.querySelectorAll('.btn-back-home').forEach(b => { b.textContent = t.backHome; });
-      if (adminUser && adminRole === 'admin') { renderAdminContractors(); renderAdminRequests(); }
+      if (adminUser && adminRole === 'admin') {
+        renderAdminDisputes();
+        renderAdminContractors();
+        renderAdminRequests();
+      }
     }
     document.getElementById('langSelect').addEventListener('change', e => applyLanguage(e.target.value));
 
@@ -1216,29 +1267,66 @@
     async function loadAdminDashboard() {
       if (!adminUser || adminRole !== 'admin') return;
       try {
-        const [ctrRes, reqRes] = await Promise.all([
+        const [ctrRes, reqRes, dspRes] = await Promise.all([
           supabaseClient.from('contractors').select('*').order('created_at', { ascending: false }),
-          supabaseClient.from('service_requests').select('*').order('created_at', { ascending: false })
+          supabaseClient.from('service_requests').select('*').order('created_at', { ascending: false }),
+          supabaseClient.from('disputes').select('*').order('created_at', { ascending: false })
         ]);
         if (ctrRes.error) throw ctrRes.error;
         if (reqRes.error) throw reqRes.error;
         cachedContractors = ctrRes.data || [];
         cachedRequests = reqRes.data || [];
-        updateAdminKpis(); renderAdminContractors(); renderAdminRequests();
+        cachedDisputes = dspRes.error ? [] : (dspRes.data || []);
+        updateAdminKpis();
+        renderAdminDisputes();
+        renderAdminContractors();
+        renderAdminRequests();
       } catch (err) { showBanner(err.message || String(err), 'error'); }
     }
     function updateAdminKpis() {
       const approved = cachedContractors.filter(c => c.approval_status === 'approved').length;
       const pending = cachedContractors.filter(c => c.approval_status === 'pending').length;
-      let paid = 0, unpaid = 0;
-      cachedRequests.forEach(r => {
-        const fee = Number(r.platform_fee || 0);
-        if (r.fee_status === 'paid') paid += fee;
-        if (r.fee_status === 'unpaid' && fee > 0) unpaid += fee;
-      });
+      const openDisputes = cachedDisputes.filter(d => !d.status || d.status === 'open' || d.status === 'in_review').length;
       document.getElementById('kpiRequestsCount').textContent = cachedRequests.length;
       document.getElementById('kpiContractorsCount').textContent = `${approved} / ${pending}`;
-      document.getElementById('kpiCollectedFees').textContent = `${paid.toFixed(2)} / ${unpaid.toFixed(2)}`;
+      document.getElementById('kpiDisputesCount').textContent = openDisputes;
+    }
+    function renderAdminDisputes() {
+      const t = TRANSLATIONS[currentLang];
+      const tbody = document.getElementById('adminDisputesBody');
+      if (!cachedDisputes.length) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:#64748b;">—</td></tr>';
+        return;
+      }
+      const stLabels = t.disputeStatusLabels || { open: 'Open', in_review: 'In Review', resolved: 'Resolved', closed: 'Closed' };
+      tbody.innerHTML = cachedDisputes.map(d => {
+        const roleLabel = d.reporter_role === 'contractor' ? (t.optDspContractor || 'Contractor') : (t.optDspCustomer || 'Customer');
+        return `
+          <tr>
+            <td><strong>${escapeHtml(d.reporter_name)}</strong> (${escapeHtml(roleLabel)})<br><small>${escapeHtml(d.reporter_email)}${d.reporter_phone ? ' • ' + escapeHtml(d.reporter_phone) : ''}</small></td>
+            <td><strong>${escapeHtml(d.tracking_code || '—')}</strong></td>
+            <td><strong>${escapeHtml(d.subject)}</strong><br><small>${escapeHtml(d.details)}</small></td>
+            <td>
+              <select id="dsp-status-${d.id}" class="field-select" style="padding:5px;font-size:12px;">
+                ${['open', 'in_review', 'resolved', 'closed'].map(st => `<option value="${st}" ${(d.status || 'open') === st ? 'selected' : ''}>${escapeHtml(stLabels[st] || st)}</option>`).join('')}
+              </select>
+            </td>
+            <td class="no-print">
+              <button type="button" onclick="saveAdminDisputeRow('${d.id}')" class="btn-primary" style="padding:6px 10px;font-size:12px;">${escapeHtml(t.btnSaveRow)}</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+    async function saveAdminDisputeRow(id) {
+      const t = TRANSLATIONS[currentLang];
+      const status = document.getElementById(`dsp-status-${id}`).value;
+      try {
+        const { error } = await supabaseClient.from('disputes').update({ status }).eq('id', id);
+        if (error) throw error;
+        await loadAdminDashboard();
+        showBanner(t.dspSaved || t.rowSaved, 'success');
+      } catch (err) { showBanner(err.message || String(err), 'error'); }
     }
     function renderAdminContractors() {
       const t = TRANSLATIONS[currentLang];
